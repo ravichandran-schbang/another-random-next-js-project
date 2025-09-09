@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { Work_Sans, PT_Serif } from "next/font/google";
+import "./globals.css";
+import Header from "@/app/components/Header";
+import Footer from "@/app/components/Footer"
+
+const workSans = Work_Sans({
+  variable: "--font-work-sans",
+  subsets: ["latin"],
+});
+
+const ptSerif = PT_Serif({
+  variable: "--font-pt-serif",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
+export const metadata: Metadata = {
+  title: "Dhamecha",
+  description: "",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${workSans.variable} ${ptSerif.variable} antialiased min-h-screen`}
+      >
+        <Header />
+        <main>{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
