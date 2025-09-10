@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Work_Sans, PT_Serif } from "next/font/google";
 import "./globals.css";
 import Header from "@/app/components/Header";
-import Footer from "@/app/components/Footer"
+import Footer from "@/app/components/Footer";
+import { GSAPProvider } from "@/app/contexts/GSAPContext";
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -30,9 +31,11 @@ export default function RootLayout({
       <body
         className={`${workSans.variable} ${ptSerif.variable} antialiased min-h-screen`}
       >
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <GSAPProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </GSAPProvider>
       </body>
     </html>
   );

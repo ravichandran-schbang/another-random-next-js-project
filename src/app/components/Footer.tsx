@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Typography from '@/app/components/typography';
 import { Facebook, Linkedin } from 'lucide-react';
 
@@ -59,9 +60,11 @@ export default function Footer() {
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 ">
                     {/* Company Info Column */}
                     <div className="lg:col-span-3">
-                        <img
+                        <Image
                             alt="Dhamecha"
-                            src="./dhamecha-footer-logo.svg"
+                            src="/dhamecha-footer-logo.svg"
+                            width={200}
+                            height={48}
                             className="h-12 mb-4"
                         />
                         <div className="text-white/90 space-y-2 mb-6">

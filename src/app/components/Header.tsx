@@ -188,8 +188,7 @@ const Header = () => {
         />
       )}
 
-      {/* Spacer to prevent content from hiding under fixed header */}
-      <div className="h-100 lg:h-100"></div>
+      
 
       {/* Add CSS for menu item animations and header height variable */}
       <style jsx>{`
