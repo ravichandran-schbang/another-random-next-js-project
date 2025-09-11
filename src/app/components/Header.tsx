@@ -61,7 +61,7 @@ const Header = () => {
                       : 'text-foreground'
                       }`}
                   >
-                    <Typography variant="body-l">
+                    <Typography variant="nav">
                       {item.name}
                     </Typography>
                   </Link>
@@ -188,7 +188,8 @@ const Header = () => {
         />
       )}
 
-      
+      {/* Spacer to prevent content from hiding under fixed header */}
+      <div className=""></div>
 
       {/* Add CSS for menu item animations and header height variable */}
       <style jsx>{`
