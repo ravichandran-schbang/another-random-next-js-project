@@ -1,0 +1,193 @@
+"use client"
+
+import React, { useRef, useEffect, useState } from 'react';
+import Image from 'next/image';
+
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination } from 'swiper/modules';
+
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import Typography from '../typography';
+
+interface TradeData {
+    id: number;
+    image: string;
+    date: string;
+    description: string;
+    title: string;
+}
+
+const TradeCorners: React.FC = () => {
+    const [showNavigation, setShowNavigation] = useState(false);
+    const [isDesktop, setIsDesktop] = useState(false);
+    const [showMobileNavigation, setShowMobileNavigation] = useState(false);
+    const swiperRef = useRef<any>(null);
+
+    const trades: TradeData[] = [
+        {
+            id: 1,
+            title: "Supplier Week | Diageo",
+            date: "14th - 20th July 2025 | UK",
+            description: "This week we teamed up with Diageo to offer you amazing deals to maximize your profits.You are bound to make INSTANT SALES if you stock up now on Smirnoff, Gordons, Captain Morgan and many more! Hurry up, these offers are only available from Monday 14th Jul - Sunday 20th Jul 2025.",
+            image: "/slide1.png",
+        },
+        {
+            id: 2,
+            title: "Supplier Week | Diageo",
+            date: "14th - 20th July 2025 | UK",
+            description: "This week we teamed up with Diageo to offer you amazing deals to maximize your profits.You are bound to make INSTANT SALES if you stock up now on Smirnoff, Gordons, Captain Morgan and many more! Hurry up, these offers are only available from Monday 14th Jul - Sunday 20th Jul 2025.",
+            image: "/slide2.png",
+        },
+        {
+            id: 3,
+            title: "Supplier Week | Diageo",
+            date: "14th - 20th July 2025 | UK",
+            description: "This week we teamed up with Diageo to offer you amazing deals to maximize your profits.You are bound to make INSTANT SALES if you stock up now on Smirnoff, Gordons, Captain Morgan and many more! <br> <br>Hurry up, these offers are only available from Monday 14th Jul - Sunday 20th Jul 2025.",
+            image: "/slide3.png",
+        },
+        {
+            id: 4,
+            title: "Supplier Week | Diageo",
+            date: "14th - 20th July 2025 | UK",
+            description: "This week we teamed up with Diageo to offer you amazing deals to maximize your profits.You are bound to make INSTANT SALES if you stock up now on Smirnoff, Gordons, Captain Morgan and many more! Hurry up, these offers are only available from Monday 14th Jul - Sunday 20th Jul 2025.",
+            image: "/slide4.png",
+        }
+    ];
+
+    useEffect(() => {
+        // Check if desktop on mount and resize
+        const checkDesktop = () => {
+            setIsDesktop(window.innerWidth >= 1024);
+        };
+
+        checkDesktop();
+        window.addEventListener('resize', checkDesktop);
+
+        // Set navigation visibility based on slide count and desktop status
+        setShowNavigation(trades.length > 1 && isDesktop);
+        setShowMobileNavigation(trades.length > 1 && !isDesktop);
+
+        return () => window.removeEventListener('resize', checkDesktop);
+    }, [trades.length, isDesktop]);
+
+    return (
+        <div className="w-full">
+            {/* Header */}
+            <div className="flex items-center justify-between mb-6">
+                <div className="flex flex-col gap-2">
+                    <Typography variant='h2-s' className='text-[var(--color-grey-60)]'>Trade Corners</Typography>
+                    <Typography variant='h2-m'>Our Latest Trade Events</Typography>
+                </div>
+
+                {/* Custom Navigation Buttons - Only show on desktop when slides > 1 */}
+                {showNavigation && (
+                    <div className="hidden lg:flex gap-2">
+                        <button
+                            className="tradeSwiper-button-prev-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
+                            aria-label="Previous slide"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 41 40" fill="none">
+                                <g opacity="1">
+                                    <path d="M34.25 20H6.75" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M18 8.75L6.75 20L18 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                </g>
+                            </svg>
+                        </button>
+                        <button
+                            className="tradeSwiper-button-next-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
+                            aria-label="Next slide"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 41 40" fill="none">
+                                <path d="M6.75 20H34.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                <path d="M23 8.75L34.25 20L23 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                )}
+            </div>
+
+            {/* Swiper Container */}
+            <div className='flex flex-col gap-5'>
+                <div className="relative">
+                    {/* Mobile Navigation Overlay - Positioned over the swiper */}
+                    {showMobileNavigation && (
+                        <div className="lg:hidden absolute inset-0 pointer-events-none z-10 flex items-center justify-between px-4">
+                            <button
+                                className="tradeSwiper-button-prev-mobile w-10 h-10 flex items-center justify-center transition-all cursor-pointer pointer-events-auto bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white/90"
+                                aria-label="Previous slide"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 41 40" fill="none">
+                                    <g opacity="1">
+                                        <path d="M34.25 20H6.75" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M18 8.75L6.75 20L18 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </g>
+                                </svg>
+                            </button>
+                            <button
+                                className="tradeSwiper-button-next-mobile w-10 h-10 flex items-center justify-center transition-all cursor-pointer pointer-events-auto bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white/90"
+                                aria-label="Next slide"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 41 40" fill="none">
+                                    <path d="M6.75 20H34.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M23 8.75L34.25 20L23 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    )}
+
+                    <Swiper
+                        modules={[Navigation, Pagination]}
+                        spaceBetween={50}
+                        slidesPerView={1}
+                        onSwiper={(tradeSwiper) => {
+                            swiperRef.current = tradeSwiper;
+                        }}
+                        breakpoints={{
+                            640: {
+                                slidesPerView: 1.1,
+                                spaceBetween: 20,
+                            },
+                            768: {
+                                slidesPerView: 1.15,
+                                spaceBetween: 35,
+                            },
+                            1024: {
+                                slidesPerView: 1.1,
+                                spaceBetween: 60,
+                            },
+                        }}
+                        className="w-full trade-corners-swiper"
+                    >
+                        {trades.map((trade) => (
+                            <SwiperSlide key={trade.id}>
+                                <div className="group cursor-pointer">
+                                    <div className="relative overflow-hidden flex flex-col md:flex-row items-center gap-5 md:gap-20">
+                                        <div className="image-wrapper rounded-lg h-full w-full md:w-[60%] relative">
+                                            <Image
+                                                src={trade.image}
+                                                alt={`Slide ${trade.id}`}
+                                                className="w-full h-[300px] transition-transform duration-300"
+                                                height={305}
+                                                width={400}
+                                            />
+                                        </div>
+                                        <div className='trade-info-wrapper w-[95%]'>
+                                            <Typography variant='h3' className='mb-2 text-[var(--color-violet-40)]'>{trade.title}</Typography>
+                                            <Typography variant='body-l' className='mb-5'>{trade.date}</Typography>
+                                            <Typography variant='body-m' className='text-[var(--color-grey-60)]' dangerouslySetInnerHTML={{ __html: trade.description }}></Typography>
+                                        </div>
+                                    </div>
+                                </div>
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default TradeCorners;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Work_Sans, PT_Serif } from "next/font/google";
+import { Work_Sans, PT_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer"
@@ -15,6 +15,11 @@ const ptSerif = PT_Serif({
   weight: ["400", "700"],
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
 export const metadata: Metadata = {
   title: "Dhamecha",
   description: "",
@@ -28,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${workSans.variable} ${ptSerif.variable} antialiased min-h-screen`}
+        className={`${workSans.variable} ${ptSerif.variable} ${inter.variable} antialiased min-h-screen`}
       >
         <Header />
         <main>{children}</main>

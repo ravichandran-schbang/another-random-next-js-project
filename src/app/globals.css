@@ -20,21 +20,21 @@
   --violet-10: #B7A2D2;
   --violet-5: #F3EDF8;
 
-  --text-h1-size: 45px;
-  --text-h1-italic-size: 61px;
-  --text-h2-l-size: 40px;
-  --text-h2-l-italic-size: 54px;
-  --text-h2-m-size: 32px;
-  --text-h2-s-size: 28px;
-  --text-h3-size: 22px;
-  --text-body-size: 20px;
-  --text-body-xl-size: 20px;
-  --text-body-l-size: 18px;
+  --text-h1-size: 62px;
+  --text-h1-italic-size: 62px;
+  --text-h2-l-size: 48px;
+  --text-h2-l-italic-size: 48px;
+  --text-h2-m-size: 40px;
+  --text-h2-s-size: 14px;
+  --text-h3-size: 32px;
+  --text-body-size: 24px;
+  --text-body-xl-size: 24px;
+  --text-body-l-size: 20px;
   --text-body-m-size: 16px;
   --text-body-s-size: 14px;
   --text-button-m-size: 16px;
   --text-button-s-size: 14px;
-  --text-caption-size: 12px;
+  --text-nav-item: 15px;
   --text-stat-number-size: 76px;
   --text-stat-label-size: 20px;
 }
@@ -44,6 +44,7 @@
   --color-foreground: var(--foreground);
   --font-workSans: var(--font-work-sans);
   --font-ptSerif: var(--font-pt-serif);
+  --font-inter: var(--font-inter);
 
   --color-grey-60: var(--grey-60);
   --color-grey-40: var(--grey-40);
@@ -77,11 +78,10 @@
   --fontSize-body-s: var(--text-body-s-size);
   --fontSize-button-m: var(--text-button-m-size);
   --fontSize-button-s: var(--text-button-s-size);
-  --fontSize-caption: var(--text-caption-size);
+  --fontSize-caption: var(--text-nav-item);
   --fontSize-stat-number: var(--text-stat-number-size);
   --fontSize-stat-label: var(--text-stat-label-size);
 }
-
 
 html,
 body {
@@ -90,24 +90,154 @@ body {
   font-family: var(--font-work-sans);
 }
 
-@media (max-width: 768px) {
-  :root {
-    /* Mobile Typography */
-    --text-h1-size: 28px;
-    --text-h1-italic-size: 38px;
-    --text-h2-l-size: 24px;
-    --text-h2-l-italic-size: 32px;
-    --text-h2-m-size: 21px;
-    --text-h2-s-size: 18px;
-    --text-h3-size: 16px;
-    --text-body-size: 22px;
-    --text-body-xl-size: 22px;
-    --text-body-l-size: 16px;
-    --text-body-m-size: 14px;
-    --text-body-s-size: 12px;
-    --text-stat-number-size: 36px;
-    --text-stat-label-size: 16px;
-  }
+/* ================================
+   TYPOGRAPHY UTILITY CLASSES
+   ================================ */
+
+/* Headings */
+.text-h1 {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-h1-size);
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: -2%;
+}
+
+.text-h1 i {
+  font-family: var(--font-pt-serif);
+  font-size: var(--text-h1-italic-size);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 110%;
+  letter-spacing: 0%;
+}
+
+.text-h1-italic {
+  font-family: var(--font-pt-serif);
+  font-size: var(--text-h1-italic-size);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 110%;
+  letter-spacing: 0%;
+}
+
+.text-h2-l {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-h2-l-size);
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: -2%;
+}
+
+.text-h2-l-italic {
+  font-family: var(--font-pt-serif);
+  font-size: var(--text-h2-l-italic-size);
+  font-weight: 400;
+  /* Regular */
+  font-style: italic;
+  line-height: 140%;
+  letter-spacing: -2%;
+}
+
+.text-h2-m {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-h2-m-size);
+  font-weight: 400;
+  /* Regular */
+  line-height: 140%;
+  letter-spacing: -1%;
+}
+
+.text-h2-s {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-h2-s-size);
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 14%;
+  text-transform: uppercase;
+}
+
+.text-h3 {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-h3-size);
+  font-weight: 400;
+  line-height: 160%;
+  letter-spacing: -2%;
+}
+
+/* Body Text */
+.text-body-xl {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-body-xl-size);
+  font-weight: 400;
+  line-height: 170%;
+  letter-spacing: -2%;
+}
+
+.text-body-l {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-body-l-size);
+  font-weight: 400;
+  line-height: 160%;
+  letter-spacing: 0%;
+}
+
+.text-body-m {
+  font-family: var(--font-inter);
+  font-size: var(--text-body-m-size);
+  font-weight: 400;
+  line-height: 160%;
+  letter-spacing: 0%;
+}
+
+.text-body-s {
+  font-family: var(--font-inter);
+  font-size: var(--text-body-s-size);
+  font-weight: 400;
+  line-height: 170%;
+  letter-spacing: 0%;
+}
+
+/* UI Elements */
+.text-button-m {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-button-m-size);
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.text-button-s {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-button-s-size);
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 14%;
+}
+
+.text-nav-item {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-nav-item);
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+/* Statistics */
+.text-stat-number {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-stat-number-size);
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: -5%;
+}
+
+.text-stat-label {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-stat-label-size);
+  font-weight: 500;
+  line-height: 160%;
+  letter-spacing: 0%;
 }
 
 /* Custom Container */
@@ -121,6 +251,26 @@ body {
   .custom-container {
     width: 100%;
     padding: 0 20px;
+  }
+
+  :root {
+    --text-h1-size: 36px;
+    --text-h1-italic-size: 36px;
+    --text-h2-l-size: 28px;
+    --text-h2-l-italic-size: 28px;
+    --text-h2-m-size: 24px;
+    --text-h2-s-size: 14px;
+    --text-h3-size: 22px;
+    --text-body-size: 20px;
+    --text-body-xl-size: 20px;
+    --text-body-l-size: 16px;
+    --text-body-m-size: 16px;
+    --text-body-s-size: 14px;
+    --text-button-m-size: 16px;
+    --text-button-s-size: 14px;
+    --text-nav-item: 15px;
+    --text-stat-number-size: 40px;
+    --text-stat-label-size: 16px;
   }
 }
 
@@ -145,3 +295,30 @@ body {
     --foreground: #ededed;
   }
 } */
+
+.swiper-pagination-custom {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-pagination-custom .swiper-pagination-bullet {
+  width: 35px;
+  height: 3.5px;
+  background: #D0D0D0;
+  opacity: 1;
+  margin: 0 !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.swiper-pagination-custom .swiper-pagination-bullet-active {
+  background: var(--color-violet-40);
+  width: 70px;
+  border-radius: 4px;
+}
