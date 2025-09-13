@@ -59,8 +59,9 @@ const VideoBanner: React.FC<VideoBannerProps> = ({
                     {/* CTA Button */}
                     <button
                         onClick={handleButtonClick}
-                        className="inline-flex items-center px-8 py-4 bg-[var(--color-violet-40)] hover:bg-indigo-700 text-button-m text-white  rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        className=" cursor-pointer relative inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[var(--color-violet-40)] text-white/80 w-[25%] rounded-full  text-button-m uppercase  overflow-hidden z-[1] transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:text-[var(--color-violet-40)] group"
                     >
+                        <span className="white-dot-animation "></span>
                         <span dangerouslySetInnerHTML={{ __html: buttonText }} />
                     </button>
                 </div>

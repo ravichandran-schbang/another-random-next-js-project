@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronRight, Play, Pause, Plus, Minus } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import Typography from '../typography';
 
 interface AccordionItem {

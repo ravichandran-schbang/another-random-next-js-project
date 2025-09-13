@@ -73,6 +73,19 @@ const TradeCorners: React.FC = () => {
         return () => window.removeEventListener('resize', checkDesktop);
     }, [trades.length, isDesktop]);
 
+    // Navigation handlers
+    const handlePrevClick = () => {
+        if (swiperRef.current) {
+            swiperRef.current.slidePrev();
+        }
+    };
+
+    const handleNextClick = () => {
+        if (swiperRef.current) {
+            swiperRef.current.slideNext();
+        }
+    };
+
     return (
         <div className="w-full">
             {/* Header */}
@@ -86,7 +99,8 @@ const TradeCorners: React.FC = () => {
                 {showNavigation && (
                     <div className="hidden lg:flex gap-2">
                         <button
-                            className="tradeSwiper-button-prev-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
+                            onClick={handlePrevClick}
+                            className="tradeSwiper-button-prev-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer hover:opacity-70"
                             aria-label="Previous slide"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 41 40" fill="none">
@@ -97,7 +111,8 @@ const TradeCorners: React.FC = () => {
                             </svg>
                         </button>
                         <button
-                            className="tradeSwiper-button-next-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
+                            onClick={handleNextClick}
+                            className="tradeSwiper-button-next-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer hover:opacity-70"
                             aria-label="Next slide"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 41 40" fill="none">
@@ -114,25 +129,27 @@ const TradeCorners: React.FC = () => {
                 <div className="relative">
                     {/* Mobile Navigation Overlay - Positioned over the swiper */}
                     {showMobileNavigation && (
-                        <div className="lg:hidden absolute inset-0 pointer-events-none z-10 flex items-center justify-between px-4">
+                        <div className="lg:hidden absolute inset-0 h-fit top-[20%] pointer-events-none z-10 flex items-center justify-between ">
                             <button
-                                className="tradeSwiper-button-prev-mobile w-10 h-10 flex items-center justify-center transition-all cursor-pointer pointer-events-auto bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white/90"
+                                onClick={handlePrevClick}
+                                className="tradeSwiper-button-prev-mobile w-10 h-10 flex items-center justify-center transition-all cursor-pointer pointer-events-auto active:scale-95"
                                 aria-label="Previous slide"
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 41 40" fill="none">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="41" viewBox="0 0 40 41" fill="none">
                                     <g opacity="1">
-                                        <path d="M34.25 20H6.75" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        <path d="M18 8.75L6.75 20L18 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M33.75 20.48H6.25" stroke="#F3EDF8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M17.5 9.22998L6.25 20.48L17.5 31.73" stroke="#F3EDF8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                     </g>
                                 </svg>
                             </button>
                             <button
-                                className="tradeSwiper-button-next-mobile w-10 h-10 flex items-center justify-center transition-all cursor-pointer pointer-events-auto bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white/90"
+                                onClick={handleNextClick}
+                                className="tradeSwiper-button-next-mobile w-10 h-10 flex items-center justify-center transition-all cursor-pointer pointer-events-auto active:scale-95"
                                 aria-label="Next slide"
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 41 40" fill="none">
-                                    <path d="M6.75 20H34.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                    <path d="M23 8.75L34.25 20L23 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="41" viewBox="0 0 40 41" fill="none">
+                                    <path d="M6.25 20.48H33.75" stroke="#F3EDF8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    <path d="M22.5 9.22998L33.75 20.48L22.5 31.73" stroke="#F3EDF8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
                             </button>
                         </div>
@@ -142,8 +159,9 @@ const TradeCorners: React.FC = () => {
                         modules={[Navigation, Pagination]}
                         spaceBetween={50}
                         slidesPerView={1}
-                        onSwiper={(tradeSwiper) => {
-                            swiperRef.current = tradeSwiper;
+                        loop={false} // Enable loop for better navigation experience
+                        onSwiper={(swiper) => {
+                            swiperRef.current = swiper;
                         }}
                         breakpoints={{
                             640: {

@@ -13,7 +13,8 @@ const CompanyDescription = () => {
                     }}
                 />
 
-                <button className="inline-flex items-center px-6 py-3 border border-purple-300 text-purple-600 rounded-full hover:bg-purple-50 transition-colors duration-200 font-medium text-sm uppercase tracking-wider">
+                <button className="relative inline-flex items-center justify-center gap-2.5 px-6 py-3 border-2 border-[var(--color-violet-40)] text-[var(--color-violet-40)] w-[15%] rounded-full font-medium text-sm uppercase tracking-wider overflow-hidden z-[1] transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:text-white hover:[var(--color-violet-40)] group">
+                    <span className="dot-animation "></span>
                     WHO WE ARE
                 </button>
             </div>

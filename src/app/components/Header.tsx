@@ -8,6 +8,7 @@ import Typography from '@/app/components/typography';
 import Marquee from '@/app/components/ui/marquee';
 import SearchInput from '@/app/components/search';
 import Image from 'next/image';
+import { FadeInReveal } from "./ScrollReveal";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -36,90 +37,93 @@ const Header = () => {
 
         {/* Main Header */}
         <header className="bg-background border-b border-grey-10">
-          <div className="custom-container mx-auto">
-            <div className="flex items-center justify-between h-16 lg:h-20 ">
-              {/* Logo */}
-              <Link href="/" className="flex items-center space-x-2 z-50">
-                <Image
-                  src="/Dhamechalogo.png"
-                  alt="logo"
-                  width={173}
-                  height={34}
-                  className="w-32 sm:w-40 lg:w-44"
-                  objectPosition="center"
-                />
-              </Link>
+          <FadeInReveal>
+            <div className="custom-container mx-auto">
+              <div className="flex items-center justify-between h-16 lg:h-20 ">
+                {/* Logo */}
+                <Link href="/" className="flex items-center space-x-2 z-50">
+                  <Image
+                    src="/Dhamechalogo.png"
+                    alt="logo"
+                    width={173}
+                    height={34}
+                    className="w-32 sm:w-40 lg:w-44"
+                    objectPosition="center"
+                  />
+                </Link>
 
-              {/* Desktop Navigation - Hidden on tablets and below */}
-              <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-                {navigation.map((item) => (
+                {/* Desktop Navigation - Hidden on tablets and below */}
+                <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                  {navigation.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className={`transition-colors hover:text-violet-80 ${isActive(item.href)
+                        ? 'text-violet-80 font-medium'
+                        : 'text-foreground'
+                        }`}
+                    >
+                      <Typography variant="nav">
+                        {item.name}
+                      </Typography>
+                    </Link>
+                  ))}
+                </nav>
+
+                {/* Desktop Search and Login - Hidden on tablets and below */}
+                <div className="hidden lg:flex items-center space-x-4">
+                  {/* Desktop Search Bar */}
+                  <SearchInput containerClassName="w-48 xl:w-64" />
+
+                  {/* Login Button - Desktop only */}
                   <Link
-                    key={item.name}
-                    href={item.href}
-                    className={`transition-colors hover:text-violet-80 ${isActive(item.href)
-                      ? 'text-violet-80 font-medium'
-                      : 'text-foreground'
-                      }`}
+                    href="/login"
+                    className="flex items-center space-x-2 text-foreground hover:text-violet-80 transition-colors"
                   >
-                    <Typography variant="nav">
-                      {item.name}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M5.9812 18.6909C6.54549 17.5795 7.40654 16.6459 8.4689 15.9939C9.53126 15.3418 10.7534 14.9966 12 14.9966C13.2465 14.9966 14.4686 15.3418 15.531 15.9939C16.5934 16.6459 17.4544 17.5795 18.0187 18.6909" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M12 15C14.0711 15 15.75 13.3211 15.75 11.25C15.75 9.17893 14.0711 7.5 12 7.5C9.92893 7.5 8.25 9.17893 8.25 11.25C8.25 13.3211 9.92893 15 12 15Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <Typography variant="button-m" className="text-inherit">
+                      Login
                     </Typography>
                   </Link>
-                ))}
-              </nav>
-
-              {/* Desktop Search and Login - Hidden on tablets and below */}
-              <div className="hidden lg:flex items-center space-x-4">
-                {/* Desktop Search Bar */}
-                <SearchInput containerClassName="w-48 xl:w-64" />
-
-                {/* Login Button - Desktop only */}
-                <Link
-                  href="/login"
-                  className="flex items-center space-x-2 text-foreground hover:text-violet-80 transition-colors"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M5.9812 18.6909C6.54549 17.5795 7.40654 16.6459 8.4689 15.9939C9.53126 15.3418 10.7534 14.9966 12 14.9966C13.2465 14.9966 14.4686 15.3418 15.531 15.9939C16.5934 16.6459 17.4544 17.5795 18.0187 18.6909" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M12 15C14.0711 15 15.75 13.3211 15.75 11.25C15.75 9.17893 14.0711 7.5 12 7.5C9.92893 7.5 8.25 9.17893 8.25 11.25C8.25 13.3211 9.92893 15 12 15Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <Typography variant="button-m" className="text-inherit">
-                    Login
-                  </Typography>
-                </Link>
-              </div>
-
-              {/* Mobile/Tablet Menu Button - Visible on tablets and below */}
-              <button
-                className="lg:hidden relative w-10 h-10 flex items-center justify-center focus:outline-none z-50"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-label="Toggle menu"
-                aria-expanded={isMenuOpen}
-              >
-                <div className="w-6 h-5 relative flex flex-col justify-between">
-                  {/* Animated Hamburger Lines */}
-                  <span
-                    className={`block h-0.5 w-full bg-current transform transition-all duration-300 ease-in-out ${isMenuOpen
-                      ? 'rotate-45 translate-y-2 bg-violet-80'
-                      : 'translate-y-0'
-                      }`}
-                  />
-                  <span
-                    className={`block h-0.5 w-full bg-current transition-all duration-200 ease-in-out ${isMenuOpen
-                      ? 'opacity-0 bg-violet-80'
-                      : 'opacity-100'
-                      }`}
-                  />
-                  <span
-                    className={`block h-0.5 w-full bg-current transform transition-all duration-300 ease-in-out ${isMenuOpen
-                      ? '-rotate-45 -translate-y-2 bg-violet-80'
-                      : 'translate-y-0'
-                      }`}
-                  />
                 </div>
-              </button>
+
+                {/* Mobile/Tablet Menu Button - Visible on tablets and below */}
+                <button
+                  className="lg:hidden relative w-10 h-10 flex items-center justify-center focus:outline-none z-50"
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  aria-label="Toggle menu"
+                  aria-expanded={isMenuOpen}
+                >
+                  <div className="w-6 h-5 relative flex flex-col justify-between">
+                    {/* Animated Hamburger Lines */}
+                    <span
+                      className={`block h-0.5 w-full bg-current transform transition-all duration-300 ease-in-out ${isMenuOpen
+                        ? 'rotate-45 translate-y-2 bg-violet-80'
+                        : 'translate-y-0'
+                        }`}
+                    />
+                    <span
+                      className={`block h-0.5 w-full bg-current transition-all duration-200 ease-in-out ${isMenuOpen
+                        ? 'opacity-0 bg-violet-80'
+                        : 'opacity-100'
+                        }`}
+                    />
+                    <span
+                      className={`block h-0.5 w-full bg-current transform transition-all duration-300 ease-in-out ${isMenuOpen
+                        ? '-rotate-45 -translate-y-2 bg-violet-80'
+                        : 'translate-y-0'
+                        }`}
+                    />
+                  </div>
+                </button>
+              </div>
             </div>
-          </div>
+          </FadeInReveal>
+
         </header>
       </div>
 
