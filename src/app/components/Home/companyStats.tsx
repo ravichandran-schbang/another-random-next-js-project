@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, use } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 const CompanyStats = () => {
     const [isVisible, setIsVisible] = useState(false);

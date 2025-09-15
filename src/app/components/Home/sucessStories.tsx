@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 // Import Swiper React components
@@ -10,6 +10,8 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import Typography from '../typography';
+import { SplitTextReveal, WordReveal } from '../ScrollReveal';
+import ButtonLine from "../ui/ButtonLineAnimation"
 
 const RetailerSuccessSlider = () => {
     const [activeIndex, setActiveIndex] = useState(0);
@@ -17,6 +19,8 @@ const RetailerSuccessSlider = () => {
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
     const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
     const swiperRef = useRef<any>(null);
+    const isAnimatingRef = useRef(false);
+    const componentMountedRef = useRef(false);
 
     const stories = [
         {
@@ -71,15 +75,22 @@ const RetailerSuccessSlider = () => {
 
     useEffect(() => {
         contentRefs.current = contentRefs.current.slice(0, stories.length);
+        componentMountedRef.current = true;
+
+        return () => {
+            componentMountedRef.current = false;
+        };
     }, [stories.length]);
 
-    const animateContent = (index: number, isActive: boolean) => {
+    const animateContent = useCallback((index: number, isActive: boolean) => {
         const contentEl = contentRefs.current[index];
         if (!contentEl) return;
 
         const elements = contentEl.querySelectorAll('.animate-element');
 
         if (isActive) {
+            isAnimatingRef.current = true;
+
             gsap.set(contentEl, {
                 opacity: 1,
                 width: 'auto',
@@ -88,14 +99,19 @@ const RetailerSuccessSlider = () => {
             });
 
             gsap.set(elements, {
-                y: 40,
+                x: 100,
                 opacity: 0
             });
 
-            const tl = gsap.timeline({ delay: 0.3 });
+            const tl = gsap.timeline({
+                delay: 0.3,
+                onComplete: () => {
+                    isAnimatingRef.current = false;
+                }
+            });
 
             tl.to(elements, {
-                y: 0,
+                x: 0,
                 opacity: 1,
                 duration: 0.8,
                 ease: "power1.inOut"
@@ -118,67 +134,124 @@ const RetailerSuccessSlider = () => {
                 }
             });
         }
-    };
+    }, []);
 
-    // Desktop autoplay effect
-    useEffect(() => {
-        if (isMobile) return; // Skip if mobile
+    // Clear interval helper
+    const clearAutoplay = useCallback(() => {
+        if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+        }
+    }, []);
 
-        const startAutoPlay = () => {
-            intervalRef.current = setInterval(() => {
+    // Start autoplay helper
+    const startAutoplay = useCallback(() => {
+        clearAutoplay();
+
+        intervalRef.current = setInterval(() => {
+            if (!isAnimatingRef.current && componentMountedRef.current) {
                 setActiveIndex((prevIndex) => {
-                    const newIndex = prevIndex === stories.length - 1 ? 0 : prevIndex + 1;
+                    const newIndex = (prevIndex + 1) % stories.length;
                     return newIndex;
                 });
-            }, 5000);
-        };
+            }
+        }, 5000);
+    }, [stories.length, clearAutoplay]);
 
-        startAutoPlay();
+    // Desktop autoplay effect with proper cleanup
+    useEffect(() => {
+        if (isMobile) {
+            clearAutoplay();
+            return;
+        }
+
+        // Small delay to ensure component is fully mounted
+        const timeoutId = setTimeout(() => {
+            startAutoplay();
+        }, 100);
 
         return () => {
-            if (intervalRef.current) {
-                clearInterval(intervalRef.current);
-            }
+            clearTimeout(timeoutId);
+            clearAutoplay();
         };
-    }, [stories.length, isMobile]);
+    }, [isMobile, startAutoplay, clearAutoplay]);
 
-    // Handle active index change for desktop
+    // Handle active index change for desktop with proper animation queue
     useEffect(() => {
-        if (isMobile) return; // Skip if mobile
+        if (isMobile) return;
 
+        // Ensure previous animations are completed before starting new ones
         stories.forEach((_, index) => {
             animateContent(index, index === activeIndex);
         });
-    }, [activeIndex, stories, isMobile]);
+    }, [activeIndex, stories, isMobile, animateContent]);
 
     // Handle manual card click for desktop
-    const handleCardClick = (index: number) => {
-        if (index === activeIndex) return;
+    const handleCardClick = useCallback((index: number) => {
+        if (index === activeIndex || isAnimatingRef.current) return;
 
+        // Clear existing autoplay
+        clearAutoplay();
+
+        // Set new active index
         setActiveIndex(index);
-        if (intervalRef.current) {
-            clearInterval(intervalRef.current);
-        }
+
+        // Restart autoplay after a longer delay
         setTimeout(() => {
-            intervalRef.current = setInterval(() => {
-                setActiveIndex((prevIndex) =>
-                    prevIndex === stories.length - 1 ? 0 : prevIndex + 1
-                );
-            }, 5000);
+            if (componentMountedRef.current && !isMobile) {
+                startAutoplay();
+            }
         }, 7000);
-    };
+    }, [activeIndex, isMobile, clearAutoplay, startAutoplay]);
+
+    // Intersection Observer for viewport detection
+    useEffect(() => {
+        if (isMobile) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting && !isMobile) {
+                        // Component is in viewport, restart autoplay
+                        startAutoplay();
+                    } else {
+                        // Component is out of viewport, stop autoplay
+                        clearAutoplay();
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        const sliderElement = document.querySelector('.desktop-slider-container');
+        if (sliderElement) {
+            observer.observe(sliderElement);
+        }
+
+        return () => {
+            if (sliderElement) {
+                observer.unobserve(sliderElement);
+            }
+            clearAutoplay();
+        };
+    }, [isMobile, startAutoplay, clearAutoplay]);
 
     return (
         <div className="w-full">
             {/* Header */}
             <div className="mb-8 md:px-0">
-                <Typography variant='h2-s' className='mb-2'>SUCCESS STORIES</Typography>
+                <SplitTextReveal splitType="words" stagger={0.05}>
+                    <Typography variant='h2-s' className='mb-2'>SUCCESS STORIES</Typography>
+                </SplitTextReveal>
 
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <Typography variant='h2-m' className='md:w-[50%]'>See How Retailers Grow With DMART Retailer Club</Typography>
+                    <WordReveal stagger={0.1} duration={0.6}>
+                        <Typography variant='h2-m' className='md:w-[70%]'>See How Retailers Grow With DMART Retailer Club</Typography>
+                    </WordReveal>
 
-                    <button className="hidden md:block px-6 py-2 text-button-m border border-[var(--color-violet-40)] rounded-full  text-[var(--color-violet-40)]">
-                        LEARN ABOUT THE CLUB
+                    <button className="hidden relative md:inline-flex items-center cursor-pointer justify-center gap-2.5 px-6 py-3 border-2 border-[var(--color-violet-40)] text-[var(--color-violet-40)] w-[20%] rounded-full text-button-m uppercase  overflow-hidden z-[1] transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:text-white hover:[var(--color-violet-40)] group">
+                        <span className="dot-animation "></span>
+                        Learn about the club
                     </button>
                 </div>
             </div>
@@ -194,10 +267,9 @@ const RetailerSuccessSlider = () => {
                         centeredSlides={false}
                         speed={1800}
                         autoplay={{
-                            delay: 1100,
+                            delay: 5000,
                             disableOnInteraction: false,
                         }}
-
                         onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
                         className="pb-12"
                     >
@@ -237,7 +309,7 @@ const RetailerSuccessSlider = () => {
                 </div>
             ) : (
                 /* Desktop Cards Container */
-                <div className="flex gap-4 h-96">
+                <div className="desktop-slider-container flex gap-4 h-96">
                     {stories.map((story, index) => (
                         <div
                             key={story.id}
@@ -280,9 +352,7 @@ const RetailerSuccessSlider = () => {
                                         <Typography variant='body-xl' className='pb-3'>{story.name}</Typography>
                                         <Typography variant='body-m' className='pb-4 opacity-[0.7] md:w-[90%]'>{story.description}</Typography>
 
-                                        <button className="inline-flex items-center text-button-s text-[var(--color-violet-40)]  border-b-[1px] w-fit pb-1 uppercase">
-                                            {story.cta}
-                                        </button>
+                                        <ButtonLine title={story.cta} className='w-fit'></ButtonLine>
                                     </div>
                                 </div>
                             </div>
@@ -297,8 +367,6 @@ const RetailerSuccessSlider = () => {
                     LEARN ABOUT THE CLUB
                 </button>
             </div>
-
-
         </div>
     );
 };

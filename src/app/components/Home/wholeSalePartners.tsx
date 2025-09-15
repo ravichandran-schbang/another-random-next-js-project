@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import Typography from '../typography';
+import { SplitTextReveal, WordReveal, ScrollGroup, SlideInRightGroup } from '../ScrollReveal';
+import ButtonLine from "../ui/ButtonLineAnimation"
 
 interface AccordionItem {
     id: string;
@@ -17,6 +19,7 @@ const CustomAccordion: React.FC = () => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isAutoPlay, setIsAutoPlay] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
+    const [isTransitioning, setIsTransitioning] = useState(false);
 
     // Refs for timing
     const startTimeRef = useRef<number>(Date.now());
@@ -24,9 +27,11 @@ const CustomAccordion: React.FC = () => {
     const animationFrameRef = useRef<number | null>(null);
     const progressBarRef = useRef<HTMLDivElement>(null);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+    const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
     // Configuration
-    const AUTOPLAY_DURATION = 10000; // 10 seconds per item to match jQuery version
+    const AUTOPLAY_DURATION = 5000; // 5 seconds per item
+    const TRANSITION_DURATION = 400; // Smooth transition duration in ms
 
     // Sample data - replace with your actual content
     const accordionData: AccordionItem[] = [
@@ -72,6 +77,12 @@ const CustomAccordion: React.FC = () => {
         }
     ];
 
+    // Calculate dynamic height for smooth transitions
+    const getContentHeight = (index: number) => {
+        if (!contentRefs.current[index]) return '0px';
+        return `${contentRefs.current[index].scrollHeight}px`;
+    };
+
     // Start timer function
     const startTimer = () => {
         // Reset timer values
@@ -111,22 +122,38 @@ const CustomAccordion: React.FC = () => {
         }, AUTOPLAY_DURATION);
     };
 
-    // Move to next accordion
+    // Move to next accordion with smooth transition
     const moveToNextAccordion = () => {
-        setActiveIndex((prevIndex) => (prevIndex + 1) % accordionData.length);
+        setIsTransitioning(true);
+        const nextIndex = (activeIndex + 1) % accordionData.length;
+
+        // Add a small delay to prevent jitter
+        setTimeout(() => {
+            setActiveIndex(nextIndex);
+            setTimeout(() => {
+                setIsTransitioning(false);
+            }, TRANSITION_DURATION);
+        }, 50);
     };
 
     // Handle accordion click
     const handleAccordionClick = (index: number) => {
-        if (index !== activeIndex) {
+        if (index !== activeIndex && !isTransitioning) {
             // Clear existing timeout
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
                 timeoutRef.current = null;
             }
 
-            // Update active index
-            setActiveIndex(index);
+            setIsTransitioning(true);
+
+            // Small delay for smoother transition
+            setTimeout(() => {
+                setActiveIndex(index);
+                setTimeout(() => {
+                    setIsTransitioning(false);
+                }, TRANSITION_DURATION);
+            }, 50);
         }
     };
 
@@ -155,7 +182,7 @@ const CustomAccordion: React.FC = () => {
 
     // Effect for handling autoplay
     useEffect(() => {
-        if (isAutoPlay && !isPaused) {
+        if (isAutoPlay && !isPaused && !isTransitioning) {
             startTimer();
         }
 
@@ -168,17 +195,21 @@ const CustomAccordion: React.FC = () => {
                 cancelAnimationFrame(animationFrameRef.current);
             }
         };
-    }, [activeIndex, isAutoPlay]);
+    }, [activeIndex, isAutoPlay, isTransitioning]);
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen overflow-hidden">
             <div className="w-full h-full">
                 {/* Header */}
                 <div className="mb-6 md:mb-12">
-                    <Typography variant='h2-s'>WHY DHAMECHA</Typography>
-                    <Typography variant='h2-m' className='tracking-[-0.24px] md:tracking-[-0.4px] md:w-[50%]'>
-                        We're The Wholesale Partner Who Gets Retail And Partnerships
-                    </Typography>
+                    <SplitTextReveal splitType="words" stagger={0.05}>
+                        <Typography variant='h2-s'>WHY DHAMECHA</Typography>
+                    </SplitTextReveal>
+                    <WordReveal stagger={0.1} duration={0.6}>
+                        <Typography variant='h2-m' className='tracking-[-0.24px] md:tracking-[-0.4px] md:w-[50%]'>
+                            We're The Wholesale Partner Who Gets Retail And Partnerships
+                        </Typography>
+                    </WordReveal>
                 </div>
 
                 {/* Main Content */}
@@ -189,12 +220,16 @@ const CustomAccordion: React.FC = () => {
                         {accordionData.map((item, index) => (
                             <div
                                 key={item.id}
-                                className={`absolute inset-0 transition-all duration-1000 ease-in-out ${index === activeIndex
+                                className={`absolute inset-0 transition-all ease-in-out ${index === activeIndex
                                     ? 'opacity-100 translate-x-0 scale-100 z-10'
                                     : index < activeIndex
                                         ? 'opacity-0 -translate-x-full scale-95 z-0'
                                         : 'opacity-0 translate-x-full scale-95 z-0'
                                     }`}
+                                style={{
+                                    transitionDuration: `${TRANSITION_DURATION * 2}ms`,
+                                    transitionDelay: index === activeIndex ? '100ms' : '0ms'
+                                }}
                             >
                                 <img
                                     src={item.image}
@@ -216,28 +251,57 @@ const CustomAccordion: React.FC = () => {
                         {accordionData.map((item, index) => (
                             <div
                                 key={item.id}
-                                className={`accordion-item relative cursor-pointer transition-all duration-300 ${index === activeIndex ? 'opacity-100 active' : 'opacity-60 hover:opacity-80'
+                                className={`accordion-item relative cursor-pointer transition-all ${index === activeIndex ? 'opacity-100 active' : 'opacity-60 hover:opacity-80'
                                     }`}
+                                style={{
+                                    transitionDuration: `${TRANSITION_DURATION}ms`,
+                                    transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)'
+                                }}
                                 onClick={() => handleAccordionClick(index)}
                             >
                                 {/* Main Content */}
-                                <div className={`relative pb-5 ${index === activeIndex ? 'border-b-2 border-[var(--color-violet-10)] pb-4' : 'border-b-[1.5px] border-[var(--color-violet-10)]'
-                                    }`}>
+                                <div
+                                    className={`relative pb-5 transition-all ${index === activeIndex
+                                        ? 'border-b-2 border-[var(--color-violet-10)] pb-4'
+                                        : 'border-b-[1.5px] border-[var(--color-violet-10)]'
+                                        }`}
+                                    style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}
+                                    data-scroll
+                                >
                                     <div className={`accordion-header flex items-start justify-between`}>
                                         <div className="flex items-start space-x-4 flex-1">
-                                            <Typography variant='body-l' className={`hidden lg:flex ${index === activeIndex ? 'text-[var(--color-violet-40)]' : 'text-[var(--color-foreground)]'}`}> {item.number}</Typography>
+                                            <Typography
+                                                variant='body-l'
+                                                className={`hidden lg:flex transition-colors ${index === activeIndex
+                                                    ? 'text-[var(--color-violet-40)]'
+                                                    : 'text-[var(--color-foreground)]'
+                                                    }`}
+                                                style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}
+                                            >
+                                                {item.number}
+                                            </Typography>
 
                                             <div className='flex-1'>
-                                                <div className={`flex items-centerś justify-between ${index === activeIndex ? 'mb-4 md:mb-3' : ''}`} >
-                                                    <Typography variant='body-l' className={` ${index === activeIndex ? 'text-[var(--color-violet-40)] mb-2' : 'text-[var(--color-foreground)]'
-                                                        }`}>{item.title}</Typography>
+                                                <div className={`flex items-center justify-between ${index === activeIndex ? 'mb-4 md:mb-3' : ''
+                                                    }`}>
+                                                    <Typography
+                                                        variant='body-l'
+                                                        className={`transition-colors ${index === activeIndex
+                                                            ? 'text-[var(--color-violet-40)] mb-2'
+                                                            : 'text-[var(--color-foreground)]'
+                                                            }`}
+                                                        style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}
+                                                    >
+                                                        {item.title}
+                                                    </Typography>
 
                                                     {/* Plus/Minus Icon - Only shown on mobile */}
                                                     <div className="lg:hidden ml-4 flex-shrink-0">
-                                                        <div className={`w-8 h-8  flex items-center justify-center transition-all duration-300 ${index === activeIndex
-                                                            ? ' text-[var(--color-violet-20)]'
+                                                        <div className={`w-8 h-8 flex items-center justify-center transition-all ${index === activeIndex
+                                                            ? 'text-[var(--color-violet-20)]'
                                                             : 'text-[var(--color-violet-20)]'
-                                                            }`}>
+                                                            }`}
+                                                            style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}>
                                                             {index === activeIndex ? (
                                                                 <Minus className="w-5 h-4" />
                                                             ) : (
@@ -247,42 +311,59 @@ const CustomAccordion: React.FC = () => {
                                                     </div>
                                                 </div>
 
-                                                {/* Expandable Content */}
-                                                <div className={`accordion-content overflow-hidden transition-all duration-300 ${index === activeIndex ? 'max-h-96 opacity-100 active' : 'max-h-0 opacity-0'
-                                                    }`}>
-
-                                                    {/* Mobile Image - Only shown on mobile when accordion is active */}
-                                                    <div className="lg:hidden mb-4">
-                                                        <div className="relative h-48 overflow-hidden rounded-lg bg-gray-100">
-                                                            <img
-                                                                src={item.image}
-                                                                alt={item.title}
-                                                                className="w-full h-full object-cover"
-                                                                onError={(e) => {
-                                                                    // Fallback for missing images
-                                                                    (e.target as HTMLImageElement).src = `https://via.placeholder.com/400x300/9333ea/ffffff?text=Slide+${index + 1}`;
-                                                                }}
-                                                            />
-                                                            {/* Gradient overlay for better text visibility */}
-                                                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                                                {/* Expandable Content with smooth height transition */}
+                                                <div
+                                                    className={`accordion-content overflow-hidden transition-all`}
+                                                    style={{
+                                                        maxHeight: index === activeIndex ? getContentHeight(index) : '0px',
+                                                        opacity: index === activeIndex ? 1 : 0,
+                                                        transitionDuration: `${TRANSITION_DURATION}ms`,
+                                                        transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                                                        transitionProperty: 'max-height, opacity'
+                                                    }}
+                                                >
+                                                    <div
+                                                        ref={(el) => { contentRefs.current[index] = el; }}
+                                                        className="transition-transform"
+                                                        style={{
+                                                            transform: index === activeIndex ? 'translateY(0)' : 'translateY(-10px)',
+                                                            transitionDuration: `${TRANSITION_DURATION}ms`,
+                                                            transitionDelay: index === activeIndex ? '100ms' : '0ms'
+                                                        }}
+                                                    >
+                                                        {/* Mobile Image - Only shown on mobile when accordion is active */}
+                                                        <div className="lg:hidden mb-4">
+                                                            <div className="relative h-48 overflow-hidden rounded-lg bg-gray-100">
+                                                                <img
+                                                                    src={item.image}
+                                                                    alt={item.title}
+                                                                    className="w-full h-full object-cover"
+                                                                    onError={(e) => {
+                                                                        // Fallback for missing images
+                                                                        (e.target as HTMLImageElement).src = `https://via.placeholder.com/400x300/9333ea/ffffff?text=Slide+${index + 1}`;
+                                                                    }}
+                                                                />
+                                                                {/* Gradient overlay for better text visibility */}
+                                                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                                                            </div>
                                                         </div>
+
+                                                        <Typography variant='body-m' className='text-[var(--color-grey-60)] mb-4'>
+                                                            {item.description}
+                                                        </Typography>
+
+                                                        {item.linkText && (
+                                                            <ButtonLine title={item.linkText}></ButtonLine>
+                                                        )}
                                                     </div>
-
-                                                    <Typography variant='body-m' className='text-[var(--color-grey-60)] mb-4'>{item.description}</Typography>
-
-                                                    {item.linkText && (
-                                                        <button className="inline-flex border-b-[1px] pb-2 items-center text-button-s text-[var(--color-violet-40)]">
-                                                            {item.linkText}
-                                                        </button>
-                                                    )}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    {/* Progress Bar - Only for active item on desktop */}
+                                    {/* Progress Bar - Only for active item */}
                                     {index === activeIndex && isAutoPlay && (
-                                        <div className="absolute bottom-[-1.5px] left-0 right-0 h-0.5 bg-[var(--color-violet-5)] ">
+                                        <div className="absolute bottom-[-1.5px] left-0 right-0 h-0.5 bg-[var(--color-violet-5)]">
                                             <div
                                                 id={`progressBar${index}`}
                                                 ref={index === activeIndex ? progressBarRef : null}
