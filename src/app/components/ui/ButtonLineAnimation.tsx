@@ -9,6 +9,7 @@ type ButtonProps = {
     href?: string;
     target?: string;
     className?: string;
+    darkBGText?: boolean
 };
 
 const Button = ({
@@ -16,13 +17,15 @@ const Button = ({
     href = "#",
     target,
     className,
+    darkBGText = false,
 }: ButtonProps) => {
 
     return (
         <Link href={href} target={target}>
             <button
                 className={clsx(
-                    `cursor-pointer underline-link relative is--alt flex  pb-2 items-center text-button-s text-[var(--color-violet-40)]`,
+                    `cursor-pointer underline-link relative  flex  pb-2 items-center text-button-s `,
+                    darkBGText ? 'is--alt-light text-[var(--color-violet-5)]' : 'is--alt text-[var(--color-violet-40)]',
                     className
                 )}
             >

@@ -3,8 +3,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import Typography from '../typography';
-import { SplitTextReveal, WordReveal, ScrollGroup, SlideInRightGroup } from '../ScrollReveal';
+import { SplitTextReveal, WordReveal } from '../ScrollReveal';
 import ButtonLine from "../ui/ButtonLineAnimation"
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+// Register ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
 
 interface AccordionItem {
     id: string;
@@ -20,6 +25,7 @@ const CustomAccordion: React.FC = () => {
     const [isAutoPlay, setIsAutoPlay] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
+    const [hasAnimated, setHasAnimated] = useState(false);
 
     // Refs for timing
     const startTimeRef = useRef<number>(Date.now());
@@ -28,6 +34,8 @@ const CustomAccordion: React.FC = () => {
     const progressBarRef = useRef<HTMLDivElement>(null);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
     const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const accordionItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const accordionContainerRef = useRef<HTMLDivElement>(null);
 
     // Configuration
     const AUTOPLAY_DURATION = 5000; // 5 seconds per item
@@ -76,6 +84,42 @@ const CustomAccordion: React.FC = () => {
             image: '/slide2.png'
         }
     ];
+
+    // Scroll-triggered animation for accordion items
+    useEffect(() => {
+        // Only run if we haven't animated yet
+        if (hasAnimated) return;
+
+        // Initially hide all accordion items
+        gsap.set(accordionItemRefs.current.filter(Boolean), {
+            opacity: 0,
+            x: 100
+        });
+
+        // Create ScrollTrigger for the accordion container
+        const scrollTrigger = ScrollTrigger.create({
+            trigger: accordionContainerRef.current,
+            start: "top 80%", // Start when top of container is 80% from top of viewport
+            onEnter: () => {
+                // Animate accordion items from right one by one
+                gsap.to(accordionItemRefs.current.filter(Boolean), {
+                    opacity: 1,
+                    x: 0,
+                    duration: 0.8,
+                    ease: "power1.in",
+                    stagger: 0.15,
+                    onComplete: () => {
+                        setHasAnimated(true);
+                    }
+                });
+            },
+        });
+
+        // Cleanup
+        return () => {
+            scrollTrigger.kill();
+        };
+    }, [hasAnimated]);
 
     // Calculate dynamic height for smooth transitions
     const getContentHeight = (index: number) => {
@@ -247,10 +291,11 @@ const CustomAccordion: React.FC = () => {
                     </div>
 
                     {/* Right Side - Accordion */}
-                    <div className="space-y-6">
+                    <div className="space-y-6" ref={accordionContainerRef}>
                         {accordionData.map((item, index) => (
                             <div
                                 key={item.id}
+                                ref={(el) => { accordionItemRefs.current[index] = el; }}
                                 className={`accordion-item relative cursor-pointer transition-all ${index === activeIndex ? 'opacity-100 active' : 'opacity-60 hover:opacity-80'
                                     }`}
                                 style={{
@@ -266,7 +311,6 @@ const CustomAccordion: React.FC = () => {
                                         : 'border-b-[1.5px] border-[var(--color-violet-10)]'
                                         }`}
                                     style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}
-                                    data-scroll
                                 >
                                     <div className={`accordion-header flex items-start justify-between`}>
                                         <div className="flex items-start space-x-4 flex-1">

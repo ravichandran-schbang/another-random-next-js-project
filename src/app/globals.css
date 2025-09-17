@@ -100,7 +100,7 @@ body {
 }
 
 .dot-animation:hover::before {
-  transform: scale(40);
+  transform: scale(55);
   transition: 0.5s all ease-in-out;
   @apply rounded-none bg-[var(--color-violet-40)];
 }
@@ -111,7 +111,7 @@ body {
 }
 
 .white-dot-animation:hover::before {
-  transform: scale(40);
+  transform: scale(55);
   transition: 0.5s all ease-in-out;
   @apply rounded-none bg-[var(--color-violet-5)] absolute;
 }
@@ -131,25 +131,44 @@ body {
   transform: scaleX(0) rotate(0.001deg);
 }
 
-.underline-link.is--alt::before {
+.underline-link::before,
+.underline-link.is--alt-light::before,
+.underline-link.is--alt-light::after {
+  content: "";
+  position: absolute;
+  bottom: 0em;
+  left: 0;
+  width: 100%;
+  height: 0.0625em;
+  background-color: var(--color-violet-5);
+  transition: transform 0.735s cubic-bezier(0.625, 0.05, 0, 1);
+  transform-origin: right;
+  transform: scaleX(0) rotate(0.001deg);
+}
+
+.underline-link.is--alt::before,
+.underline-link.is--alt-light::before {
   transform-origin: left;
   transform: scaleX(1) rotate(0.001deg);
   transition-delay: 0.3s;
 }
 
-.underline-link.is--alt:hover::before {
+.underline-link.is--alt:hover::before,
+.underline-link.is--alt-light:hover::before {
   transform-origin: right;
   transform: scaleX(0) rotate(0.001deg);
   transition-delay: 0s;
 }
 
-.underline-link.is--alt::after {
+.underline-link.is--alt::after,
+.underline-link.is--alt-light::after {
   transform-origin: right;
   transform: scaleX(0) rotate(0.001deg);
   transition-delay: 0s;
 }
 
-.underline-link.is--alt:hover::after {
+.underline-link.is--alt:hover::after,
+.underline-link.is--alt-light:hover::after {
   transform-origin: left;
   transform: scaleX(1) rotate(0.001deg);
   transition-delay: 0.3s;

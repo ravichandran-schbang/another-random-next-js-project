@@ -9,11 +9,57 @@ import { Autoplay, Pagination } from 'swiper/modules';
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
-import Typography from '../typography';
-import { SplitTextReveal, WordReveal } from '../ScrollReveal';
-import ButtonLine from "../ui/ButtonLineAnimation"
+import Typography from './typography';
+import { SplitTextReveal, WordReveal, FadeInGroup } from './ScrollReveal';
+import ButtonLine from "./ui/ButtonLineAnimation";
+import Button from "./ui/buttonAnimation";
+import clsx from "clsx";
 
-const RetailerSuccessSlider = () => {
+
+interface SuccessStoriesData {
+    id?: number;
+    title?: string | null;
+    sub_title_one?: string | null;
+    sub_title_two?: string | null;
+    section_cta?: {
+        id: number;
+        title: string;
+        link: string;
+    };
+    success_stories?: Array<{
+        id?: number;
+        documentId?: string;
+        title?: string;
+        slug?: string;
+        cta_title?: string;
+        description?: string;
+        media_desktop?: {
+            id: number;
+            documentId: string;
+            url: string;
+            alternativeText: string | null;
+            mime: string;
+            ext: string;
+            isUrlSigned?: boolean;
+        };
+        media_mobile?: {
+            id: number;
+            documentId: string;
+            url: string;
+            alternativeText: string | null;
+            mime: string;
+            ext: string;
+            isUrlSigned?: boolean;
+        };
+    }>;
+    darkBG?: boolean;
+}
+
+interface StoriesProps {
+    data: SuccessStoriesData;
+}
+
+const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isMobile, setIsMobile] = useState(false);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -22,44 +68,8 @@ const RetailerSuccessSlider = () => {
     const isAnimatingRef = useRef(false);
     const componentMountedRef = useRef(false);
 
-    const stories = [
-        {
-            id: 1,
-            name: "Tickford Superstore",
-            description: "With a renovated store and strong community ties, Tickford continues to grow its business using our Retail Club and Day 1 fascia.",
-            image: "/slide1.png",
-            category: "Superstore Success",
-            cta: "READ THE FULL STORY",
-            ctaLink: "#"
-        },
-        {
-            id: 2,
-            name: "Pravin Food & Wine",
-            description: "Pravin Supermarket has grown its store by staying proactive, joining our Retail Club, revamping its shopfront, and utilising in-store promotions to drive footfall in a highly competitive area.",
-            image: "/slide1.png",
-            category: "Market Leader",
-            cta: "READ THE FULL STORY",
-            ctaLink: "#"
-        },
-        {
-            id: 3,
-            name: "Corner Store Plus",
-            description: "Small store, big dreams - expanded from corner shop to neighborhood favorite using our comprehensive retail support system.",
-            image: "/slide1.png",
-            category: "Growth Story",
-            cta: "READ THE FULL STORY",
-            ctaLink: "#"
-        },
-        {
-            id: 4,
-            name: "Family Grocers United",
-            description: "Three generations of retail excellence, now powered by modern POS systems and inventory management for sustainable growth.",
-            image: "/slide1.png",
-            category: "Family Business",
-            cta: "READ THE FULL STORY",
-            ctaLink: "#"
-        }
-    ];
+    // Get stories from data prop
+    const stories = data?.success_stories || [];
 
     // Check if mobile
     useEffect(() => {
@@ -236,23 +246,29 @@ const RetailerSuccessSlider = () => {
         };
     }, [isMobile, startAutoplay, clearAutoplay]);
 
+    // Return null or loading state if no stories
+    if (!stories.length) {
+        return null;
+    }
+
     return (
         <div className="w-full">
             {/* Header */}
             <div className="mb-8 md:px-0">
                 <SplitTextReveal splitType="words" stagger={0.05}>
-                    <Typography variant='h2-s' className='mb-2'>SUCCESS STORIES</Typography>
+                    <Typography variant='h2-s' className={clsx(`mb-2 `, data.darkBG ? 'text-[var(--color-grey-5)]' : '')}>{data?.title || 'SUCCESS STORIES'}</Typography>
                 </SplitTextReveal>
 
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <WordReveal stagger={0.1} duration={0.6}>
-                        <Typography variant='h2-m' className='md:w-[70%]'>See How Retailers Grow With DMART Retailer Club</Typography>
+                        <Typography variant='h2-m' className={clsx(`md:w-[70%] `, data.darkBG ? 'text-[var(--color-grey-5)]' : '')}>
+                            {data?.sub_title_one || 'See How Retailers Grow With DMART Retailer Club'}
+                        </Typography>
                     </WordReveal>
 
-                    <button className="hidden relative md:inline-flex items-center cursor-pointer justify-center gap-2.5 px-6 py-3 border-2 border-[var(--color-violet-40)] text-[var(--color-violet-40)] w-[20%] rounded-full text-button-m uppercase  overflow-hidden z-[1] transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:text-white hover:[var(--color-violet-40)] group">
-                        <span className="dot-animation "></span>
-                        Learn about the club
-                    </button>
+                    <Button darkBGText={true}
+                        title={data?.section_cta?.title || 'Learn About The Club'}
+                    />
                 </div>
             </div>
 
@@ -274,7 +290,7 @@ const RetailerSuccessSlider = () => {
                         className="pb-12"
                     >
                         {stories.map((story, index) => (
-                            <SwiperSlide key={story.id}>
+                            <SwiperSlide key={story.id || index}>
                                 <div
                                     className={`relative rounded-2xl overflow-hidden bg-white transition-all duration-300 ${index === activeIndex ? '' : 'opacity-60'
                                         }`}
@@ -282,8 +298,8 @@ const RetailerSuccessSlider = () => {
                                     <div className="relative h-[420px]">
                                         {/* Background Image */}
                                         <Image
-                                            src={story.image}
-                                            alt={story.name}
+                                            src={story.media_mobile?.url || story.media_desktop?.url || ''}
+                                            alt={story.media_mobile?.alternativeText || story.title || 'Success Story'}
                                             className="absolute inset-0 w-full h-full object-cover"
                                             fill
                                             sizes="(max-width: 768px) 100vw, 33vw"
@@ -295,9 +311,9 @@ const RetailerSuccessSlider = () => {
                                         {/* Content Overlay */}
                                         <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                                             <div className="mb-2">
-                                                <Typography variant='body-s'>{story.category}</Typography>
+                                                <Typography variant='body-s'>{data?.sub_title_two || ''}</Typography>
                                             </div>
-                                            <Typography variant='body-xl' className='mb-3'>{story.name}</Typography>
+                                            <Typography variant='body-xl' className='mb-3'>{story.title}</Typography>
 
                                             <Typography variant='body-m'>{story.description}</Typography>
                                         </div>
@@ -312,12 +328,13 @@ const RetailerSuccessSlider = () => {
                 <div className="desktop-slider-container flex gap-4 h-96">
                     {stories.map((story, index) => (
                         <div
-                            key={story.id}
-                            className={`relative cursor-pointer transition-all duration-700 ease-in-out rounded-2xl overflow-hidden bg-white ${index === activeIndex
+                            key={story.id || index}
+                            className={clsx(`relative cursor-pointer transition-all duration-700 ease-in-out rounded-2xl overflow-hidden  ${index === activeIndex
                                 ? 'flex-[3] md:flex-[4]'
                                 : 'flex-[1]'
-                                }`}
+                                } `, data.darkBG ? 'bg-transparent' : 'bg-white')}
                             onClick={() => handleCardClick(index)}
+                            data-scroll
                         >
                             <div className='stories-main-wrapper flex gap-10 h-full items-center'>
                                 {/* Image - Always visible */}
@@ -326,11 +343,11 @@ const RetailerSuccessSlider = () => {
                                     : 'w-[170px] h-full'
                                     }`}>
                                     <Image
-                                        src={story.image}
-                                        alt={story.name}
+                                        src={story.media_desktop?.url || story.media_mobile?.url || ''}
+                                        alt={story.media_desktop?.alternativeText || story.title || 'Success Story'}
                                         className={`object-cover rounded-lg transition-all duration-700 ${index === activeIndex
                                             ? 'w-[250px] h-full'
-                                            : 'w-[170px] h-full opacity-60 grayscale'
+                                            : 'w-[170px] h-full opacity-60'
                                             }`}
                                         width={250}
                                         height={300}
@@ -349,10 +366,10 @@ const RetailerSuccessSlider = () => {
                                     }}
                                 >
                                     <div className='animate-element w-full h-full flex flex-col justify-center'>
-                                        <Typography variant='body-xl' className='pb-3'>{story.name}</Typography>
-                                        <Typography variant='body-m' className='pb-4 opacity-[0.7] md:w-[90%]'>{story.description}</Typography>
+                                        <Typography variant='body-xl' className={clsx(`pb-3 `, data.darkBG ? 'text-[var(--color-grey-5)]' : '')}>{story.title}</Typography>
+                                        <Typography variant='body-m' className={clsx(`pb-4 opacity-[0.7] md:w-[90%] `, data.darkBG ? 'text-[var(--color-grey-5)]' : '')}>{story.description}</Typography>
 
-                                        <ButtonLine title={story.cta} className='w-fit'></ButtonLine>
+                                        <ButtonLine title={story.cta_title || 'Learn More'} href={story.slug} darkBGText={true} className='w-fit uppercase' />
                                     </div>
                                 </div>
                             </div>
@@ -363,9 +380,7 @@ const RetailerSuccessSlider = () => {
 
             {/* Mobile CTA */}
             <div className="md:hidden mt-8 text-center px-4">
-                <button className="w-full px-6 py-3 border border-gray-300 rounded-full text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors duration-200">
-                    LEARN ABOUT THE CLUB
-                </button>
+                <Button title={data?.section_cta?.title.toUpperCase() || 'LEARN ABOUT THE CLUB'}></Button>
             </div>
         </div>
     );

@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import { GSAPProvider } from "@/app/contexts/GSAPContext";
+import SmoothScroll from '@/app//components/SmoothScroll';
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -37,9 +38,11 @@ export default function RootLayout({
         className={`${workSans.variable} ${ptSerif.variable} ${inter.variable} antialiased min-h-screen`}
       >
         <GSAPProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <SmoothScroll>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </SmoothScroll>
         </GSAPProvider>
       </body>
     </html>
