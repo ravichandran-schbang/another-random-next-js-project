@@ -5,6 +5,7 @@ import DownloadAppImage from "@/app/components/Home/downloadAppImage";
 import SuccesStories from "@/app/components/sucessStories";
 import WholeSalesPartners from "@/app/components/Home/wholeSalePartners";
 import { FadeInReveal } from "../components/ScrollReveal";
+import Testimonial from "../components/Testimonial";
 
 export default function Home() {
     const pageData = {
@@ -215,7 +216,144 @@ export default function Home() {
                 isUrlSigned: false
             }
         },
-    };
+        section_three: {
+            id: 8,
+            title: "Testimonials",
+            sub_title_one: "Hear it from our retailers",
+            testimonialData: [
+                {
+                    id: 24,
+                    documentId: "vijmfl037v7xdixj9cxy4jaf",
+                    name: "Nazir & Farah",
+                    companyName: "Croydon",
+                    desgination: "Suppiler",
+                    description: `<span style="color:#6D52AD;">We’ve been with Dhamecha for over 8 years. We’ve grown from one shop to two</span>, and part of that success is because we had access to brands, promotions, and clear support. The POS displays definitely bring in footfall.`,
+                    desktop_image: {
+                        id: 12,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    },
+                    mobile_image: {
+                        id: 10,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    }
+                },
+                {
+                    id: 25,
+                    documentId: "vijmfl037v7xdixj9cxy4jaf",
+                    name: "Nazir & Farah",
+                    companyName: "Croydon",
+                    desgination: "Suppiler",
+                    description: "We’ve been with Dhamecha for over 8 years. We’ve grown from one shop to two, and part of that success is because we had access to brands, promotions, and clear support. The POS displays definitely bring in footfall.",
+                    desktop_image: {
+                        id: 12,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    },
+                    mobile_image: {
+                        id: 10,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    }
+                },
+                {
+                    id: 26,
+                    documentId: "vijmfl037v7xdixj9cxy4jaf",
+                    name: "Nazir & Farah",
+                    companyName: "Croydon",
+                    desgination: "Suppiler",
+                    description: "We’ve been with Dhamecha for over 8 years. We’ve grown from one shop to two, and part of that success is because we had access to brands, promotions, and clear support. The POS displays definitely bring in footfall.",
+                    desktop_image: {
+                        id: 12,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    },
+                    mobile_image: {
+                        id: 10,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    }
+                },
+                {
+                    id: 27,
+                    documentId: "vijmfl037v7xdixj9cxy4jaf",
+                    name: "Nazir & Farah",
+                    companyName: "Croydon",
+                    desgination: "Suppiler",
+                    description: "We’ve been with Dhamecha for over 8 years. We’ve grown from one shop to two, and part of that success is because we had access to brands, promotions, and clear support. The POS displays definitely bring in footfall.",
+                    desktop_image: {
+                        id: 12,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    },
+                    mobile_image: {
+                        id: 10,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    }
+                },
+                {
+                    id: 28,
+                    documentId: "vijmfl037v7xdixj9cxy4jaf",
+                    name: "Nazir & Farah",
+                    companyName: "Croydon",
+                    desgination: "Suppiler",
+                    description: "We’ve been with Dhamecha for over 8 years. We’ve grown from one shop to two, and part of that success is because we had access to brands, promotions, and clear support. The POS displays definitely bring in footfall.",
+                    desktop_image: {
+                        id: 12,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    },
+                    mobile_image: {
+                        id: 10,
+                        documentId: "sdvsvsvsdvdcAVSDV@evsv",
+                        url: "/slide1.png",
+                        alternativeText: null,
+                        mime: "image/png",
+                        ext: ".png",
+                        isUrlSigned: false
+                    }
+                },
+            ]
+        },
+    }
 
     return (
         <div className="min-h-screen mt-[105px] lg:mt-[120px]">
@@ -229,6 +367,12 @@ export default function Home() {
             <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
                 <FadeInReveal>
                     <WholeSalesPartners />
+                </FadeInReveal>
+            </div>
+
+            <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+                <FadeInReveal>
+                    <Testimonial data={pageData.section_three}></Testimonial>
                 </FadeInReveal>
             </div>
 
