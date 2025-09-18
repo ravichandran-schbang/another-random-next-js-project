@@ -57,8 +57,8 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                         el: '.promo-slider-pagination',
                         clickable: true,
                         type: 'bullets',
-                        renderBullet: function (className) {
-                            return `<span class="${className}"><i></i><b></b></span>`;
+                        renderBullet: function (index, className) {
+                            return '<span data-index="' + index + '" class="' + className + '"></span>';
                         },
                     }}
                     breakpoints={{
@@ -124,6 +124,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                         margin: 0 !important;
                         border-radius: 8px;
                         transition: all 0.3s ease;
+                        cursor: pointer;
                     }
 
                     .promo-slider-pagination .swiper-pagination-bullet-active {
@@ -133,7 +134,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                     }
                 }
 
-                /* Hide pagination on desktop for PromoSlider only */
+                /* Desktop pagination styles for PromoSlider */
                 @media (min-width: 1024px) {
                     .promo-slider-pagination {
                         position: relative !important;
@@ -154,10 +155,11 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                         margin: 0 !important;
                         border-radius: 8px;
                         transition: all 0.3s ease;
+                        cursor: pointer;
                     }
 
                     .promo-slider-pagination .swiper-pagination-bullet-active {
-                        background:var(--color-violet-40);
+                        background:var(--color-violet-5);
                         width: 100px;
                         border-radius: 4px;
                     }

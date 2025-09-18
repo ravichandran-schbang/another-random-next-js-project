@@ -288,7 +288,7 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
                 )}
 
                 {/* Overlay for better text readability */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#13001E]/50 to-[#13001E]/30" />
 
                 {/* Render content based on variant */}
                 {data.variant === 'center' ? renderCenterVariant() : renderRightVariant()}

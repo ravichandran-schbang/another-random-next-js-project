@@ -9,7 +9,7 @@ const CompanyDescription = () => {
             <div className="w-full text-left">
                 <SplitTextReveal splitType="words" stagger={0.05}>
                     <Typography
-                        variant="h1"
+                        variant="h2-l"
                         className="text-[var(--color-foreground)] mb-8"
                         dangerouslySetInnerHTML={{
                             __html: `<i class="text-[var(--color-violet-40)]">Since 1976</i>, Dhamecha has grown alongside <i class="text-[var(--color-violet-40)]">every retailer</i> it serves. We’re <i class="text-[var(--color-violet-40)]">family-run</i>, growing and always <i class="text-[var(--color-violet-40)]">committed to you</i>.`

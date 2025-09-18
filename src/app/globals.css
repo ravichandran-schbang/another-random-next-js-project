@@ -213,6 +213,14 @@ body {
   letter-spacing: -2%;
 }
 
+.text-h2-l i {
+  font-family: var(--font-pt-serif);
+  font-size: var(--text-h2-l-size);
+  font-weight: 400;
+  line-height: 140%;
+  letter-spacing: -2%;
+}
+
 .text-h2-l-italic {
   font-family: var(--font-pt-serif);
   font-size: var(--text-h2-l-italic-size);

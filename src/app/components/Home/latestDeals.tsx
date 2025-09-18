@@ -120,8 +120,8 @@ const PromoSlider: React.FC = () => {
                                 el: '.swiper-pagination-custom',
                                 clickable: true,
                                 type: 'bullets',
-                                renderBullet: function (className) {
-                                    return `<span  class="${className}"><i></i><b></b></span>`;
+                                renderBullet: function (index, className) {
+                                    return '<span data-index="' + index + '" class="' + className + '"></span>';
                                 },
                             }}
                             breakpoints={{

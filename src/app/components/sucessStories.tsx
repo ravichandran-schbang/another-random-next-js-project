@@ -12,7 +12,7 @@ import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import Typography from './typography';
-import { SplitTextReveal, WordReveal } from './ScrollReveal';
+import { FadeInReveal, SplitTextReveal, WordReveal } from './ScrollReveal';
 import ButtonLine from "./ui/ButtonLineAnimation";
 import Button from "./ui/buttonAnimation";
 import clsx from "clsx";
@@ -268,9 +268,15 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
                         </Typography>
                     </WordReveal>
 
-                    <Button darkBGText={data.darkBG}
-                        title={data?.section_cta?.title || 'Learn About The Club'}
-                    />
+                    <div className='hidden md:flex'>
+                        <FadeInReveal>
+                            <Button darkBGText={data.darkBG}
+                                title={data?.section_cta?.title || 'Learn About The Club'}
+                            />
+                        </FadeInReveal>
+
+                    </div>
+
                 </div>
             </div>
 
@@ -381,7 +387,7 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
             )}
 
             {/* Mobile CTA */}
-            <div className="md:hidden mt-8 text-center px-4">
+            <div className="md:hidden mt-8 text-left">
                 <Button title={data?.section_cta?.title.toUpperCase() || 'LEARN ABOUT THE CLUB'}></Button>
             </div>
         </div>
