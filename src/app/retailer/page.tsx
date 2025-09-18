@@ -422,7 +422,7 @@ export default function Home() {
                 </FadeInReveal>
             </div>
 
-            <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+            <div className="w-full !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
                 <FadeInReveal>
                     <Testimonial data={pageData.section_three}></Testimonial>
                 </FadeInReveal>

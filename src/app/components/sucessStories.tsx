@@ -266,7 +266,7 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
                         </Typography>
                     </WordReveal>
 
-                    <Button darkBGText={true}
+                    <Button darkBGText={data.darkBG}
                         title={data?.section_cta?.title || 'Learn About The Club'}
                     />
                 </div>
@@ -369,7 +369,7 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
                                         <Typography variant='body-xl' className={clsx(`pb-3 `, data.darkBG ? 'text-[var(--color-grey-5)]' : '')}>{story.title}</Typography>
                                         <Typography variant='body-m' className={clsx(`pb-4 opacity-[0.7] md:w-[90%] `, data.darkBG ? 'text-[var(--color-grey-5)]' : '')}>{story.description}</Typography>
 
-                                        <ButtonLine title={story.cta_title || 'Learn More'} href={story.slug} darkBGText={true} className='w-fit uppercase' />
+                                        <ButtonLine title={story.cta_title || 'Learn More'} href={story.slug} darkBGText={data.darkBG} className='w-fit uppercase' />
                                     </div>
                                 </div>
                             </div>

@@ -160,7 +160,8 @@ export default function Home() {
             isUrlSigned: false
           }
         },
-      ]
+      ],
+      darkBG: false,
     },
   };
 

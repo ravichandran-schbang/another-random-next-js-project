@@ -248,8 +248,6 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
                             </div>
                         )}
                     </div>
-
-
                 </div>
             </div>
         </div>
