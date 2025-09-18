@@ -1,5 +1,5 @@
 import React from 'react'
-import { FadeInReveal, SplitTextReveal } from '../ScrollReveal'
+import { SplitTextReveal } from '../ScrollReveal'
 import Typography from '../typography'
 import InfiniteCarousel from '../InfiniteCarousel'
 

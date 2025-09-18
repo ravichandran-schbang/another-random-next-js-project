@@ -31,7 +31,6 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
     images = defaultSliderImages,
     autoplay = true,
     autoplayDelay = 3000,
-    showPagination = true,
     className = '',
     effect = 'fade'
 }) => {
@@ -58,7 +57,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                         el: '.promo-slider-pagination',
                         clickable: true,
                         type: 'bullets',
-                        renderBullet: function (index, className) {
+                        renderBullet: function (className) {
                             return `<span class="${className}"><i></i><b></b></span>`;
                         },
                     }}

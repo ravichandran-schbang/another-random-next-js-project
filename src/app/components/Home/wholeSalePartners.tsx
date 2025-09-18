@@ -1,12 +1,13 @@
 "use client"
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import Typography from '../typography';
 import { SplitTextReveal, WordReveal } from '../ScrollReveal';
 import ButtonLine from "../ui/ButtonLineAnimation"
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Image from 'next/image';
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -22,7 +23,7 @@ interface AccordionItem {
 
 const CustomAccordion: React.FC = () => {
     const [activeIndex, setActiveIndex] = useState(0);
-    const [isAutoPlay, setIsAutoPlay] = useState(true);
+    const [isAutoPlay] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [hasAnimated, setHasAnimated] = useState(false);
@@ -127,8 +128,22 @@ const CustomAccordion: React.FC = () => {
         return `${contentRefs.current[index].scrollHeight}px`;
     };
 
-    // Start timer function
-    const startTimer = () => {
+    // Move to next accordion with smooth transition
+    const moveToNextAccordion = useCallback(() => {
+        setIsTransitioning(true);
+        const nextIndex = (activeIndex + 1) % accordionData.length;
+
+        // Add a small delay to prevent jitter
+        setTimeout(() => {
+            setActiveIndex(nextIndex);
+            setTimeout(() => {
+                setIsTransitioning(false);
+            }, TRANSITION_DURATION);
+        }, 50);
+    }, [activeIndex, accordionData.length]);
+
+    // Start timer function - wrapped in useCallback to prevent recreation
+    const startTimer = useCallback(() => {
         // Reset timer values
         startTimeRef.current = Date.now();
         pausedTimeRef.current = 0;
@@ -164,21 +179,7 @@ const CustomAccordion: React.FC = () => {
         timeoutRef.current = setTimeout(() => {
             moveToNextAccordion();
         }, AUTOPLAY_DURATION);
-    };
-
-    // Move to next accordion with smooth transition
-    const moveToNextAccordion = () => {
-        setIsTransitioning(true);
-        const nextIndex = (activeIndex + 1) % accordionData.length;
-
-        // Add a small delay to prevent jitter
-        setTimeout(() => {
-            setActiveIndex(nextIndex);
-            setTimeout(() => {
-                setIsTransitioning(false);
-            }, TRANSITION_DURATION);
-        }, 50);
-    };
+    }, [activeIndex, moveToNextAccordion]);
 
     // Handle accordion click
     const handleAccordionClick = (index: number) => {
@@ -202,27 +203,27 @@ const CustomAccordion: React.FC = () => {
     };
 
     // Toggle autoplay
-    const toggleAutoPlay = () => {
-        const newAutoPlayState = !isAutoPlay;
-        setIsAutoPlay(newAutoPlayState);
+    // const toggleAutoPlay = () => {
+    //     const newAutoPlayState = !isAutoPlay;
+    //     setIsAutoPlay(newAutoPlayState);
 
-        if (newAutoPlayState) {
-            setIsPaused(false);
-            startTimer();
-        } else {
-            setIsPaused(false);
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-                timeoutRef.current = null;
-            }
-            // Reset progress bar
-            const currentProgressBar = document.getElementById(`progressBar${activeIndex}`);
-            if (currentProgressBar) {
-                currentProgressBar.style.transition = 'none';
-                currentProgressBar.style.width = '0%';
-            }
-        }
-    };
+    //     if (newAutoPlayState) {
+    //         setIsPaused(false);
+    //         startTimer();
+    //     } else {
+    //         setIsPaused(false);
+    //         if (timeoutRef.current) {
+    //             clearTimeout(timeoutRef.current);
+    //             timeoutRef.current = null;
+    //         }
+    //         // Reset progress bar
+    //         const currentProgressBar = document.getElementById(`progressBar${activeIndex}`);
+    //         if (currentProgressBar) {
+    //             currentProgressBar.style.transition = 'none';
+    //             currentProgressBar.style.width = '0%';
+    //         }
+    //     }
+    // };
 
     // Effect for handling autoplay
     useEffect(() => {
@@ -230,16 +231,20 @@ const CustomAccordion: React.FC = () => {
             startTimer();
         }
 
+        // Store current animation frame ref value
+        const currentAnimationFrame = animationFrameRef.current;
+
         return () => {
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
                 timeoutRef.current = null;
             }
-            if (animationFrameRef.current) {
-                cancelAnimationFrame(animationFrameRef.current);
+            // Use stored value in cleanup
+            if (currentAnimationFrame) {
+                cancelAnimationFrame(currentAnimationFrame);
             }
         };
-    }, [activeIndex, isAutoPlay, isTransitioning]);
+    }, [activeIndex, isAutoPlay, isTransitioning, isPaused, startTimer]);
 
     return (
         <div className="min-h-screen overflow-hidden">
@@ -251,7 +256,7 @@ const CustomAccordion: React.FC = () => {
                     </SplitTextReveal>
                     <WordReveal stagger={0.1} duration={0.6}>
                         <Typography variant='h2-m' className='tracking-[-0.24px] md:tracking-[-0.4px] md:w-[50%]'>
-                            We're The Wholesale Partner Who Gets Retail And Partnerships
+                            We&apos;re The Wholesale Partner Who Gets Retail And Partnerships
                         </Typography>
                     </WordReveal>
                 </div>
@@ -275,7 +280,9 @@ const CustomAccordion: React.FC = () => {
                                     transitionDelay: index === activeIndex ? '100ms' : '0ms'
                                 }}
                             >
-                                <img
+                                <Image
+                                    width={500}
+                                    height={400}
                                     src={item.image}
                                     alt={item.title}
                                     className="w-full h-full object-cover"
@@ -378,7 +385,9 @@ const CustomAccordion: React.FC = () => {
                                                         {/* Mobile Image - Only shown on mobile when accordion is active */}
                                                         <div className="lg:hidden mb-4">
                                                             <div className="relative h-48 overflow-hidden rounded-lg bg-gray-100">
-                                                                <img
+                                                                <Image
+                                                                    width={320}
+                                                                    height={300}
                                                                     src={item.image}
                                                                     alt={item.title}
                                                                     className="w-full h-full object-cover"

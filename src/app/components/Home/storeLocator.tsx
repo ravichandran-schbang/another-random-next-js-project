@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { Search } from 'lucide-react';
 import Typography from '../typography';
-import { WordReveal, SplitTextReveal, FadeInReveal, FadeInGroup } from '../ScrollReveal';
+import { WordReveal, SplitTextReveal, FadeInReveal } from '../ScrollReveal';
 
 const StoreLocator: React.FC = () => {
     const [searchValue, setSearchValue] = useState('');

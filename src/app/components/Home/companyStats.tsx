@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 
 const CompanyStats = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [animatedValues, setAnimatedValues] = useState([0, 0, 0, 0]);
     const sectionRef = useRef<HTMLDivElement>(null);
+    const animationFrameIds = useRef<number[]>([]);
 
-    const stats = [
+    // Memoize stats to prevent recreating on every render
+    const stats = useMemo(() => [
         {
             value: "~50",
             numericValue: 50,
@@ -36,45 +38,18 @@ const CompanyStats = () => {
             prefix: "",
             suffix: "",
         },
-    ];
+    ], []);
 
-    // Intersection Observer to trigger animation when in viewport
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting && !isVisible) {
-                    setIsVisible(true);
-                }
-            },
-            {
-                threshold: 0.3, // Trigger when 30% of the component is visible
-            }
-        );
-
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
-        }
-
-        return () => {
-            if (sectionRef.current) {
-                observer.unobserve(sectionRef.current);
-            }
-        };
-    }, [isVisible]);
-
-    // Animate numbers when component becomes visible
-    useEffect(() => {
-        if (isVisible) {
-            stats.forEach((stat, index) => {
-                animateNumber(stat.numericValue, index);
-            });
-        }
-    }, [isVisible]);
-
-    const animateNumber = (targetValue: number, index: number) => {
+    // Animation function wrapped in useCallback
+    const animateNumber = useCallback((targetValue: number, index: number) => {
         const duration = 2000; // 2 seconds
         const startTime = Date.now();
         const startValue = 0;
+
+        // Cancel any existing animation for this index
+        if (animationFrameIds.current[index]) {
+            cancelAnimationFrame(animationFrameIds.current[index]);
+        }
 
         const updateValue = () => {
             const currentTime = Date.now();
@@ -92,12 +67,60 @@ const CompanyStats = () => {
             });
 
             if (progress < 1) {
-                requestAnimationFrame(updateValue);
+                animationFrameIds.current[index] = requestAnimationFrame(updateValue);
+            } else {
+                // Clear the reference when animation completes
+                animationFrameIds.current[index] = 0;
             }
         };
 
-        requestAnimationFrame(updateValue);
-    };
+        animationFrameIds.current[index] = requestAnimationFrame(updateValue);
+    }, []);
+
+    // Intersection Observer to trigger animation when in viewport
+    useEffect(() => {
+        // Store the current ref value in a variable
+        const currentElement = sectionRef.current;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting && !isVisible) {
+                    setIsVisible(true);
+                }
+            },
+            {
+                threshold: 0.3, // Trigger when 30% of the component is visible
+            }
+        );
+
+        if (currentElement) {
+            observer.observe(currentElement);
+        }
+
+        return () => {
+            // Use the stored variable in the cleanup function
+            if (currentElement) {
+                observer.unobserve(currentElement);
+            }
+        };
+    }, [isVisible]);
+
+    // Animate numbers when component becomes visible
+    useEffect(() => {
+        if (isVisible) {
+            stats.forEach((stat, index) => {
+                animateNumber(stat.numericValue, index);
+            });
+        }
+
+        // Cleanup function to cancel all animations
+        return () => {
+            animationFrameIds.current.forEach(id => {
+                if (id) cancelAnimationFrame(id);
+            });
+            animationFrameIds.current = [];
+        };
+    }, [isVisible, stats, animateNumber]);
 
     return (
         <section ref={sectionRef} className="w-full">

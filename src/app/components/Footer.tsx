@@ -2,10 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import Typography from '@/app/components/typography';
 import { ChevronDown } from 'lucide-react';
-import { FadeInReveal } from "@/app/components/ScrollReveal";
+import Image from 'next/image';
 
 const navigation = {
     retailerZone: [
@@ -112,7 +111,7 @@ export default function Footer() {
                 <div className="grid grid-cols-1 lg:gap-5 lg:grid-cols-12">
                     {/* Company Info Column */}
                     <div className="lg:col-span-3 md:pr-[2rem] mb-8 lg:mb-0">
-                        <img
+                        <Image
                             alt="Dhamecha"
                             src="/dhamecha-footer-logo.svg"
                             width={200}

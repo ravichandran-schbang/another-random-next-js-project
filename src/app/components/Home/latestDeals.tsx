@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { WordReveal, SplitTextReveal, FadeInReveal, FadeInGroup } from '../ScrollReveal';
+import Image from 'next/image';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -119,8 +120,8 @@ const PromoSlider: React.FC = () => {
                                 el: '.swiper-pagination-custom',
                                 clickable: true,
                                 type: 'bullets',
-                                renderBullet: function (index, className) {
-                                    return `<span class="${className}"><i></i><b></b></span>`;
+                                renderBullet: function (className) {
+                                    return `<span  class="${className}"><i></i><b></b></span>`;
                                 },
                             }}
                             breakpoints={{
@@ -143,7 +144,9 @@ const PromoSlider: React.FC = () => {
                                 <SwiperSlide key={slide.id} data-scroll>
                                     <div className="group cursor-pointer">
                                         <div className="relative overflow-hidden rounded-lg bg-gray-100 aspect-[4/5]">
-                                            <img
+                                            <Image
+                                                width={300}
+                                                height={400}
                                                 src={slide.image}
                                                 alt={`Slide ${slide.id}`}
                                                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"

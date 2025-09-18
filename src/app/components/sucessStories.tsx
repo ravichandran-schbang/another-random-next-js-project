@@ -1,16 +1,18 @@
 "use client";
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
+// Import Swiper type
+import type { Swiper as SwiperType } from 'swiper';
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
 import Typography from './typography';
-import { SplitTextReveal, WordReveal, FadeInGroup } from './ScrollReveal';
+import { SplitTextReveal, WordReveal } from './ScrollReveal';
 import ButtonLine from "./ui/ButtonLineAnimation";
 import Button from "./ui/buttonAnimation";
 import clsx from "clsx";
@@ -64,12 +66,12 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
     const [isMobile, setIsMobile] = useState(false);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
     const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
-    const swiperRef = useRef<any>(null);
+    const swiperRef = useRef<SwiperType | null>(null);
     const isAnimatingRef = useRef(false);
     const componentMountedRef = useRef(false);
 
-    // Get stories from data prop
-    const stories = data?.success_stories || [];
+    // Memoize stories to prevent dependency changes
+    const stories = useMemo(() => data?.success_stories || [], [data?.success_stories]);
 
     // Check if mobile
     useEffect(() => {
@@ -276,7 +278,7 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
             {isMobile ? (
                 <div className="mobile-slider-container">
                     <Swiper
-                        ref={swiperRef}
+                        onSwiper={(swiper) => { swiperRef.current = swiper; }}
                         modules={[Autoplay, Pagination]}
                         spaceBetween={16}
                         slidesPerView={1.2}

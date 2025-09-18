@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { WordReveal, SplitTextReveal, FadeInReveal, FadeInGroup } from '../ScrollReveal';
+// Import Swiper type
+import type { Swiper as SwiperType } from 'swiper';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -25,7 +27,7 @@ const TradeCorners: React.FC = () => {
     const [showNavigation, setShowNavigation] = useState(false);
     const [isDesktop, setIsDesktop] = useState(false);
     const [showMobileNavigation, setShowMobileNavigation] = useState(false);
-    const swiperRef = useRef<any>(null);
+    const swiperRef = useRef<SwiperType | null>(null);
 
     const trades: TradeData[] = [
         {

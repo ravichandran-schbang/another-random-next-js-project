@@ -78,9 +78,6 @@ const SupplierBenefits = () => {
                         </div>
                     </FadeInGroup>
                 ))}
-
-
-
             </div>
         </section>
     )
