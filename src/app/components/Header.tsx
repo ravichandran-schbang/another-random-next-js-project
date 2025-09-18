@@ -8,6 +8,7 @@ import Typography from '@/app/components/typography';
 import Marquee from '@/app/components/ui/marquee';
 import SearchInput from '@/app/components/search';
 import Image from 'next/image';
+import AnimateTextOnHover from "./ui/AnimateTextOnHover"
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -25,7 +26,10 @@ const Header = () => {
     return pathname === href;
   };
 
-  const marqueeText = "Entry closes 30 minutes before store closing • Mon-Fri 8:00 am – 8:00 pm | Saturday 9:00 am – 4:00 pm | Sunday 9:00 am – 3:00 pm";
+  const marqueeText = [
+    { text: "Entry closes 30 minutes before store closing" },
+    { text: "Mon-Fri 8.00 am – 8.00 pm | Saturday 9.00 am – 4.00 pm | Sunday 9.00 am – 3.00 pm" },
+  ]
 
   return (
     <>
@@ -61,9 +65,13 @@ const Header = () => {
                       : 'text-foreground'
                       }`}
                   >
-                    <Typography variant="body-l">
+                    <AnimateTextOnHover
+                      staggered
+                      activeHover={isActive(item.href)}
+                      className="nav text-nav-item" // Pass the typography classes here
+                    >
                       {item.name}
-                    </Typography>
+                    </AnimateTextOnHover>
                   </Link>
                 ))}
               </nav>
@@ -83,9 +91,13 @@ const Header = () => {
                     <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M12 15C14.0711 15 15.75 13.3211 15.75 11.25C15.75 9.17893 14.0711 7.5 12 7.5C9.92893 7.5 8.25 9.17893 8.25 11.25C8.25 13.3211 9.92893 15 12 15Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  <Typography variant="button-m" className="text-inherit">
+                  <AnimateTextOnHover
+                    staggered
+                    activeHover={isActive("/login")}
+                    className="text-inherit text-button-m" // Pass the typography classes here
+                  >
                     Login
-                  </Typography>
+                  </AnimateTextOnHover>
                 </Link>
               </div>
 
@@ -189,7 +201,7 @@ const Header = () => {
       )}
 
       {/* Spacer to prevent content from hiding under fixed header */}
-      <div className="h-100 lg:h-100"></div>
+      <div className=""></div>
 
       {/* Add CSS for menu item animations and header height variable */}
       <style jsx>{`

@@ -1,104 +1,237 @@
-import Image from "next/image";
+'use client';
+
+import VideoBanner from "@/app/components/Banner";
+import CompanyDescription from "@/app/components/Home/companyDescription";
+import CompanyStats from "@/app/components/Home/companyStats";
+import DownloadAppImage from "@/app/components/Home/downloadAppImage";
+import SingleImageSlider from "@/app/components/Home/singleImageSlider/singleImageSlider";
+import SuccesStories from "@/app/components/sucessStories";
+import StoreLocator from "@/app/components/Home/storeLocator";
+import LatestDeals from "@/app/components/Home/latestDeals";
+import TradeCorners from "@/app/components/Home/tradeCorners";
+import WholeSalesPartners from "@/app/components/Home/wholeSalePartners";
+import { FadeInReveal } from "./components/ScrollReveal";
 
 export default function Home() {
+  const pageData = {
+    section_one: {
+      id: 7,
+      description: "We've been serving independent retailers for almost five decades with reliable prices, trusted partnerships and the scale of a wholesale leader.",
+      title: "Built for <i>retailers</i> Trusted for <i>generations</i>",
+      variant: "center",
+      section_cta: {
+        id: 21,
+        title: "Join Dhamecha",
+        link: "/join-dhamecha"
+      },
+      backgroundType: "video",
+      section_media_desktop: {
+        id: 2,
+        documentId: "h8nbr9rssy53gab069bx516t",
+        url: "./video/hero-video.mp4",
+        alternativeText: null,
+        mime: "video/mp4",
+        ext: ".mp4",
+        isUrlSigned: false
+      },
+      section_media_mobile: {
+        id: 2,
+        documentId: "h8nbr9rssy53gab069bx516t",
+        url: "https://d2zauhv9s4ytmi.cloudfront.net/dummy_image_f2c3ef6449.png",
+        alternativeText: null,
+        mime: "image/png",
+        ext: ".png",
+        isUrlSigned: false
+      }
+    },
+    section_four: {
+      id: 7,
+      title: "Success stories",
+      sub_title_one: "See how retailers grow with DMART retailer club",
+      sub_title_two: null,
+      section_cta: {
+        id: 23,
+        title: "Learn about the club",
+        link: "#"
+      },
+      success_stories: [
+        {
+          id: 3,
+          documentId: "vijmfl037v7xdixj9cxy4jaf",
+          title: "Tickford Superstore",
+          slug: "#",
+          cta_title: "Read Full Story",
+          description: "With a renovated store and strong community ties, Tickford continues to grow its business using our Retail Club and Day 1 fascia.",
+          media_desktop: {
+            id: 2,
+            documentId: "h8nbr9rssy53gab069bx516t",
+            url: "/slide1.png",
+            alternativeText: null,
+            mime: "image/png",
+            ext: ".png",
+            isUrlSigned: false
+          },
+          media_mobile: {
+            id: 2,
+            documentId: "h8nbr9rssy53gab069bx516t",
+            url: "/slide1.png",
+            alternativeText: null,
+            mime: "image/png",
+            ext: ".png",
+            isUrlSigned: false
+          },
+
+        },
+        {
+          id: 4,
+          documentId: "vijmfl037v7xdixj9cxy4jaf",
+          title: "Pravin Food & Wine",
+          slug: "#",
+          cta_title: "Read Full Story",
+          description: "Pravin Supermarket has grown its store by staying proactive, joining our Retail Club, revamping its shopfront, and utilising in-store promotions to drive footfall in a highly competitive area.",
+          media_desktop: {
+            id: 3,
+            documentId: "h8nbr9rssy53gab069bx516t",
+            url: "/slide1.png",
+            alternativeText: null,
+            mime: "image/png",
+            ext: ".png",
+            isUrlSigned: false
+          },
+          media_mobile: {
+            id: 3,
+            documentId: "h8nbr9rssy53gab069bx516t",
+            url: "/slide1.png",
+            alternativeText: null,
+            mime: "image/png",
+            ext: ".png",
+            isUrlSigned: false
+          }
+        },
+        {
+          id: 5,
+          documentId: "vijmfl037v7xdixj9cxy4jaf",
+          title: "Corner Store Plus",
+          slug: "#",
+          cta_title: "Read Full Story",
+          description: "Small store, big dreams - expanded from corner shop to neighborhood favorite using our comprehensive retail support system.",
+          media_desktop: {
+            id: 3,
+            documentId: "h8nbr9rssy53gab069bx516t",
+            url: "/slide1.png",
+            alternativeText: null,
+            mime: "image/png",
+            ext: ".png",
+            isUrlSigned: false
+          },
+          media_mobile: {
+            id: 3,
+            documentId: "h8nbr9rssy53gab069bx516t",
+            url: "/slide1.png",
+            alternativeText: null,
+            mime: "image/png",
+            ext: ".png",
+            isUrlSigned: false
+          }
+        },
+        {
+          id: 6,
+          documentId: "vijmfl037v7xdixj9cxy4jaf",
+          title: "Family Grocers United",
+          slug: "#",
+          cta_title: "Read Full Story",
+          description: "Three generations of retail excellence, now powered by modern POS systems and inventory management for sustainable growth.",
+          media_desktop: {
+            id: 4,
+            documentId: "h8nbr9rssy53gab069bx516t",
+            url: "/slide1.png",
+            alternativeText: null,
+            mime: "image/png",
+            ext: ".png",
+            isUrlSigned: false
+          },
+          media_mobile: {
+            id: 4,
+            documentId: "h8nbr9rssy53gab069bx516t",
+            url: "/slide1.png",
+            alternativeText: null,
+            mime: "image/png",
+            ext: ".png",
+            isUrlSigned: false
+          }
+        },
+      ],
+      darkBG: false,
+    },
+  };
+
   return (
-    <div className=" grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className=""
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className=" list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em] font-ptSerif text--red-10">
+    <div className="min-h-screen mt-[105px] lg:mt-[120px]">
+      <div className="w-full px-[20px] md:px-[40px] mx-auto !pt-[20px] !pb-[40px] !lg:pb-[60px]">
+        {/* Video Banner Section */}
+        <FadeInReveal>
+          <VideoBanner data={pageData.section_one} />
+        </FadeInReveal>
+      </div>
 
-            Get started by editing{" "}
-            <code className="bg-black/[.05]   px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        {/* Company Description Section */}
+        <FadeInReveal>
+          <CompanyDescription />
+        </FadeInReveal>
+      </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        {/* Company Statistics Section */}
+        <FadeInReveal >
+          <CompanyStats />
+        </FadeInReveal>
+      </div>
+
+      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        {/* Single Image Slider Section */}
+        <FadeInReveal>
+          <SingleImageSlider />
+        </FadeInReveal>
+      </div>
+
+      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        <FadeInReveal>
+          <WholeSalesPartners />
+        </FadeInReveal>
+      </div>
+
+      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        {/* Success Stories Section */}
+        <FadeInReveal>
+          <SuccesStories data={pageData.section_four} />
+        </FadeInReveal>
+      </div>
+
+      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        <FadeInReveal>
+          <LatestDeals />
+        </FadeInReveal>
+      </div>
+
+      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        <FadeInReveal>
+          <TradeCorners />
+        </FadeInReveal>
+      </div>
+
+      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        <FadeInReveal>
+          <StoreLocator />
+        </FadeInReveal>
+      </div>
+
+      <div className=" !pt-[40px] lg:!pt-[60px]">
+        {/* Download App Section */}
+        <FadeInReveal>
+          <DownloadAppImage />
+        </FadeInReveal>
+      </div>
     </div>
   );
 }
