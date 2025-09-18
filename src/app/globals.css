@@ -482,3 +482,14 @@ body {
 .swiper-button-disabled {
   opacity: 0.5;
 }
+
+/* Infinite Carosuel  */
+.infiniteCarousel .swiper-wrapper {
+  transition-timing-function: linear !important;
+  -webkit-transition-timing-function: linear !important;
+  -o-transition-timing-function: linear !important;
+}
+
+.infiniteCarousel .swiper-free-mode>.swiper-wrapper {
+  transition-timing-function: linear !important;
+}
