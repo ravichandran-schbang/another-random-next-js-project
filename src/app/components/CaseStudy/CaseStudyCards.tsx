@@ -1,0 +1,89 @@
+"use client";
+import Image from "next/image";
+import React, { useState } from "react";
+import { FadeInReveal, SplitTextReveal, WordReveal } from "../ScrollReveal";
+import Typography from "../typography";
+import Button from "../ui/ButtonLineAnimation";
+import ResponsivePagination from "react-responsive-pagination";
+import "react-responsive-pagination/themes/classic.css";
+
+export default function CaseStudyCards() {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const data = [16, 16, 16, 16, 16, 16];
+
+  return (
+    <div className="pt-10 pb-25">
+      <SplitTextReveal splitType="words" stagger={0.05}>
+        <Typography variant="h2-s">Success stories</Typography>
+      </SplitTextReveal>
+
+      <WordReveal stagger={0.1} duration={0.6}>
+        <Typography
+          variant="h2-m"
+          className="tracking-[-0.24px] md:tracking-[-0.4px] md:w-[50%] capitalize"
+        >
+          See how retailers grow with DMART
+        </Typography>
+      </WordReveal>
+
+      <div className="mt-[50px]">
+        {data?.map((item, index) => (
+          <div key={"case_study_" + index}>
+            <div className="flex justify-between">
+              <div className="w-[20%] flex flex-col justify-between">
+                <div>
+                  <WordReveal stagger={0.1} duration={0.6} delay={0.6}>
+                    <Typography
+                      variant="h3"
+                      className="tracking-[-0.24px] md:tracking-[-0.4px]"
+                    >
+                      Pravin Food and Wine Supermarket
+                    </Typography>
+                  </WordReveal>
+
+                  <WordReveal stagger={0.02} duration={0.6} delay={1}>
+                    <Typography
+                      variant="body-m"
+                      className="tracking-[-0.24px] md:tracking-[-0.64px] text-grey-40"
+                    >
+                      Pravin Supermarket has grown its store by staying
+                      proactive, joining our Retail Club, revamping its
+                      shopfront, and utilising in-store promotions to drive
+                      foot-fall in a highly competitive area.
+                    </Typography>
+                  </WordReveal>
+                </div>
+                <Button
+                  title="Read the full story"
+                  className="uppercase tracking-[1.96px]"
+                />
+              </div>
+
+              <FadeInReveal className="w-[70%] h-[438px] overflow-hidden rounded-3xl">
+                <Image
+                  src="/slide1.png"
+                  alt="case study"
+                  width={600}
+                  height={400}
+                  className="w-full h-full"
+                />
+              </FadeInReveal>
+            </div>
+            {data?.length - 1 !== index && (
+              <hr className="my-14 bg-violet-10 opacity-20" />
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="w-[45%] mx-auto mt-14">
+        <ResponsivePagination
+          total={100}
+          current={currentPage}
+          onPageChange={(page) => setCurrentPage(page)}
+        />
+      </div>
+    </div>
+  );
+}
