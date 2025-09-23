@@ -6,7 +6,7 @@ import Typography from "../typography";
 
 type ButtonProps = {
     title: string;
-    href?: string;
+    href?: string | null;
     target?: string;
     darkBtn?: boolean;
     darkBGText?: boolean;
@@ -15,12 +15,14 @@ type ButtonProps = {
 
 const Button = ({
     title,
-    href = "#",
+    href,
     target,
     darkBtn = false,
     darkBGText = false,
     className,
 }: ButtonProps) => {
+    // Ensure href is never null or undefined
+    const safeHref = href || "#";
 
     const variantStyles = {
         transparent: `dot-animation relative border-2 border-[var(--color-violet-40)] text-[var(--color-violet-40)] bg-transparent hover:text-white`,
@@ -28,11 +30,12 @@ const Button = ({
     };
 
     return (
-        <Link href={href} target={target}>
+        <Link href={safeHref} target={target}>
             <button
                 className={clsx(
                     `relative inline-flex items-center cursor-pointer px-[40px] py-[15px] justify-center rounded-full uppercase overflow-hidden z-[1] transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group`,
-                    darkBtn ? variantStyles['dark'] : variantStyles['transparent'], darkBGText ? '!text-[var(--color-violet-5)]' : 'text-[var(--color-violet-40)]',
+                    darkBtn ? variantStyles['dark'] : variantStyles['transparent'],
+                    darkBGText ? '!text-[var(--color-violet-5)]' : 'text-[var(--color-violet-40)]',
                     className
                 )}
             >

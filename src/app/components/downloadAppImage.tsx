@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import Typography from '../typography';
+import Typography from './typography';
 
 const section_nine = {
     "id": 6,
@@ -82,7 +82,7 @@ const section_nine = {
 const DownloadAppImage = () => {
     return (
         <div
-            className='relative w-full min-h-[500px] h-full'>
+            className='relative w-full min-h-[500px] h-full overflow-hidden'>
             <div className='absolute top-0 left-0 w-full h-full -z-10'>
                 <Image
                     src={section_nine.section_bg_media_desktop.url}

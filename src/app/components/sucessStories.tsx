@@ -16,6 +16,7 @@ import { FadeInReveal, SplitTextReveal, WordReveal } from './ScrollReveal';
 import ButtonLine from "./ui/ButtonLineAnimation";
 import Button from "./ui/buttonAnimation";
 import clsx from "clsx";
+import Link from "next/link";
 
 
 interface SuccessStoriesData {
@@ -317,13 +318,33 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
                                         {/* Content Overlay */}
-                                        <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                                            <div className="mb-2">
-                                                <Typography variant='body-s'>{data?.sub_title_two || ''}</Typography>
-                                            </div>
-                                            <Typography variant='body-xl' className='mb-3'>{story.title}</Typography>
+                                        <div className="absolute bottom-0 left-0 right-0 md:p-6 p-4 text-white">
+                                            {story.slug ? (
+                                                <Link href={story.slug} target="_blank">
+                                                    <div className={clsx(data?.sub_title_two ? "mb-2" : "")}>
+                                                        <Typography variant='body-s'>{data?.sub_title_two || ''}</Typography>
+                                                    </div>
+                                                    <div className={story.title ? 'md:mb-3 mb-2 flex items-center gap-1' : ''} >
+                                                        <Typography variant='body-xl' >{story.title}</Typography>
+                                                        <div className='md:hidden'>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                                <path d="M6 18L18 6" stroke="#F8F8F8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                                                <path d="M8.25 6H18V15.75" stroke="#F8F8F8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                                            </svg>
+                                                        </div>
+                                                    </div>
 
-                                            <Typography variant='body-m'>{story.description}</Typography>
+                                                    <Typography variant='body-m'>{story.description}</Typography>
+                                                </Link>
+                                            ) : (
+                                                <div>
+                                                    <div className="mb-2">
+                                                        <Typography variant='body-s'>{data?.sub_title_two || ''}</Typography>
+                                                    </div>
+                                                    <Typography variant='body-xl' className='mb-3'>{story.title}</Typography>
+                                                    <Typography variant='body-m'>{story.description}</Typography>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -388,7 +409,7 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
 
             {/* Mobile CTA */}
             <div className="md:hidden mt-8 text-left">
-                <Button title={data?.section_cta?.title.toUpperCase() || 'LEARN ABOUT THE CLUB'}></Button>
+                <Button darkBGText={data.darkBG} title={data?.section_cta?.title.toUpperCase() || 'LEARN ABOUT THE CLUB'}></Button>
             </div>
         </div>
     );

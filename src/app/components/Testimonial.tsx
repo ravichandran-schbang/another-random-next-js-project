@@ -143,7 +143,7 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                     </WordReveal>
                 </div>
 
-                <div className="md:w-[80%] mx-auto">
+                <div className="w-full md:w-[95%] lg:w-[80%] mx-auto">
                     <div className='flex gap-6 items-center'>
                         <Swiper
                             modules={[Autoplay, Thumbs, FreeMode]}
@@ -158,20 +158,34 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                                 delay: 3000,
                                 disableOnInteraction: false,
                             }}
+                            breakpoints={{
+                                300: {
+                                    slidesPerView: 1.2,
+                                    spaceBetween: 20,
+                                },
+                                768: {
+                                    slidesPerView: 1,
+                                    spaceBetween: 30,
+                                },
+                                1024: {
+                                    slidesPerView: 1,
+                                    spaceBetween: 30,
+                                },
+                            }}
                             onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
                             className="main-testimonial-swiper"
                         >
                             {testimonials.map((testimonial, index) => (
                                 <SwiperSlide key={testimonial.id || index}>
-                                    <div className='w-full mx-auto flex items-center justify-center gap-7'>
-                                        <div className='main_image_wrapper md:w-80 md:h-[300px]'>
+                                    <div className={clsx('w-full mx-auto flex flex-col md:flex-row items-center justify-center gap-7', activeIndex === index ? 'opacity-100' : 'opacity-50')}>
+                                        <div className='main_image_wrapper w-full h-[250px] md:w-80 md:h-[300px]'>
                                             {testimonial.desktop_image?.url ? (
                                                 <Image
                                                     src={testimonial.desktop_image.url}
                                                     alt={testimonial.desktop_image.alternativeText || testimonial.name || 'Testimonial'}
                                                     width={300}
                                                     height={300}
-                                                    className='max-w-none h-full object-cover rounded-3xl '
+                                                    className='md:max-w-none w-full h-full object-cover rounded-3xl '
                                                 />
                                             ) : (
                                                 <div className='w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center'>
@@ -197,37 +211,39 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                 </div>
             </div>
 
-            <div className='mt-16 relative after:content-empty after:block after:w-full after:h-[1px] after:border-t-[var(--color-violet-10)] after:border-b-[var(--color-violet-10)] after:border-b-[1px] after:absolute after:top-[16px]'>
-                {isMounted && (
-                    <Swiper
-                        modules={[FreeMode, Thumbs]}
-                        onSwiper={setThumbsSwiper}
-                        freeMode={true}
-                        watchSlidesProgress={true}
-                        className="testimonial-thumbs-swiper"
-                        slidesPerView={5}
-                        loop={false}
-                        centeredSlides={false}
-                    >
-                        {testimonials.map((testimonial, index) => (
-                            <SwiperSlide key={testimonial.id || index} className='pt-0'>
-                                <div className='testimonial_thumb_main_wrapper flex flex-col gap-7 items-center justify-center text-center pt-3'>
-                                    <span className={clsx(
-                                        'w-2.5 h-2.5 cursor-pointer rounded-full transition-colors duration-300',
-                                        activeIndex === index
-                                            ? 'bg-[var(--color-violet-40)] testimonial-pulse-active'
-                                            : 'bg-[var(--color-violet-10)]'
-                                    )}></span>
-                                    <div className="name_desgnation_wrapper">
-                                        <Typography variant='body-m' className={clsx(activeIndex === index ? 'text-[var(--color-foreground)]' : 'text-[var(--color-grey-20)]')}>{testimonial.name}</Typography>
-                                        <Typography variant='body-s' className='opacity-60'>{testimonial.companyName}</Typography>
-                                        <Typography variant='body-s' className='opacity-60'>{testimonial.desgination}</Typography>
+            <div className='hidden md:block'>
+                <div className='mt-16 relative after:content-empty after:block after:w-full after:h-[1px] after:border-t-[var(--color-violet-10)] after:border-b-[var(--color-violet-10)] after:border-b-[1px] after:absolute after:top-[16px]'>
+                    {isMounted && (
+                        <Swiper
+                            modules={[FreeMode, Thumbs]}
+                            onSwiper={setThumbsSwiper}
+                            freeMode={true}
+                            watchSlidesProgress={true}
+                            className="testimonial-thumbs-swiper"
+                            slidesPerView={5}
+                            loop={false}
+                            centeredSlides={false}
+                        >
+                            {testimonials.map((testimonial, index) => (
+                                <SwiperSlide key={testimonial.id || index} className='pt-0'>
+                                    <div className='testimonial_thumb_main_wrapper flex flex-col gap-7 items-center justify-center text-center pt-3'>
+                                        <span className={clsx(
+                                            'w-2.5 h-2.5 cursor-pointer rounded-full transition-colors duration-300',
+                                            activeIndex === index
+                                                ? 'bg-[var(--color-violet-40)] testimonial-pulse-active'
+                                                : 'bg-[var(--color-violet-10)]'
+                                        )}></span>
+                                        <div className="name_desgnation_wrapper">
+                                            <Typography variant='body-m' className={clsx(activeIndex === index ? 'text-[var(--color-foreground)]' : 'text-[var(--color-grey-20)]')}>{testimonial.name}</Typography>
+                                            <Typography variant='body-s' className='opacity-60'>{testimonial.companyName}</Typography>
+                                            <Typography variant='body-s' className='opacity-60'>{testimonial.desgination}</Typography>
+                                        </div>
                                     </div>
-                                </div>
-                            </SwiperSlide>
-                        ))}
-                    </Swiper>
-                )}
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+                    )}
+                </div>
             </div>
         </div>
     );

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import Image from 'next/image';
@@ -8,29 +10,20 @@ interface BannerData {
     title: string;
     description: string;
     variant: string;
-    backgroundType: string;
+    background_type: string;
     section_cta?: {
-        id: number;
         title: string;
         link: string;
     };
     section_media_desktop: {
-        id: number;
-        documentId?: string;
         url: string;
         alternativeText: string | null;
         mime: string;
-        ext: string;
-        isUrlSigned?: boolean;
     };
     section_media_mobile: {
-        id: number;
-        documentId?: string;
         url: string;
         alternativeText: string | null;
         mime: string;
-        ext: string;
-        isUrlSigned?: boolean;
     };
     list_data?: Array<{
         id: number;
@@ -40,19 +33,16 @@ interface BannerData {
         url: string;
         alternativeText: string | null;
         mime: string;
-        ext: string;
     };
     section_character_desktop?: {
         url: string;
         alternativeText: string | null;
         mime: string;
-        ext: string;
     };
     section_character_mobile?: {
         url: string;
         alternativeText: string | null;
         mime: string;
-        ext: string;
     };
 }
 
@@ -181,10 +171,10 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
     const renderRightVariant = () => (
         <div className="relative z-10 flex items-center h-full px-4 sm:px-6 lg:px-8">
             <div className="container mx-auto  h-full pt-3">
-                <div className="mx-auto w-full flex h-full gap-5 md:gap-20 items-center justify-center">
+                <div className="mx-auto w-full flex h-full gap-5 md:gap-20 items-end md:items-center justify-center">
                     {/* left Character Image */}
                     {characterMedia && (
-                        <div ref={characterRef} className="relative opacity-0 h-full">
+                        <div ref={characterRef} className="absolute md:relative opacity-0 h-full">
                             {isAbsoluteUrl(characterMedia.url) ? (
                                 <Image
                                     src={characterMedia.url}
@@ -203,25 +193,28 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
                         </div>
                     )}
                     {/* Right Content */}
-                    <div className="text-white max-w-xl ">
+                    <div className="text-white max-w-xl pb-6 md:pb-0">
                         <WordReveal stagger={0.15} duration={0.6}>
-                            <Typography
-                                variant="h2-l"
-                                className="text-white mb-6"
-                                dangerouslySetInnerHTML={{ __html: data.title }}
-                            />
+                            {data.title && (
+                                <Typography
+                                    variant="h2-l"
+                                    className="text-white mb-3 md:mb-6"
+                                    dangerouslySetInnerHTML={{ __html: data.title }}
+                                />
+                            )}
+
                         </WordReveal>
 
                         <LineReveal delay={0.7}>
                             <Typography
                                 variant="body-l"
-                                className="text-white/90 mb-6"
+                                className={data?.description ? "text-white/90 mb-3 md:mb-6" : ""}
                                 dangerouslySetInnerHTML={{ __html: data.description }}
                             />
                         </LineReveal>
                         <LineReveal delay={0.7}>
                             {data.list_data && data.list_data.length > 0 && (
-                                <ul ref={listRef} className="space-y-3 mb-8">
+                                <ul ref={listRef} className="space-y-3 mb-3 md:mb-8">
                                     {data.list_data.map((item) => (
                                         <li key={item.id} className=" !flex items-start gap-3">
                                             {data.list_icon && (
@@ -231,14 +224,15 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
                                                     className="w-5 h-5 mt-0.5 flex-shrink-0"
                                                 />
                                             )}
-                                            <span className="text-white/80">{item.text}</span>
+                                            <Typography variant='body-l' className="text-white/80">{item.text}</Typography>
+
                                         </li>
                                     ))}
                                 </ul>
                             )}
                         </LineReveal>
                         {data.section_cta && (
-                            <div ref={buttonRef} className='opacity-0'>
+                            <div ref={buttonRef} className='opacity-0 text-center'>
                                 <Button
                                     href={data.section_cta.link}
                                     title={data.section_cta.title}
@@ -257,7 +251,7 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
         <FadeInReveal delay={0.15}>
             <div className="relative w-full h-[calc(100vh-135px)] md:h-[calc(100vh-150px)] overflow-hidden rounded-[24px]">
                 {/* Background Media */}
-                {data.backgroundType === 'video' ? (
+                {data.background_type === 'video' ? (
                     <video
                         autoPlay
                         loop

@@ -1,18 +1,17 @@
-'use client';
-
 import Banner from "@/app/components/Banner";
-import DownloadAppImage from "@/app/components/Home/downloadAppImage";
+import DownloadAppImage from "@/app/components/downloadAppImage";
 import SuccesStories from "@/app/components/sucessStories";
 import WholeSalesPartners from "@/app/components/Home/wholeSalePartners";
 import { FadeInReveal } from "../components/ScrollReveal";
 import Testimonial from "../components/Testimonial";
+import FAQ from "../components/FAQ";
 
 export default function Home() {
     const pageData = {
         section_two: {
             id: 8,
             description: "",
-            title: "For <i>retailers</i> ready to grow their <i>business</i> ",
+            title: "For <i>retailers</i> ready to grow their <i>business</i>",
             variant: "right",
             list_data: [
                 {
@@ -28,7 +27,6 @@ export default function Home() {
                 url: "./images/icons/list-icon.svg",
                 alternativeText: null,
                 mime: "image/svg",
-                ext: ".svg"
             },
             section_cta: {
                 id: 21,
@@ -39,32 +37,22 @@ export default function Home() {
                 url: "./images/character1.png",
                 alternativeText: null,
                 mime: "image/png",
-                ext: ".png"
             },
             section_character_mobile: {
                 url: "./images/character1.png",
                 alternativeText: null,
                 mime: "image/png",
-                ext: ".png"
             },
-            backgroundType: "image",
+            background_type: "image",
             section_media_desktop: {
-                id: 2,
-                documentId: "h8nbr9rssy53gab069bx516t",
                 url: "./images/ss2.png",
                 alternativeText: null,
                 mime: "image/png",
-                ext: ".png",
-                isUrlSigned: false
             },
             section_media_mobile: {
-                id: 2,
-                documentId: "h8nbr9rssy53gab069bx516t",
                 url: "./images/ss2.png",
                 alternativeText: null,
                 mime: "image/png",
-                ext: ".png",
-                isUrlSigned: false
             }
         },
         section_four: {
@@ -192,28 +180,19 @@ export default function Home() {
             title: "Built for <i>retailers</i> Trusted for <i>generations</i>",
             variant: "center",
             section_cta: {
-                id: 21,
                 title: "Join Dhamecha",
                 link: "/join-dhamecha"
             },
-            backgroundType: "video",
+            background_type: "video",
             section_media_desktop: {
-                id: 2,
-                documentId: "h8nbr9rssy53gab069bx516t",
                 url: "./video/hero-video.mp4",
                 alternativeText: null,
                 mime: "video/mp4",
-                ext: ".mp4",
-                isUrlSigned: false
             },
             section_media_mobile: {
-                id: 2,
-                documentId: "h8nbr9rssy53gab069bx516t",
                 url: "https://d2zauhv9s4ytmi.cloudfront.net/dummy_image_f2c3ef6449.png",
                 alternativeText: null,
-                mime: "image/png",
-                ext: ".png",
-                isUrlSigned: false
+                mime: "image/png"
             }
         },
         section_three: {
@@ -405,6 +384,37 @@ export default function Home() {
                 },
             ]
         },
+        section_eight: {
+            id: 3,
+            title: "Commonly asked questions",
+            section_accordions: [
+                {
+                    id: 3,
+                    title: "How do I become a Dhamecha supplier?",
+                    description: "<div><span >How do I become a Dhamecha supplier?</span></div>"
+                },
+                {
+                    id: 4,
+                    title: "How do I become a Dhamecha supplier?",
+                    description: "<div><span >How do I become a Dhamecha supplier?</span></div>"
+                },
+                {
+                    id: 5,
+                    title: "How do I become a Dhamecha supplier?",
+                    description: "<div><span >How do I become a Dhamecha supplier?</span></div>"
+                },
+                {
+                    id: 6,
+                    title: "How do I become a Dhamecha supplier?",
+                    description: "<div><span >How do I become a Dhamecha supplier?</span></div>"
+                },
+                {
+                    id: 7,
+                    title: "How do I become a Dhamecha supplier?",
+                    description: "<div><span >How do I become a Dhamecha supplier?</span></div>"
+                }
+            ]
+        }
     }
 
     return (
@@ -442,9 +452,14 @@ export default function Home() {
                 </FadeInReveal>
             </div>
             <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-
                 <FadeInReveal>
                     <Banner data={pageData.section_two} />
+                </FadeInReveal>
+            </div>
+
+            <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+                <FadeInReveal>
+                    <FAQ data={pageData.section_eight}></FAQ>
                 </FadeInReveal>
             </div>
 
