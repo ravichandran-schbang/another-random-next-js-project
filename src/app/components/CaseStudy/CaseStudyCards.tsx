@@ -8,9 +8,10 @@ import ResponsivePagination from "react-responsive-pagination";
 import "react-responsive-pagination/themes/classic.css";
 
 export default function CaseStudyCards() {
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
   const data = [16, 16, 16, 16, 16, 16];
+  const totalPages = 10;
 
   return (
     <div className="pt-10 pb-20 lg:pb-25">
@@ -79,13 +80,38 @@ export default function CaseStudyCards() {
         ))}
       </div>
 
-      <div className="w-[96%] md:w-[45%] mx-auto md:mt-14">
+      <div className="w-[96%] md:w-[45%] mx-auto md:mt-14 hidden md:block">
         <ResponsivePagination
-          total={100}
+          total={totalPages}
           current={currentPage}
           onPageChange={(page) => setCurrentPage(page)}
         />
       </div>
+
+      <FadeInReveal>
+        <div className="flex md:hidden justify-between gap-x-4">
+          {["Previous", "Next"]?.map((item, index) => (
+            <button
+              className="border-2 border-violet-40 py-4 w-full rounded-full uppercase text-violet-40 tracking-[1px] flex items-center justify-center gap-x-2 text-base font-medium disabled:opacity-40"
+              key={"item_" + index}
+              disabled={
+                (index === 0 && currentPage === 1) ||
+                (index === 1 && currentPage === totalPages)
+              }
+              onClick={() => {
+                if (index === 0) {
+                  setCurrentPage(currentPage - 1);
+                } else {
+                  setCurrentPage(currentPage + 1);
+                }
+              }}
+            >
+              <div className="w-2 h-2 rounded-full bg-violet-10" />
+              <p>{item}</p>
+            </button>
+          ))}
+        </div>
+      </FadeInReveal>
     </div>
   );
 }
