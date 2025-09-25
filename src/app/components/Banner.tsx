@@ -48,13 +48,16 @@ interface BannerData {
 
 interface BannerProps {
     data: BannerData;
+    className?: string
+    mainClassName?:string
 }
 
 import Typography from '@/app/components/typography';
 import { FadeInReveal, LineReveal, WordReveal } from './ScrollReveal';
 import Button from "./ui/buttonAnimation";
+import clsx from 'clsx';
 
-const Banner: React.FC<BannerProps> = ({ data }) => {
+const Banner: React.FC<BannerProps> = ({ data, className, mainClassName }) => {
     const buttonRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const characterRef = useRef<HTMLDivElement>(null);
@@ -135,7 +138,7 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
 
     // Center Variant
     const renderCenterVariant = () => (
-        <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 sm:px-6 lg:px-8">
+        <div className={`relative z-10 flex flex-col items-center justify-center h-full px-4 sm:px-6 lg:px-8 ${className}`}>
             <div className="text-center max-w-4xl mx-auto w-full flex flex-col items-center justify-center">
                 <WordReveal stagger={0.05} duration={0.6}>
                     <Typography
@@ -153,7 +156,7 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
                     />
                 </LineReveal>
 
-                {data.section_cta && (
+                {data?.section_cta?.title && (
                     <div ref={buttonRef} className='opacity-0'>
                         <Button
                             href={data.section_cta.link}
@@ -169,7 +172,7 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
 
     // Right Variant (Content right, Character left)
     const renderRightVariant = () => (
-        <div className="relative z-10 flex items-center h-full px-4 sm:px-6 lg:px-8">
+        <div className={`relative z-10 flex items-center h-full px-4 sm:px-6 lg:px-8 ${className}`}>
             <div className="container mx-auto  h-full pt-3">
                 <div className="mx-auto w-full flex h-full gap-5 md:gap-20 items-end md:items-center justify-center">
                     {/* left Character Image */}
@@ -202,7 +205,6 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
                                     dangerouslySetInnerHTML={{ __html: data.title }}
                                 />
                             )}
-
                         </WordReveal>
 
                         <LineReveal delay={0.7}>
@@ -231,7 +233,7 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
                                 </ul>
                             )}
                         </LineReveal>
-                        {data.section_cta && (
+                        {data?.section_cta?.title && (
                             <div ref={buttonRef} className='opacity-0 text-center'>
                                 <Button
                                     href={data.section_cta.link}
@@ -249,7 +251,7 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
 
     return (
         <FadeInReveal delay={0.15}>
-            <div className="relative w-full h-[calc(100vh-135px)] md:h-[calc(100vh-150px)] overflow-hidden rounded-[24px]">
+            <div className={clsx(`relative w-full h-[calc(100vh-135px)] md:h-[calc(100vh-150px)] overflow-hidden rounded-[24px]`, mainClassName)}>
                 {/* Background Media */}
                 {data.background_type === 'video' ? (
                     <video
