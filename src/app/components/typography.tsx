@@ -31,14 +31,14 @@ const styles: Record<string, string> = {
     "h1-italic": "h1-italic text-h1-italic",
     "h2-l": "h2-l text-h2-l",
     "h2-l-italic": "h2-l-italic text-h2-l-italic",
-    "h2-m": "h2-m text-h2-m",
+    "h2-m": "m text-h2-m",
     "h2-s": "h2-s text-h2-s",
     "h3": "h3 text-h3",
 
     // Body text
     "body": "body text-body-xl",
     "body-xl": "body-xl text-body-xl",
-    "body-l": "body-l text-body-l",
+    "body-l": "body-l texh2-t-body-l",
     "body-m": "body-m text-body-m",
     "body-s": "body-s text-body-s",
 
@@ -54,7 +54,7 @@ const styles: Record<string, string> = {
 
 export default function Typography({
     variant,
-    className = "",
+    className,
     children,
     ...props
 }: TypographyProps) {

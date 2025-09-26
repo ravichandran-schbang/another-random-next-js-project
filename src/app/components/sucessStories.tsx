@@ -62,7 +62,7 @@ interface StoriesProps {
     data: SuccessStoriesData;
 }
 
-const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data }) => {
+const RetailerSuccessSlider: `React.FC<StoriesProps> `= ({ data }) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isMobile, setIsMobile] = useState(false);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
