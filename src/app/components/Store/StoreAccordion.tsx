@@ -70,6 +70,45 @@ const StoreAccordion: React.FC = () => {
       linkText: "GET DIRECTIONS",
       telephone: "Telephone: 020 8594 9494",
     },
+    {
+      id: "03",
+      openingHours: [
+        { day: "Mon-Fri", time: "8:00 AM - 8:00 PM" },
+        { day: "Sat", time: "9:00 AM - 4:00 PM" },
+        { day: "Sun", time: "9:00 AM - 3:00 PM" },
+      ],
+      title: "Barking",
+      address: "125 River Road, Barking",
+      pincode: "IG11 0EG",
+      linkText: "GET DIRECTIONS",
+      telephone: "Telephone: 020 8594 9494",
+    },
+    {
+      id: "04",
+      openingHours: [
+        { day: "Mon-Fri", time: "8:00 AM - 8:00 PM" },
+        { day: "Sat", time: "9:00 AM - 4:00 PM" },
+        { day: "Sun", time: "9:00 AM - 3:00 PM" },
+      ],
+      title: "Barking",
+      address: "125 River Road, Barking",
+      pincode: "IG11 0EG",
+      linkText: "GET DIRECTIONS",
+      telephone: "Telephone: 020 8594 9494",
+    },
+    {
+      id: "05",
+      openingHours: [
+        { day: "Mon-Fri", time: "8:00 AM - 8:00 PM" },
+        { day: "Sat", time: "9:00 AM - 4:00 PM" },
+        { day: "Sun", time: "9:00 AM - 3:00 PM" },
+      ],
+      title: "Barking",
+      address: "125 River Road, Barking",
+      pincode: "IG11 0EG",
+      linkText: "GET DIRECTIONS",
+      telephone: "Telephone: 020 8594 9494",
+    },
   ];
 
   // GSAP scroll animation
@@ -178,10 +217,18 @@ const StoreAccordion: React.FC = () => {
 
   return (
     <div className="overflow-hidden">
-      <div className="w-full h-full">
-        <div className="space-y-6" ref={accordionContainerRef}>
+      <div className="w-full h-full ">
+        <div
+          className="space-y-6 lg:h-[600px] lg:overflow-y-auto data-lenis-prevent scroll-container"
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+          ref={accordionContainerRef}
+        >
           {accordionData.map((item, index) => (
-            <div className={`border-b border-[var(--color-violet-10)]`} key={item.id}>
+            <div
+              className={`border-b border-[var(--color-violet-10)] `}
+              key={item.id}
+            >
               <div
                 key={item.id}
                 ref={(el) => {
@@ -329,12 +376,20 @@ const StoreAccordion: React.FC = () => {
                       </div>
 
                       {/* Button */}
-                      {item.linkText && (
-                        <button className="py-3 px-6 flex items-center cursor-pointer gap-2 border-[1px] border-[#6D52AD] rounded-[32px] text-base text-[#6D52AD] font-medium font-workSans tracking-[1px] mt-6">
-                          <div className="w-2 h-2 bg-[#E3D8FF] rounded-[50%]"></div>
-                          {item.linkText}
-                        </button>
-                      )}
+                      <div className="flex flex-wrap">
+                        {item.linkText && (
+                          <button className="py-3 px-6 flex items-center cursor-pointer gap-2 border-[1px] border-[#6D52AD] rounded-[32px] text-base text-[#6D52AD] font-medium font-workSans tracking-[1px] mt-6">
+                            <div className="w-2 h-2 bg-[#E3D8FF] rounded-[50%] "></div>
+                            {item.linkText}
+                          </button>
+                        )}
+                        {
+                          <button className="py-3 px-6 flex items-center cursor-pointer gap-2 border-[1px] border-[#6D52AD] rounded-[32px] text-base text-[#6D52AD] font-medium font-workSans tracking-[1px] mt-6 block lg:hidden">
+                            <div className="w-2 h-2 bg-[#E3D8FF] rounded-[50%] "></div>
+                            CALL STORE
+                          </button>
+                        }
+                      </div>
                     </div>
                   </div>
                 </div>
