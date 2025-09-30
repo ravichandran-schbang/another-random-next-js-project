@@ -1,11 +1,13 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import Dropdown from "../Dropdown";
 import { PhoneInput } from "react-simple-phone-input";
 import "react-simple-phone-input/dist/style.css";
-import { ChevronUp } from "lucide-react";
+import { ChevronUp, Trash2 } from "lucide-react";
 import Button from "../ui/buttonAnimation";
+import Typography from "../typography";
+import { toast } from "react-toastify";
 
 type OptionType = {
   value: string;
@@ -38,6 +40,7 @@ export default function Form() {
       distCoverage: null,
     },
   });
+  const [prodCatalogue, setprodCatalogue] = useState<File[]>([]);
 
   const productOptions: OptionType[] = [
     { value: "Beverages", label: "Beverages" },
@@ -54,6 +57,61 @@ export default function Form() {
     { value: "Nationwide", label: "Nationwide" },
     { value: "International", label: "International" },
   ];
+
+  const removeProdCatalogue = (item: File) => {
+    let _prodCatalgoue = [...prodCatalogue];
+    let filteredData = _prodCatalgoue.filter((file) => file !== item);
+    setprodCatalogue(filteredData);
+  };
+
+  const formatFileSize = (bytes: number): string => {
+    if (bytes === 0) return "0 bytes";
+
+    const k = 1024;
+    const sizes = ["bytes", "kb", "mb", "gb"];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  };
+
+  const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e?.target?.files;
+    if (!files || files.length === 0) return;
+
+    const acceptedTypes = [
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/pdf",
+      "image/png",
+      "image/jpeg",
+      "image/jpg",
+    ];
+    const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB in bytes = 26,214,400
+    const oversizedFiles = Array.from(files).filter(
+      (file) => file.size > MAX_FILE_SIZE
+    );
+
+    // check size
+    if (oversizedFiles.length > 0) {
+      toast.error(
+        `${oversizedFiles?.length} ${
+          oversizedFiles?.length === 1 ? " file" : "files"
+        } exceed 25MB limit. Please upload files less than 25MB`
+      );
+      return;
+    }
+
+    // invalid file types
+    const invalidFiles = Array.from(files).filter(
+      (file) => !acceptedTypes.includes(file.type)
+    );
+
+    if (invalidFiles?.length > 0) {
+      toast.error("File format not supported");
+      return;
+    }
+
+    setprodCatalogue([...prodCatalogue, ...Array.from(files)]);
+  };
 
   const onSubmit = (data: FormData) => {
     console.log("Form Data:", data);
@@ -217,10 +275,45 @@ export default function Form() {
           </p>
           <input
             type="file"
-            accept=".xlsx, .pdf, .png, .jpeg, .jpg"
+            multiple
+            accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/pdf, image/png, image/jpeg, image/jpg"
             {...register("prodCatalogue")}
             className="absolute top-0 left-0 w-full h-full cursor-pointer opacity-0"
+            title=""
+            onChange={(e) => handleFiles(e)}
           />
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          {prodCatalogue?.length > 0 &&
+            prodCatalogue?.map((item, index) => (
+              <div
+                key={"product_" + index}
+                className="border-[1px] border-grey-10 p-2 rounded-lg flex  justify-between items-center"
+              >
+                <div className="flex items-center gap-x-2 w-[60%]">
+                  <div className="uppercase  w-10 h-10 flex justify-center items-center bg-grey-5 rounded-lg py-[10px] px-2 text-[10px] text-grey-60 border-[1px] border-grey-10">
+                    {item?.name?.split(".").pop()}
+                  </div>
+                  <div>
+                    <Typography variant="body-s">
+                      <p className="text-[14px] font-semibold line-clamp-1 overflow-hidden h-[80%]">
+                        {item?.name}
+                      </p>
+                    </Typography>
+                    <p className="text-[10px] text-grey-60 uppercase">
+                      {formatFileSize(item?.size)}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className="cursor-pointer"
+                  onClick={() => removeProdCatalogue(item)}
+                >
+                  <Trash2 size={20} />
+                </div>
+              </div>
+            ))}
         </div>
       </div>
 

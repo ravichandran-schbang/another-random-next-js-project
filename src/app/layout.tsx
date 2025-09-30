@@ -5,6 +5,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import { GSAPProvider } from "@/app/contexts/GSAPContext";
 import SmoothScroll from '@/app//components/SmoothScroll';
+import ToastWrapper from "./components/ToastWrapper";
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -39,6 +40,7 @@ export default function RootLayout({
       >
         <GSAPProvider>
           <SmoothScroll>
+            <ToastWrapper />
             <Header />
             <main>{children}</main>
             <Footer />
