@@ -50,7 +50,7 @@ export default function page() {
   };
 
   return (
-    <div className="custom-container mx-auto mt-[105px] lg:mt-[160px] mb-[120px]">
+    <div className="custom-container mx-auto mt-[120px] lg:mt-[160px] mb-[80px] lg:mb-[120px]">
       <SplitTextReveal splitType="words" stagger={0.05}>
         <Typography variant="h2-s" className="tracking-[1.96px]">
           Supplier form
@@ -60,19 +60,19 @@ export default function page() {
       <WordReveal stagger={0.1} duration={0.6}>
         <Typography
           variant="h3"
-          className="tracking-[-0.24px] md:tracking-[-0.4px] w-[500px]"
+          className="tracking-[-0.24px] md:tracking-[-0.4px] lg:max-w-[500px]"
         >
           Submit a Supplier Enquiry to Join the Dhamecha Network
         </Typography>
       </WordReveal>
 
       {/* Input Fields */}
-      <div className="pt-[60px] pb-[180px] flex justify-between">
+      <div className="pt-6 lg:pt-[60px] pb-[80px] lg:pb-[180px] flex flex-col-reverse lg:flex-row justify-between">
         <Form />
 
         <FadeInReveal
           delay={0.8}
-          className="w-[40%] h-[820px] rounded-2xl outline-hidden"
+          className="lg:w-[40%] h-[294px] lg:h-[450px] xl:h-[820px] rounded-2xl outline-hidden mb-8 lg:mb-0"
         >
           <Image
             src={"/images/downloadBg.png"}
@@ -89,7 +89,7 @@ export default function page() {
           <Typography variant="h2-m">Commonly Asked Questions</Typography>
         </SplitTextReveal>
 
-        <FadeInReveal className="mt-14">
+        <FadeInReveal className="mt-6 lg:mt-14">
           <FAQ data={pageData.section_eight} />
         </FadeInReveal>
       </div>

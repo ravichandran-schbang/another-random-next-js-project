@@ -119,13 +119,13 @@ export default function Form() {
 
   return (
     <form
-      className="flex flex-col gap-y-[30px] w-[55%]"
+      className="flex flex-col gap-y-6 lg:gap-y-[30px] lg:w-[55%]"
       id="supplier_form"
       onSubmit={handleSubmit(onSubmit)}
     >
       {/* Company Name */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter">Company Name</label>
+        <label className="text-grey-60 font-inter text-sm">Company Name</label>
         <input
           type="text"
           placeholder="Enter your registered business name"
@@ -143,7 +143,7 @@ export default function Form() {
 
       {/* Contact Person */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter">Contact Person</label>
+        <label className="text-grey-60 font-inter text-sm">Contact Person</label>
         <input
           type="text"
           placeholder="Full Name"
@@ -163,7 +163,7 @@ export default function Form() {
 
       {/* Phone Number */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter">Phone Number</label>
+        <label className="text-grey-60 font-inter text-sm">Phone Number</label>
         <Controller
           control={control}
           name="phone"
@@ -188,7 +188,7 @@ export default function Form() {
 
       {/* Email */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter">Email Address</label>
+        <label className="text-grey-60 font-inter text-sm">Email Address</label>
         <input
           type="text"
           placeholder="For all supplier correspondence"
@@ -210,7 +210,7 @@ export default function Form() {
 
       {/* Product Categories */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter">Product Categories</label>
+        <label className="text-grey-60 font-inter text-sm">Product Categories</label>
         <Controller
           control={control}
           name="productCategories"
@@ -235,7 +235,7 @@ export default function Form() {
 
       {/* Distribution Coverage */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter">Distribution Coverage</label>
+        <label className="text-grey-60 font-inter text-sm">Distribution Coverage</label>
         <Controller
           control={control}
           name="distCoverage"
@@ -257,7 +257,7 @@ export default function Form() {
 
       {/* Product Catalogue (Optional) */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter">
+        <label className="text-grey-60 font-inter text-sm">
           Upload Product Catalogue (Optional)
         </label>
         <div className="border-2 border-dashed border-violet-10 rounded-lg p-6 flex flex-col items-center mt-2 cursor-pointer relative">
@@ -283,7 +283,7 @@ export default function Form() {
             onChange={(e) => handleFiles(e)}
           />
         </div>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {prodCatalogue?.length > 0 &&
             prodCatalogue?.map((item, index) => (
               <div
@@ -291,7 +291,7 @@ export default function Form() {
                 className="border-[1px] border-grey-10 p-2 rounded-lg flex  justify-between items-center"
               >
                 <div className="flex items-center gap-x-2 w-[60%]">
-                  <div className="uppercase  w-10 h-10 flex justify-center items-center bg-grey-5 rounded-lg py-[10px] px-2 text-[10px] text-grey-60 border-[1px] border-grey-10">
+                  <div className="uppercase w-10 h-10 flex justify-center items-center bg-grey-5 rounded-lg py-[10px] px-2 text-[10px] text-grey-60 border-[1px] border-grey-10">
                     {item?.name?.split(".").pop()}
                   </div>
                   <div>
