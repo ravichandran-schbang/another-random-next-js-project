@@ -85,18 +85,18 @@ export default function Form() {
       "image/jpeg",
       "image/jpg",
     ];
-    const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB in bytes = 26,214,400
+    const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB in bytes = 26,214,400
     const oversizedFiles = Array.from(files).filter(
       (file) => file.size > MAX_FILE_SIZE
     );
 
     // check size
     if (oversizedFiles.length > 0) {
-      toast.error(
-        `${oversizedFiles?.length} ${
-          oversizedFiles?.length === 1 ? " file" : "files"
-        } exceed 25MB limit. Please upload files less than 25MB`
-      );
+      oversizedFiles?.length === 1
+        ? toast.error(`Please upload a file less than 20MB`)
+        : toast.error(
+            `${oversizedFiles?.length} files exceed 20MB limit. Please upload files less than 20MB`
+          );
       return;
     }
 
