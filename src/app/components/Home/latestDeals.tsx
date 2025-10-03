@@ -12,40 +12,29 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import Typography from '../typography';
+import Link from 'next/link';
+// import { url } from 'inspector';
 
 interface SlideItem {
     id: number;
-    image: string;
+    title: string;
+    sub_title_one: string;
+    featured_deals: Array<{
+        id: number;
+        link: string | null;
+        image: {
+            url: string;
+        }
+    }>
 }
 
-const PromoSlider: React.FC = () => {
+interface DealsProps {
+    data: SlideItem;
+}
+
+const PromoSlider: React.FC<DealsProps> = ({ data }) => {
     const [showNavigation, setShowNavigation] = useState(false);
     const [isDesktop, setIsDesktop] = useState(false);
-
-    // Sample slide data - replace with your actual images
-    const slides: SlideItem[] = [
-        {
-            id: 1,
-            image: '/slide2.png',
-        },
-        {
-            id: 2,
-            image: '/slide2.png',
-        },
-        {
-            id: 3,
-            image: '/slide2.png',
-        },
-        {
-            id: 4,
-            image: '/slide2.png',
-        },
-        {
-            id: 5,
-            image: '/slide2.png',
-        },
-        // Add more slides to test navigation visibility
-    ];
 
     useEffect(() => {
         // Check if desktop on mount and resize
@@ -57,116 +46,131 @@ const PromoSlider: React.FC = () => {
         window.addEventListener('resize', checkDesktop);
 
         // Set navigation visibility based on slide count and desktop status
-        setShowNavigation(slides.length > 4 && isDesktop);
+        setShowNavigation(data?.featured_deals?.length > 4 && isDesktop);
 
         return () => window.removeEventListener('resize', checkDesktop);
-    }, [slides.length, isDesktop]);
+    }, [data?.featured_deals?.length, isDesktop]);
 
     return (
-        <div className="w-full">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-6">
-                <div className="flex flex-col gap-2">
-                    <SplitTextReveal splitType="words" stagger={0.05}>
-                        <Typography variant='h2-s' className='text-[var(--color-grey-60)]'>Latest Deals</Typography>
-                    </SplitTextReveal>
-                    <WordReveal stagger={0.1} duration={0.6}>
-                        <Typography variant='h2-m'>Flip Through Big Time Savings</Typography>
-                    </WordReveal>
-                </div>
-
-                {/* Custom Navigation Buttons - Only show on desktop when slides > 4 */}
-                <FadeInReveal stagger={0.2}>
-                    {showNavigation && (
-                        <div className="hidden lg:flex gap-2">
-                            <button
-                                className="swiper-button-prev-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
-                                aria-label="Previous slide"
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 41 40" fill="none">
-                                    <g opacity="1">
-                                        <path d="M34.25 20H6.75" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        <path d="M18 8.75L6.75 20L18 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                    </g>
-                                </svg>
-                            </button>
-                            <button
-                                className="swiper-button-next-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
-                                aria-label="Next slide"
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 41 40" fill="none">
-                                    <path d="M6.75 20H34.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                    <path d="M23 8.75L34.25 20L23 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                            </button>
+        <>
+            <FadeInReveal>
+                <div className="w-full">
+                    {/* Header */}
+                    <div className="flex items-center justify-between mb-6">
+                        <div className="flex flex-col gap-2">
+                            <SplitTextReveal splitType="words" stagger={0.05}>
+                                <Typography variant='h2-s' className='text-[var(--color-grey-60)]'>{data.title}</Typography>
+                            </SplitTextReveal>
+                            <WordReveal stagger={0.1} duration={0.6}>
+                                <Typography variant='h2-m'>{data.sub_title_one}</Typography>
+                            </WordReveal>
                         </div>
-                    )}
-                </FadeInReveal>
-            </div>
 
-            {/* Swiper Container */}
-            <div className='flex flex-col gap-5'>
-                <FadeInGroup stagger={0.2}>
-                    <div className="relative">
-                        <Swiper
-                            modules={[Navigation, Pagination]}
-                            spaceBetween={20}
-                            slidesPerView={1}
-                            navigation={showNavigation ? {
-                                prevEl: '.swiper-button-prev-custom',
-                                nextEl: '.swiper-button-next-custom',
-                            } : false}
-                            pagination={{
-                                el: '.swiper-pagination-custom',
-                                clickable: true,
-                                type: 'bullets',
-                                renderBullet: function (index, className) {
-                                    return '<span data-index="' + index + '" class="' + className + '"></span>';
-                                },
-                            }}
-                            breakpoints={{
-                                640: {
-                                    slidesPerView: 2,
-                                    spaceBetween: 20,
-                                },
-                                768: {
-                                    slidesPerView: 3,
-                                    spaceBetween: 24,
-                                },
-                                1024: {
-                                    slidesPerView: 4,
-                                    spaceBetween: 24,
-                                },
-                            }}
-                            className="w-full"
-                        >
-                            {slides.map((slide) => (
-                                <SwiperSlide key={slide.id} data-scroll>
-                                    <div className="group cursor-pointer">
-                                        <div className="relative overflow-hidden rounded-lg bg-gray-100 aspect-[4/5]">
-                                            <Image
-                                                width={300}
-                                                height={400}
-                                                src={slide.image}
-                                                alt={`Slide ${slide.id}`}
-                                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                            />
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                            ))}
-                        </Swiper>
+                        {/* Custom Navigation Buttons - Only show on desktop when slides > 4 */}
+                        <FadeInReveal stagger={0.2}>
+                            {showNavigation && (
+                                <div className="hidden lg:flex gap-2">
+                                    <button
+                                        className="swiper-button-prev-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
+                                        aria-label="Previous slide"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 41 40" fill="none">
+                                            <g opacity="1">
+                                                <path d="M34.25 20H6.75" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                                <path d="M18 8.75L6.75 20L18 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                            </g>
+                                        </svg>
+                                    </button>
+                                    <button
+                                        className="swiper-button-next-custom w-10 h-10 flex items-center justify-center transition-colors cursor-pointer"
+                                        aria-label="Next slide"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 41 40" fill="none">
+                                            <path d="M6.75 20H34.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                            <path d="M23 8.75L34.25 20L23 31.25" stroke="#501573" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            )}
+                        </FadeInReveal>
                     </div>
-                </FadeInGroup>
-                {/* External Pagination - Only visible on mobile */}
-                <div className="lg:hidden flex justify-center">
-                    <div className="swiper-pagination-custom"></div>
+
+                    {/* Swiper Container */}
+                    <div className='flex flex-col gap-5'>
+                        <FadeInGroup stagger={0.2}>
+                            <div className="relative">
+                                <Swiper
+                                    modules={[Navigation, Pagination]}
+                                    spaceBetween={20}
+                                    slidesPerView={1}
+                                    navigation={showNavigation ? {
+                                        prevEl: '.swiper-button-prev-custom',
+                                        nextEl: '.swiper-button-next-custom',
+                                    } : false}
+                                    pagination={{
+                                        el: '.swiper-pagination-custom',
+                                        clickable: true,
+                                        type: 'bullets',
+                                        renderBullet: function (index, className) {
+                                            return '<span data-index="' + index + '" class="' + className + '"></span>';
+                                        },
+                                    }}
+                                    breakpoints={{
+                                        640: {
+                                            slidesPerView: 2,
+                                            spaceBetween: 20,
+                                        },
+                                        768: {
+                                            slidesPerView: 3,
+                                            spaceBetween: 24,
+                                        },
+                                        1024: {
+                                            slidesPerView: 4,
+                                            spaceBetween: 24,
+                                        },
+                                    }}
+                                    className="w-full"
+                                >
+                                    {data?.featured_deals?.map((slide) => (
+                                        <SwiperSlide key={slide.id} data-scroll>
+                                            <div className="group cursor-pointer">
+                                                <div className="relative overflow-hidden rounded-lg bg-gray-100 aspect-[4/5]">
+                                                    {slide.link ? (
+                                                        <Link href={slide.link}>
+                                                            <Image
+                                                                width={300}
+                                                                height={400}
+                                                                src={slide.image.url}
+                                                                alt={`Slide ${slide.id}`}
+                                                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                                            />
+                                                        </Link>
+                                                    ) : (
+                                                        <Image
+                                                            width={300}
+                                                            height={400}
+                                                            src={slide.image.url}
+                                                            alt={`Slide ${slide.id}`}
+                                                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                                        />
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </SwiperSlide>
+                                    ))}
+                                </Swiper>
+                            </div>
+                        </FadeInGroup>
+                        {/* External Pagination - Only visible on mobile */}
+                        <div className="lg:hidden flex justify-center">
+                            <div className="swiper-pagination-custom"></div>
+                        </div>
+                    </div>
+
                 </div>
-            </div>
+            </FadeInReveal>
+        </>
 
-            {/* Custom CSS for pagination styling */}
-
-        </div>
     );
 };
 
