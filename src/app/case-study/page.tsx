@@ -23,7 +23,7 @@ export default function page() {
       section_media_desktop: {
         id: 2,
         documentId: "h8nbr9rssy53gab069bx516t",
-        url: "../images/downloadBg.png",
+        url: "/images/downloadBg.png",
         alternativeText: null,
         mime: "image/png",
         ext: ".png",
@@ -32,7 +32,7 @@ export default function page() {
       section_media_mobile: {
         id: 2,
         documentId: "h8nbr9rssy53gab069bx516t",
-        url: "../images/downloadBg.png",
+        url: "/images/downloadBg.png",
         alternativeText: null,
         mime: "image/png",
         ext: ".png",
@@ -50,15 +50,15 @@ export default function page() {
 
         <div className="pb-[80px] md:pb-[100px]">
           <FadeInReveal>
-            <Banner data={pageData?.section_one} className="bg-violet-100" />
+            <Banner data={pageData?.section_one} heroBanner={false} />
           </FadeInReveal>
         </div>
       </div>
 
       <div>
-        <FadeInReveal>
+        {/* <FadeInReveal>
           <DownloadAppImage />
-        </FadeInReveal>
+        </FadeInReveal> */}
       </div>
     </>
   );
