@@ -23,7 +23,7 @@ export default function RetailerCaseStudy() {
       section_media_desktop: {
         id: 2,
         documentId: "h8nbr9rssy53gab069bx516t",
-        url: "../images/casestudybackgroundbanner.png",
+        url: "/images/casestudybackgroundbanner.png",
         alternativeText: null,
         mime: "image/png",
         ext: ".png",
@@ -32,7 +32,7 @@ export default function RetailerCaseStudy() {
       section_media_mobile: {
         id: 2,
         documentId: "h8nbr9rssy53gab069bx516t",
-        url: "../images/casestudybackgroundbanner.png",
+        url: "/images/casestudybackgroundbanner.png",
         alternativeText: null,
         mime: "image/png",
         ext: ".png",
@@ -117,7 +117,7 @@ export default function RetailerCaseStudy() {
       <div className="w-full px-[20px] md:px-[40px] mx-auto !pt-[60px] lg:pt-[20px] !pb-[40px] !lg:pb-[60px]">
         {/* Video Banner Section */}
         <FadeInReveal>
-          <Banner data={pageData.section_one} />
+          <Banner data={pageData.section_one} heroBanner={false} />
         </FadeInReveal>
       </div>
 
@@ -130,9 +130,9 @@ export default function RetailerCaseStudy() {
 
       <div className=" !pt-[40px] lg:!pt-[60px]">
         {/* Download App Section */}
-        <FadeInReveal>
+        {/* <FadeInReveal>
           <DownloadAppImage />
-        </FadeInReveal>
+        </FadeInReveal> */}
       </div>
     </div>
   );
