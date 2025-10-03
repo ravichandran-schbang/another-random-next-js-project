@@ -542,6 +542,15 @@ body {
   color: #fff !important;
 }
 
+.pagination .page-item:not(.active) .page-link:hover {
+  background: none !important;
+  font-weight: 500 !important;
+}
+
+.pagination .page-item:first-child {
+  margin-right: 80px !important;
+}
+
 /* Supplier Form Dropdown */
 #supplier_form div[role="button"][aria-label*="Remove"]:hover {
   background-color: #b7a2d2 !important;
@@ -561,7 +570,8 @@ body {
 
 [class*="simple-phone-input-"][class*="main"] {
   border-radius: 8px !important;
-  .swiper-scrollbar-drag {
-    background: #fff !important;
-  }
+}
+
+[class*="simple-phone-input-"] .swiper-scrollbar-drag {
+  background: #fff !important;
 }
