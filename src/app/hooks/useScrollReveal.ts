@@ -13,7 +13,7 @@ export interface ScrollRevealConfig {
   delay?: number;
   stagger?: number;
   ease?: string;
-  
+
   // ScrollTrigger properties
   trigger?: string | Element;
   start?: string;
@@ -22,15 +22,18 @@ export interface ScrollRevealConfig {
   scrub?: boolean | number;
   pin?: boolean;
   pinSpacing?: boolean;
-  
+
   // Group animation properties
   isGroup?: boolean;
   groupSelector?: string;
-  
+
   // Callbacks
   onComplete?: () => void;
   onStart?: () => void;
   onUpdate?: () => void;
+
+  // Only play animation once
+  once?: boolean;
 }
 
 /**
@@ -67,12 +70,13 @@ export const useScrollReveal = (
       onComplete,
       onStart,
       onUpdate,
+      once = false,
     } = config;
 
     // Don't set initial styles inline to avoid visibility issues
     // Instead, we'll use fromTo animation which handles initial state properly
     let elements: Element | NodeListOf<Element> = element;
-    
+
     // If it's a group, get all child elements
     if (isGroup) {
       const nodeList = element.querySelectorAll(groupSelector);
@@ -98,7 +102,7 @@ export const useScrollReveal = (
       animation,
       start,
       end,
-      toggleActions,
+      toggleActions: once ? 'play none none none' : toggleActions,
       scrub,
       pin,
       pinSpacing,
@@ -131,6 +135,7 @@ export const useFadeInReveal = (
     delay,
     stagger,
     ease: 'power3.out',
+    once: false,
   }, dependencies);
 };
 

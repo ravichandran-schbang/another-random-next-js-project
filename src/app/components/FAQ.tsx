@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Typography from './typography';
+import { FadeInReveal } from './ScrollReveal';
 
 interface FAQData {
     id: number;
@@ -52,85 +53,87 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
 
     return (
         <>
-            <div className="accordion-grid">
-                {/* Left Column */}
-                <div className="accordion-container w-full">
-                    {faqs.filter((_, index) => index % 2 === 0).map((faq, idx) => {
-                        const actualIndex = idx * 2;
-                        return (
-                            <div key={faq.id} className={`
-                                accordion flex flex-col justify-between border-b border-[var(--color-violet-10)] items-start cursor-pointer select-none transition-all overflow-hidden 
-                                ${openIndex === actualIndex ? 'open' : ''}
-                            `}>
-                                <div
-                                    className={`accordion-header w-full flex justify-between items-center gap-2 transition-all 
-                                        ${openIndex === actualIndex ? 'open py-2' : 'py-4'}`}
-                                    onClick={() => toggleAccordion(actualIndex)}
-                                >
-                                    <div className="accordion-title flex items-center gap-5">
-                                        <Typography variant='stat-label'>
-                                            {faq.title}
-                                        </Typography>
+            <FadeInReveal once={true}>
+                <div className="accordion-grid">
+                    {/* Left Column */}
+                    <div className="accordion-container w-full">
+                        {faqs.filter((_, index) => index % 2 === 0).map((faq, idx) => {
+                            const actualIndex = idx * 2;
+                            return (
+                                <div key={faq.id} className={`
+                                    accordion flex flex-col justify-between border-b border-[var(--color-violet-10)] items-start cursor-pointer select-none transition-all overflow-hidden 
+                                    ${openIndex === actualIndex ? 'open' : ''}
+                                `}>
+                                    <div
+                                        className={`accordion-header w-full flex justify-between items-center gap-2 transition-all 
+                                            ${openIndex === actualIndex ? 'open py-2' : 'py-4'}`}
+                                        onClick={() => toggleAccordion(actualIndex)}
+                                    >
+                                        <div className="accordion-title flex items-center gap-5">
+                                            <Typography variant='stat-label'>
+                                                {faq.title}
+                                            </Typography>
+                                        </div>
+                                        <div className={`accordion-icon ${openIndex === actualIndex ? 'open' : ''}`}>
+                                            <span className="plus-minus-icon"></span>
+                                        </div>
                                     </div>
-                                    <div className={`accordion-icon ${openIndex === actualIndex ? 'open' : ''}`}>
-                                        <span className="plus-minus-icon"></span>
-                                    </div>
-                                </div>
 
-                                <div
-                                    ref={(el) => {
-                                        contentRefs.current[actualIndex] = el;
-                                    }}
-                                    className={`accordion-content ${openIndex === actualIndex ? 'open mt-2 mb-4' : 'my-0'}`}
-                                >
-                                    <div className="flex flex-col gap-4">
-                                        <Typography variant='body-s' dangerouslySetInnerHTML={{ __html: faq.description }}></Typography>
+                                    <div
+                                        ref={(el) => {
+                                            contentRefs.current[actualIndex] = el;
+                                        }}
+                                        className={`accordion-content ${openIndex === actualIndex ? 'open mt-2 mb-4 pr-5' : 'my-0'}`}
+                                    >
+                                        <div className="flex flex-col gap-4">
+                                            <Typography variant='body-s' dangerouslySetInnerHTML={{ __html: faq.description }}></Typography>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        );
-                    })}
+                            );
+                        })}
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="accordion-container w-full">
+                        {faqs.filter((_, index) => index % 2 === 1).map((faq, idx) => {
+                            const actualIndex = idx * 2 + 1;
+                            return (
+                                <div key={faq.id} className={`
+                                    accordion  flex flex-col justify-between border-b border-[var(--color-violet-10)] items-start cursor-pointer select-none transition-colors overflow-hidden 
+                                    ${openIndex === actualIndex ? 'open' : ''}
+                                `}>
+                                    <div
+                                        className={`accordion-header w-full flex justify-between items-center gap-2 transition-all 
+                                            ${openIndex === actualIndex ? 'open py-2' : 'py-4'}`}
+                                        onClick={() => toggleAccordion(actualIndex)}
+                                    >
+                                        <div className="accordion-title flex items-center gap-5">
+                                            <Typography variant='stat-label'>
+                                                {faq.title}
+                                            </Typography>
+                                        </div>
+                                        <div className={`accordion-icon ${openIndex === actualIndex ? 'open' : ''}`}>
+                                            <span className="plus-minus-icon"></span>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        ref={(el) => {
+                                            contentRefs.current[actualIndex] = el;
+                                        }}
+                                        className={`accordion-content ${openIndex === actualIndex ? 'open mt-2 mb-4 pr-5' : 'my-0'}`}
+                                    >
+                                        <div className="flex flex-col gap-4">
+                                            <Typography variant='body-m' dangerouslySetInnerHTML={{ __html: faq?.description }}></Typography>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
                 </div>
-
-                {/* Right Column */}
-                <div className="accordion-container w-full">
-                    {faqs.filter((_, index) => index % 2 === 1).map((faq, idx) => {
-                        const actualIndex = idx * 2 + 1;
-                        return (
-                            <div key={faq.id} className={`
-                                accordion  flex flex-col justify-between border-b border-[var(--color-violet-10)] items-start cursor-pointer select-none transition-colors overflow-hidden 
-                                ${openIndex === actualIndex ? 'open' : ''}
-                            `}>
-                                <div
-                                    className={`accordion-header w-full flex justify-between items-center gap-2 transition-all 
-                                        ${openIndex === actualIndex ? 'open py-2' : 'py-4'}`}
-                                    onClick={() => toggleAccordion(actualIndex)}
-                                >
-                                    <div className="accordion-title flex items-center gap-5">
-                                        <Typography variant='stat-label'>
-                                            {faq.title}
-                                        </Typography>
-                                    </div>
-                                    <div className={`accordion-icon ${openIndex === actualIndex ? 'open' : ''}`}>
-                                        <span className="plus-minus-icon"></span>
-                                    </div>
-                                </div>
-
-                                <div
-                                    ref={(el) => {
-                                        contentRefs.current[actualIndex] = el;
-                                    }}
-                                    className={`accordion-content ${openIndex === actualIndex ? 'open mt-2 mb-4' : 'my-0'}`}
-                                >
-                                    <div className="flex flex-col gap-4">
-                                        <Typography variant='body-m' dangerouslySetInnerHTML={{ __html: faq?.description }}></Typography>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
+            </FadeInReveal>
 
             <style jsx>{`
                 .accordion-container {
@@ -211,7 +214,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                     .accordion-grid {
                         display: grid;
                         grid-template-columns: 1fr 1fr;
-                        gap: 20px;
+                        gap: 50px;
                     }
                 }
             `}</style>

@@ -1,23 +1,63 @@
 import React from 'react'
-import { FadeInReveal } from '../components/ScrollReveal'
 import BrandsWinning from '../components/Supplier/BrandsWinning'
 import SupplierBenefits from '../components/Supplier/SupplierBenefits'
+import { getDataBySlug } from '@/utils/page.fetch';
+import Banner from '../components/Banner';
+import TradeCorners from '../components/tradeCorners';
+import FAQ from '../components/FAQ';
+import DepotSlider from '../components/Supplier/InDepotActivationSlider';
+import PromotionalSlider from '../components/Supplier/PromotionalOpportunities';
 
-const page = () => {
+export default async function Supplier() {
+    const data = await getDataBySlug('/page/by-slug/supplier');
+
+    const {
+        section_one,
+        section_two,
+        section_three,
+        section_four,
+        section_five,
+        section_six,
+        section_seven,
+        section_eight
+    } = data;
+
+    const sliderData = section_four.section_cards;
     return (
-        <div className='min-h-screen overflow-hidden'>
+        <div className='min-h-screen mt-[105px] lg:mt-[120px] overflow-hidden'>
 
-            {/* Infinite Carousel  */}
-            <FadeInReveal>
-                <BrandsWinning />
-            </FadeInReveal>
+            {
+                section_one ? <div className="w-full px-[20px] md:px-[40px] mx-auto !pt-[20px] !pb-[40px] !lg:pb-[60px]"><Banner data={section_one} /></div> : null
+            }
 
-            {/* Supplier Benefits  */}
-            <FadeInReveal>
-                <SupplierBenefits />
-            </FadeInReveal>
+            {
+                section_two ? <BrandsWinning data={section_two} /> : null
+            }
+
+            {
+                section_three ? <SupplierBenefits data={section_three} /> : null
+            }
+
+
+            {
+                section_four && sliderData ? <DepotSlider data={section_four} SliderData={sliderData}></DepotSlider> : null
+            }
+
+            {
+                section_five ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><TradeCorners data={section_five} /></div> : null
+            }
+
+            {
+                section_six ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><PromotionalSlider data={section_six} /></div> : null
+            }
+
+            {
+                section_seven ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_seven} /></div> : null
+            }
+
+            {
+                section_eight ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><FAQ data={section_eight}></FAQ></div> : null
+            }
         </div>
     )
 }
-
-export default page
