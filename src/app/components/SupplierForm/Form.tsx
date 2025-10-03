@@ -41,6 +41,7 @@ export default function Form() {
     },
   });
   const [prodCatalogue, setprodCatalogue] = useState<File[]>([]);
+  const [isDragging, setIsDragging] = useState(false);
 
   const productOptions: OptionType[] = [
     { value: "Beverages", label: "Beverages" },
@@ -74,10 +75,7 @@ export default function Form() {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
   };
 
-  const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e?.target?.files;
-    if (!files || files.length === 0) return;
-
+  const validateFiles = (files: File[]) => {
     const acceptedTypes = [
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "application/pdf",
@@ -85,10 +83,9 @@ export default function Form() {
       "image/jpeg",
       "image/jpg",
     ];
-    const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB in bytes = 26,214,400
-    const oversizedFiles = Array.from(files).filter(
-      (file) => file.size > MAX_FILE_SIZE
-    );
+    const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB in bytes
+
+    const oversizedFiles = files.filter((file) => file.size > MAX_FILE_SIZE);
 
     // check size
     if (oversizedFiles.length > 0) {
@@ -97,20 +94,56 @@ export default function Form() {
         : toast.error(
             `${oversizedFiles?.length} files exceed 20MB limit. Please upload files less than 20MB`
           );
-      return;
+      return false;
     }
 
     // invalid file types
-    const invalidFiles = Array.from(files).filter(
+    const invalidFiles = files.filter(
       (file) => !acceptedTypes.includes(file.type)
     );
 
     if (invalidFiles?.length > 0) {
       toast.error("File format not supported");
-      return;
+      return false;
     }
 
-    setprodCatalogue([...prodCatalogue, ...Array.from(files)]);
+    return true;
+  };
+
+  const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e?.target?.files;
+    if (!files || files.length === 0) return;
+
+    const fileArray = Array.from(files);
+    if (validateFiles(fileArray)) {
+      setprodCatalogue([...prodCatalogue, ...fileArray]);
+    }
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+
+    const files = e.dataTransfer.files;
+    if (!files || files.length === 0) return;
+
+    const fileArray = Array.from(files);
+    if (validateFiles(fileArray)) {
+      setprodCatalogue([...prodCatalogue, ...fileArray]);
+    }
   };
 
   const onSubmit = (data: FormData) => {
@@ -260,7 +293,16 @@ export default function Form() {
         <label className="text-grey-60 font-inter text-sm">
           Upload Product Catalogue (Optional)
         </label>
-        <div className="border-2 border-dashed border-violet-10 rounded-lg p-6 flex flex-col items-center mt-2 cursor-pointer relative">
+        <div
+          className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center mt-2 cursor-pointer relative transition-colors ${
+            isDragging
+              ? "border-violet-500 bg-violet-50"
+              : "border-violet-10 bg-white"
+          }`}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+        >
           <img
             src="/images/icons/CloudArrowUp.svg"
             alt="cloud"
@@ -271,7 +313,7 @@ export default function Form() {
             Files supported: PDFs, XLSX, Images
           </p>
           <p className="text-[10px] text-grey-20 font-inter">
-            Max file size: 5MB
+            Max file size: 20MB
           </p>
           <input
             type="file"

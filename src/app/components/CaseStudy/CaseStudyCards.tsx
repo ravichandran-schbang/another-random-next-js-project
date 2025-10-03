@@ -6,6 +6,7 @@ import Typography from "../typography";
 import Button from "../ui/ButtonLineAnimation";
 import ResponsivePagination from "react-responsive-pagination";
 import "react-responsive-pagination/themes/classic.css";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function CaseStudyCards() {
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -85,6 +86,18 @@ export default function CaseStudyCards() {
           total={totalPages}
           current={currentPage}
           onPageChange={(page) => setCurrentPage(page)}
+          previousLabel={
+            <span className="flex items-center gap-x-1 text-violet-40">
+              <ChevronLeft color="#6D52AD" />
+              Previous
+            </span>
+          }
+          nextLabel={
+            <span className="flex items-center gap-x-1 text-violet-40">
+              Next
+              <ChevronRight color="#6D52AD" />
+            </span>
+          }
         />
       </div>
 

@@ -93,32 +93,29 @@ body {
 /* Target your scrollable container */
 .scroll-container {
   scrollbar-width: thin; /* For Firefox */
-  scrollbar-color: #6D52AD #F3EDF8; /* thumb and track for Firefox */
+  scrollbar-color: #6d52ad #f3edf8; /* thumb and track for Firefox */
 }
 
 /* WebKit scrollbar */
 .scroll-container::-webkit-scrollbar {
-  
   width: 1px !important; /* width of the scrollbar */
   padding-left: 20px;
-
 }
 
 .scroll-container::-webkit-scrollbar-track {
-  background: #F3EDF8; /* track color */
+  background: #f3edf8; /* track color */
   border-radius: 8px;
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
-  background-color: #6D52AD; /* thumb color */
+  background-color: #6d52ad; /* thumb color */
   border-radius: 8px;
-  border: 1px solid #F3EDF8; /* optional: adds padding around thumb */
+  border: 1px solid #f3edf8; /* optional: adds padding around thumb */
 }
 
 .scroll-container::-webkit-scrollbar-thumb:hover {
   background-color: #501573; /* on hover */
 }
-
 
 /* ================================
    Button Animation Classes
@@ -552,6 +549,15 @@ body {
   color: #fff !important;
 }
 
+.pagination .page-item:not(.active) .page-link:hover {
+  background: none !important;
+  font-weight: 500 !important;
+}
+
+.pagination .page-item:first-child {
+  margin-right: 80px !important;
+}
+
 /* Supplier Form Dropdown */
 #supplier_form div[role="button"][aria-label*="Remove"]:hover {
   background-color: #b7a2d2 !important;
@@ -571,7 +577,8 @@ body {
 
 [class*="simple-phone-input-"][class*="main"] {
   border-radius: 8px !important;
-  .swiper-scrollbar-drag {
-    background: #fff !important;
-  }
+}
+
+[class*="simple-phone-input-"] .swiper-scrollbar-drag {
+  background: #fff !important;
 }
