@@ -55,9 +55,9 @@ export default function Store() {
       </div>
 
       <div className="mt-[40px] lg:mt-[60px]">
-        <FadeInReveal>
+        {/* <FadeInReveal>
           <DownloadAppImage />
-        </FadeInReveal>
+        </FadeInReveal> */}
       </div>
     </div>
   );

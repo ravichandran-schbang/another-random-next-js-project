@@ -143,10 +143,10 @@ const StoreAccordion: React.FC = () => {
   }, [hasAnimated]);
 
   // Dynamic height
-  const getContentHeight = (index: number) => {
-    if (!contentRefs.current[index]) return "0px";
-    return `${contentRefs.current[index].scrollHeight}px`;
-  };
+  // const getContentHeight = (index: number) => {
+  //   if (!contentRefs.current[index]) return "0px";
+  //   return `${contentRefs.current[index].scrollHeight}px`;
+  // };
 
   // Next Accordion autoplay
   const moveToNextAccordion = useCallback(() => {
@@ -219,14 +219,14 @@ const StoreAccordion: React.FC = () => {
     <div className="overflow-hidden">
       <div className="w-full h-full ">
         <div
-          className="space-y-6 lg:h-[600px] lg:overflow-y-auto data-lenis-prevent scroll-container"
+          className="space-y-6 lg:h-[600px] lg:overflow-y-auto overflow-x-hidden data-lenis-prevent scroll-container"
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
           ref={accordionContainerRef}
         >
           {accordionData.map((item, index) => (
             <div
-              className={`border-b border-[var(--color-violet-10)] `}
+              className={`border-b border-[var(--color-violet-10)] lg:mr-2`}
               key={item.id}
             >
               <div
@@ -256,7 +256,7 @@ const StoreAccordion: React.FC = () => {
                         <div className="flex items-center justify-between">
                           {/* Title + Address + Pincode */}
                           <div className={`flex flex-col gap-1 `}>
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-center gap-1 mb-2 lg:mb-4">
                               <MapPin
                                 className={`w-5 h-5  ${
                                   index === activeIndex
@@ -265,10 +265,10 @@ const StoreAccordion: React.FC = () => {
                                 }`}
                               />
                               <Typography
-                                variant="body-l"
-                                className={`transition-colors ${
+                                variant="stat-label"
+                                className={`transition-colors  ${
                                   index === activeIndex
-                                    ? "text-[var(--color-violet-40)]"
+                                    ? "text-[#501573]"
                                     : "text-[var(--color-foreground)]"
                                 }`}
                                 style={{
@@ -281,13 +281,16 @@ const StoreAccordion: React.FC = () => {
 
                             <Typography
                               variant="body-m"
-                              className="text-[var(--color-foreground)]"
+                              className={`text-foreground ${
+                                index != activeIndex && "lg:mb-[11px]"
+                              } `}
                             >
                               {item.address}
                             </Typography>
+
                             <Typography
                               variant="body-m"
-                              className="text-[var(--color-foreground)]"
+                              className="text-[#1e1e1e]"
                             >
                               {item.pincode}
                             </Typography>
@@ -317,12 +320,11 @@ const StoreAccordion: React.FC = () => {
                   <div
                     className="accordion-content overflow-hidden transition-all"
                     style={{
-                      maxHeight:
-                        index === activeIndex ? getContentHeight(index) : "0px",
+                      height: index === activeIndex ? "270px" : "0px",
                       opacity: index === activeIndex ? 1 : 0,
                       transitionDuration: `${TRANSITION_DURATION}ms`,
                       transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
-                      transitionProperty: "max-height, opacity",
+                      transitionProperty: "height, opacity",
                     }}
                   >
                     <div
@@ -376,7 +378,7 @@ const StoreAccordion: React.FC = () => {
                       </div>
 
                       {/* Button */}
-                      <div className="flex flex-wrap">
+                      <div className="flex justify-between flex-wrap">
                         {item.linkText && (
                           <button className="py-3 px-6 flex items-center cursor-pointer gap-2 border-[1px] border-[#6D52AD] rounded-[32px] text-base text-[#6D52AD] font-medium font-workSans tracking-[1px] mt-6">
                             <div className="w-2 h-2 bg-[#E3D8FF] rounded-[50%] "></div>
