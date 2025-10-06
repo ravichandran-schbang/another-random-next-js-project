@@ -4,12 +4,16 @@ import React from "react";
 
 export default function page() {
   return (
-    <div className="custom-container mx-auto mt-[160px]">
-      <div className="flex justify-between">
+    <div className="mt-[160px]">
+      <div className="custom-container mx-auto flex justify-between">
         <LeftAccordion />
 
         <ProductsCards />
       </div>
+
+      {/* <FadeInReveal>
+          <DownloadAppImage />
+        </FadeInReveal> */}
     </div>
   );
 }

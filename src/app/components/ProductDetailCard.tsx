@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import Typography from "./typography";
+import { SplitTextReveal } from "./ScrollReveal";
 
 export default function ProductDetailCard() {
   return (
@@ -23,18 +24,28 @@ export default function ProductDetailCard() {
         />
       </div>
       <div>
-        <Typography variant="body-m" className="text-center">
-          Budweiser Budvar NRB
-        </Typography>
-        <Typography variant="body-xs" className="text-center text-grey-40">
-          Product Code: 103656
-        </Typography>
+        <SplitTextReveal className="text-center">
+          <Typography variant="body-m" className="text-center">
+            Budweiser Budvar NRB
+          </Typography>
+        </SplitTextReveal>
 
-        <div className="flex justify-center items-center mt-4">
-          <div className="bg-violet-5 py-1 px-4 rounded-md inline-block">
-            <p className="text-violet-80 text-sm text-center">24 x 330ml</p>
+        <SplitTextReveal className="text-center" delay={0.1}>
+          <Typography variant="body-xs" className="text-center text-grey-40">
+            Product Code: 103656
+          </Typography>
+        </SplitTextReveal>
+
+        <SplitTextReveal
+          splitType="words"
+          className="flex justify-center overflow-hidden"
+        >
+          <div className="flex justify-center mt-4">
+            <div className="bg-violet-5 py-1 px-4 rounded-md inline-block">
+              <p className="text-violet-80 text-sm text-center">24 x 330ml</p>
+            </div>
           </div>
-        </div>
+        </SplitTextReveal>
       </div>
     </div>
   );
