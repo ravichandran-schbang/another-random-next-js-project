@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function ProductCategories() {
   return (
-    <div className="w-full custom-container mx-auto mt-[140px]">
+    <div className="w-full custom-container mx-auto">
       <div className="w-full">
         <Typography variant="h3" className="">
           A One-Stop Depot for Every Shelf in Your Store
@@ -14,12 +14,26 @@ export default function ProductCategories() {
           with fresh deals always in stock.
         </Typography>
       </div>
-      <div className="w-full flex">
-        {[1,2,3,4,5,6,7].map((item,index)=>(
-            <div className="bg-[#E3D8FF] rounded-[16px] w-[120px] h-[160px] lg:w-[184px] lg:h-[184px] flex flex-col items-center justify-center mx-2 lg:mx-4" key={index}>
-                <Image src={"/soft drinks.png"} width={184} height={184} alt="#"/>
-                <Typography variant="body-l" className="mt-4">Beverages</Typography>
+      <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2 lg:gap-[25px] gap-y-[48px] mt-10 lg:mt-[48px]">
+        {[1, 2, 3, 4, 5, 6, 7,8,9,10,11].map((item, index) => (
+          <div
+            className=" rounded-[16px] flex flex-col items-center justify-center"
+            key={index}
+          >
+            <div className="bg-violet-5 h-[184px] rounded-[26px]">
+              <Image
+                src={"/soft drinks.png"}
+                width={184}
+                height={184}
+                alt="#"
+                className="w-full h-full object-contain"
+              />
             </div>
+
+            <Typography variant="body-l" className="mt-[10px] font-workSans font-semibold">
+              Soft Drinks
+            </Typography>
+          </div>
         ))}
       </div>
     </div>
