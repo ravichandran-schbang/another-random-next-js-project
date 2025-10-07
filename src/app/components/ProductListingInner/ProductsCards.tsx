@@ -7,7 +7,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Typography from "../typography";
 import { FadeInReveal, SplitTextReveal } from "../ScrollReveal";
 
-export default function ProductsCards() {
+type ProductCardProps = {
+  activeProduct: string;
+};
+
+export default function ProductsCards({ activeProduct }: ProductCardProps) {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const totalPages = 40;
 
@@ -32,13 +36,14 @@ export default function ProductsCards() {
       </div>
 
       <div className="grid grid-cols-4 gap-x-5 gap-y-[30px] ">
-        {[16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]?.map(
-          (item, index) => (
-            <FadeInReveal delay={index * 0.1} key={"product_" + index}>
-              <ProductDetailCard />
-            </FadeInReveal>
-          )
-        )}
+        {[
+          16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+          16, 16, 16,
+        ]?.map((item, index) => (
+          <FadeInReveal delay={index * 0.1} key={"product_" + index}>
+            <ProductDetailCard />
+          </FadeInReveal>
+        ))}
       </div>
       <FadeInReveal className="w-[96%] md:w-[60%] mx-auto md:mt-14 hidden md:block">
         <ResponsivePagination

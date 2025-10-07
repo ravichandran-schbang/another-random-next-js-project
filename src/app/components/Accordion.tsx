@@ -11,6 +11,7 @@ type AccordionProps = {
   titleClassName?: string;
   buttonClassName?: string;
   contentClassName?: string;
+  expandIcon?: React.ReactNode;
 };
 
 export default function Accordion({
@@ -21,6 +22,7 @@ export default function Accordion({
   titleClassName,
   buttonClassName,
   contentClassName,
+  expandIcon,
 }: AccordionProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
@@ -48,7 +50,9 @@ export default function Accordion({
         >
           {title}
         </span>
-        {isOpen ? (
+        {expandIcon ? (
+          expandIcon
+        ) : isOpen ? (
           <Minus
             className="w-5 h-5 transition-all duration-300"
             color="#501573"

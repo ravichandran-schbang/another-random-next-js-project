@@ -5,7 +5,7 @@ import { SplitTextReveal } from "./ScrollReveal";
 
 export default function ProductDetailCard() {
   return (
-    <div className="bg-white shadow-[0_1px_12px_0_rgba(0,0,0,0.08)] rounded-2xl p-4 relative border-2 border-grey-10">
+    <div className="bg-white shadow-[0_1px_12px_0_rgba(0,0,0,0.08)] rounded-2xl p-5 relative border-2 border-grey-10">
       <div className="absolute left-0 top-0 bg-violet-5 rounded-br-xl">
         <Typography
           variant="h2-s"

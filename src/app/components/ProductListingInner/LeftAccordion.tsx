@@ -1,8 +1,18 @@
 "use client";
 import React, { useState } from "react";
 import Accordion from "../Accordion";
+import clsx from "clsx";
+import { ArrowBigDown, ArrowBigUp } from "lucide-react";
 
-export default function LeftAccordion() {
+type LeftAccordionProps = {
+  setactiveProduct: React.Dispatch<React.SetStateAction<string>>;
+  activeProduct: string;
+};
+
+export default function LeftAccordion({
+  setactiveProduct,
+  activeProduct,
+}: LeftAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const data = [
@@ -120,16 +130,26 @@ export default function LeftAccordion() {
   return (
     <div className="w-[20%] sticky top-[160px] h-full pb-10">
       {data?.map((item, index) => (
-        <Accordion
-          key={index}
-          title={item.title}
-          isOpen={openIndex === index}
-          onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
-        >
-          {item?.data?.map((items, index2) => (
-            <p className="pb-4 cursor-pointer text-[#959595]">{items?.title}</p>
-          ))}
-        </Accordion>
+        <div key={"accordion" + index}>
+          <Accordion
+            title={item?.title}
+            isOpen={openIndex === index}
+            onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
+          >
+            {item?.data?.map((items, index2) => (
+              <p
+                className={clsx(
+                  `pb-4 cursor-pointer text-[#959595]`,
+                  activeProduct === items?.title && "text-violet-80 font-medium"
+                )}
+                key={"innertab_" + index2}
+                onClick={() => setactiveProduct(items?.title)}
+              >
+                {items?.title}
+              </p>
+            ))}
+          </Accordion>
+        </div>
       ))}
     </div>
   );
