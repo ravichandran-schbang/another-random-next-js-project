@@ -15,7 +15,7 @@ export default function ProductCategories() {
         </Typography>
       </div>
       <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2 lg:gap-[25px] gap-y-[48px] mt-10 lg:mt-[48px]">
-        {[1, 2, 3, 4, 5, 6, 7,8,9,10,11].map((item, index) => (
+        {[" Soft Drinks", "Alcohol", "Confectionery", "Bakery & Snacks", "Grocery", "Chilled & Frozen", "Household","Health & Beauty","Baby Care","Pet Care","Stationary & More"].map((item, index) => (
           <div
             className=" rounded-[16px] flex flex-col items-center justify-center"
             key={index}
@@ -31,7 +31,7 @@ export default function ProductCategories() {
             </div>
 
             <Typography variant="body-l" className="mt-[10px] font-workSans font-semibold">
-              Soft Drinks
+             {item}
             </Typography>
           </div>
         ))}

@@ -110,7 +110,9 @@ export default function page() {
         </div>
       ) : null}
 
-      <div><ProductBestseller/></div>
+      <div>
+        <ProductBestseller />
+      </div>
     </div>
   );
 }
