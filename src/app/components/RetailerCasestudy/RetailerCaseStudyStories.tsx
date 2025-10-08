@@ -267,6 +267,7 @@ export default function RetailerCaseStudyStories({
               data?.section_three.section_cta?.title.toUpperCase() ||
               "LEARN ABOUT THE CLUB"
             }
+            href={data?.section_three.section_cta?.link}
           />
         </div>
       )}
