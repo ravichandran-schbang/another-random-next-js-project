@@ -26,6 +26,7 @@ export type CaseStudyCardsProps = {
 
 export type RetailerCaseStudyProps = {
   title: string;
+  slug: string;
   short_description: string;
   section_one: {
     section_media_desktop: { url: string; alternativeText: string };

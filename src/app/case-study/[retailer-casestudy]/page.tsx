@@ -16,8 +16,6 @@ export default async function RetailerCaseStudy({ params }: PageProps) {
     `/case-study/by-slug/${retailerCasestudy}`
   );
 
-  console.log(data);
-
   const { section_two, section_four } = data;
 
   return (
@@ -26,12 +24,14 @@ export default async function RetailerCaseStudy({ params }: PageProps) {
         <DemartClubMmember data={data} />
       </div>
 
-      <div className="w-full px-[20px] md:px-[40px] mx-auto !pt-[60px] lg:pt-[20px] !pb-[40px] !lg:pb-[60px]">
-        {/* Video Banner Section */}
-        <FadeInReveal>
-          <Banner data={section_two} heroBanner={false} />
-        </FadeInReveal>
-      </div>
+      {section_two && (
+        <div className="w-full px-[20px] md:px-[40px] mx-auto !pt-[60px] lg:pt-[20px] !pb-[40px] !lg:pb-[60px]">
+          {/* Video Banner Section */}
+          <FadeInReveal>
+            <Banner data={section_two} heroBanner={false} />
+          </FadeInReveal>
+        </div>
+      )}
 
       <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
         {/* Success Stories Section */}
@@ -40,12 +40,14 @@ export default async function RetailerCaseStudy({ params }: PageProps) {
         </FadeInReveal>
       </div>
 
-      <div className=" !pt-[40px] lg:!pt-[60px]">
-        {/* Download App Section */}
-        <FadeInReveal>
-          <DownloadAppImage data={section_four} />
-        </FadeInReveal>
-      </div>
+      {section_four && (
+        <div className=" !pt-[40px] lg:!pt-[60px]">
+          {/* Download App Section */}
+          <FadeInReveal>
+            <DownloadAppImage data={section_four} />
+          </FadeInReveal>
+        </div>
+      )}
     </div>
   );
 }
