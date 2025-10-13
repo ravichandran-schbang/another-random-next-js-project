@@ -32,6 +32,7 @@
   --text-body-l-size: 20px;
   --text-body-m-size: 16px;
   --text-body-s-size: 14px;
+  --text-body-xs-size: 12px;
   --text-button-m-size: 16px;
   --text-button-s-size: 14px;
   --text-nav-item: 15px;
@@ -76,6 +77,7 @@
   --fontSize-body-l: var(--text-body-l-size);
   --fontSize-body-m: var(--text-body-m-size);
   --fontSize-body-s: var(--text-body-s-size);
+  --fontSize-body-xs: var(--text-body-xs-size);
   --fontSize-button-m: var(--text-button-m-size);
   --fontSize-button-s: var(--text-button-s-size);
   --fontSize-caption: var(--text-nav-item);
@@ -311,6 +313,14 @@ body {
   letter-spacing: 0%;
 }
 
+
+.text-body-xs {
+  font-family: var(--font-inter);
+  font-size: var(--text-body-xs-size);
+  font-weight: 400;
+  letter-spacing: 0%;
+}
+
 /* UI Elements */
 .text-button-m {
   font-family: var(--font-work-sans);
@@ -379,6 +389,7 @@ body {
     --text-body-l-size: 16px;
     --text-body-m-size: 16px;
     --text-body-s-size: 14px;
+    --text-body-xs-size: 12px;
     --text-button-m-size: 16px;
     --text-button-s-size: 14px;
     --text-nav-item: 15px;
