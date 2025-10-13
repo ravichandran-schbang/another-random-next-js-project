@@ -161,7 +161,7 @@ const RenderRightVariant = ({ data, buttonRef, listRef }: { data: BannerData, bu
     );
 };
 
-const Banner: React.FC<BannerProps> = ({ data, className, mainClassName }) => {
+const Banner: React.FC<BannerProps> = ({ data,  mainClassName }) => {
     const buttonRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const characterRef = useRef<HTMLDivElement>(null);

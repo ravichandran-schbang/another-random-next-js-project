@@ -1,7 +1,7 @@
 import React from "react";
 import CaseStudyCards from "../components/CaseStudy/CaseStudyCards";
 import { FadeInReveal } from "../components/ScrollReveal";
-import DownloadAppImage from "../components/downloadAppImage";
+// import DownloadAppImage from "../components/downloadAppImage";
 import Banner from "../components/Banner";
 
 export default function page() {

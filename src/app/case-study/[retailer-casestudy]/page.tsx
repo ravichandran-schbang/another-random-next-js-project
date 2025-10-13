@@ -1,5 +1,5 @@
 import Banner from "@/app/components/Banner";
-import DownloadAppImage from "@/app/components/downloadAppImage";
+// import DownloadAppImage from "@/app/components/downloadAppImage";
 import DemartClubMmember from "@/app/components/RetailerCasestudy/DemartClubMmember";
 import RetailerCaseStudyStories from "@/app/components/RetailerCasestudy/RetailerCaseStudyStories";
 import { FadeInReveal } from "@/app/components/ScrollReveal";
