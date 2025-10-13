@@ -8,6 +8,7 @@ import { ChevronUp, Trash2 } from "lucide-react";
 import Button from "../ui/buttonAnimation";
 import Typography from "../typography";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 type OptionType = {
   value: string;
@@ -17,9 +18,9 @@ type OptionType = {
 type FormData = {
   company_name: string;
   contact_person: string;
-  phone: string;
+  phone: any;
   email: string;
-  productCategories: OptionType[] | null;
+  productCategories: string[] | null;
   distCoverage: OptionType | null;
   prodCatalogue?: FileList;
 };
@@ -29,6 +30,7 @@ export default function Form() {
     register,
     handleSubmit,
     control,
+    reset,
     formState: { errors },
   } = useForm<FormData>({
     defaultValues: {
@@ -42,6 +44,7 @@ export default function Form() {
   });
   const [prodCatalogue, setprodCatalogue] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
+  const navigate = useRouter();
 
   const productOptions: OptionType[] = [
     { value: "Beverages", label: "Beverages" },
@@ -79,9 +82,9 @@ export default function Form() {
     const acceptedTypes = [
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "application/pdf",
-      "image/png",
-      "image/jpeg",
-      "image/jpg",
+      "application/vnd.ms-excel",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     ];
     const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB in bytes
 
@@ -146,8 +149,51 @@ export default function Form() {
     }
   };
 
-  const onSubmit = (data: FormData) => {
-    console.log("Form Data:", data);
+  const onSubmit = async (data: FormData) => {
+    console.log(data);
+    // Convert productCategories to array of strings
+    const productCategoryValues =
+      data.productCategories?.map((categories: any) => categories.value) || [];
+
+    const formData = new FormData();
+
+    formData.append("company_name", data?.company_name);
+    formData.append("contact_person", data?.contact_person);
+    formData.append("phone_number", data?.phone?.value);
+    formData.append("email_address", data?.email);
+    formData.append("distribution_coverage", data?.distCoverage?.value || "");
+    formData.append(
+      "product_categories",
+      JSON.stringify(productCategoryValues)
+    );
+
+    // Append files
+    prodCatalogue.forEach((file) => {
+      formData.append("product_catalogue", file);
+    });
+
+    try {
+      // e.g., from localStorage or cookie
+
+      const response = await fetch("/api/supplierForm", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        toast.success("Form submitted successfully!");
+        reset();
+        setprodCatalogue([]);
+        navigate.push("/thank-you");
+      } else {
+        toast.error(result.message || "Submission failed");
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      toast.error("Error submitting form");
+    }
   };
 
   return (
@@ -176,7 +222,9 @@ export default function Form() {
 
       {/* Contact Person */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter text-sm">Contact Person</label>
+        <label className="text-grey-60 font-inter text-sm">
+          Contact Person
+        </label>
         <input
           type="text"
           placeholder="Full Name"
@@ -215,7 +263,9 @@ export default function Form() {
           )}
         />
         {errors.phone && (
-          <p className="text-red-500 text-sm">{errors.phone.message}</p>
+          <p className="text-red-500 text-sm">
+            {errors.phone.message as string}
+          </p>
         )}
       </div>
 
@@ -243,7 +293,9 @@ export default function Form() {
 
       {/* Product Categories */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter text-sm">Product Categories</label>
+        <label className="text-grey-60 font-inter text-sm">
+          Product Categories
+        </label>
         <Controller
           control={control}
           name="productCategories"
@@ -252,7 +304,7 @@ export default function Form() {
             <Dropdown
               {...field}
               value={field.value}
-              onChange={(data: OptionType[] | null) => field.onChange(data)}
+              onChange={(data: string[] | null) => field.onChange(data)}
               options={productOptions}
               isMulti
               placeholder="Select all that apply"
@@ -268,7 +320,9 @@ export default function Form() {
 
       {/* Distribution Coverage */}
       <div className="flex flex-col gap-y-2">
-        <label className="text-grey-60 font-inter text-sm">Distribution Coverage</label>
+        <label className="text-grey-60 font-inter text-sm">
+          Distribution Coverage
+        </label>
         <Controller
           control={control}
           name="distCoverage"
@@ -310,7 +364,7 @@ export default function Form() {
           />
           <p className="text-sm font-inter">Drop your files here or browse</p>
           <p className="text-[10px] text-grey-20 font-inter">
-            Files supported: PDFs, XLSX, Images
+            Files supported: PDFs, XLSX, DOCX
           </p>
           <p className="text-[10px] text-grey-20 font-inter">
             Max file size: 20MB
@@ -318,7 +372,7 @@ export default function Form() {
           <input
             type="file"
             multiple
-            accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/pdf, image/png, image/jpeg, image/jpg"
+            accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/pdf, application/vnd.ms-excel, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             {...register("prodCatalogue")}
             className="absolute top-0 left-0 w-full h-full cursor-pointer opacity-0"
             title=""
