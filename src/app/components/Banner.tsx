@@ -8,6 +8,7 @@ import Image from 'next/image';
 interface BannerData {
     id: number;
     title: string;
+    sub_title: string;
     description: string;
     variant: string;
     background_type: string;
@@ -66,6 +67,14 @@ const RenderCenterVariant = ({ data, buttonRef, heroBanner }: { data: BannerData
                         />
                     )
                 }
+
+                {data?.sub_title && <WordReveal stagger={0.05} duration={0.6}>
+                    <Typography
+                        variant={"h2-s"}
+                        className="text-white mb-4 tracking-[1.96px]"
+                        dangerouslySetInnerHTML={{ __html: data?.sub_title || '' }}
+                    />
+                </WordReveal>}
 
                 <WordReveal stagger={0.05} duration={0.6}>
                     <Typography
