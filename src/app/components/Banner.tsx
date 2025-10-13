@@ -43,7 +43,7 @@ interface BannerProps {
     data: BannerData;
     heroBanner?: boolean;
     className?: string
-    mainClassName?:string
+    mainClassName?: string
 }
 
 import Typography from '@/app/components/typography';
@@ -53,7 +53,7 @@ import clsx from 'clsx';
 
 const RenderCenterVariant = ({ data, buttonRef, heroBanner }: { data: BannerData, buttonRef: RefObject<HTMLDivElement | null>, heroBanner?: boolean }) => {
     return (
-        <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 flex flex-col items-center justify-center h-full px-10 sm:px-10 lg:px-8">
             <div className="text-center max-w-4xl mx-auto w-full flex flex-col items-center justify-center">
                 {
                     data?.section_logo?.url && (
@@ -230,7 +230,7 @@ const Banner: React.FC<BannerProps> = ({ data, className, mainClassName }) => {
 
     return (
         <FadeInReveal delay={0.15}>
-            <div className={clsx(`relative w-full h-[calc(100vh-135px)] md:h-[calc(100vh-150px)] overflow-hidden rounded-[24px]`, mainClassName)}>
+            <div className={clsx(`relative w-full h-[calc(100vh-135px)] md:h-[calc(100vh-150px)] overflow-hidden md:rounded-[24px]`, mainClassName)}>
                 {/* Background Media */}
                 {data?.background_type === 'video' && backgroundMedia?.url ? (
                     <video

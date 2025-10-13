@@ -114,7 +114,7 @@ export default async function Home() {
     <div className="min-h-screen mt-[105px] lg:mt-[120px]">
       {/* Video Banner Section */}
       {
-        section_one ? <div className="w-full px-[20px] md:px-[40px] mx-auto !pt-[20px] !pb-[40px] !lg:pb-[60px]"><VideoBanner data={section_one} heroBanner={true} /></div> : null
+        section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto !pt-[0px] !pb-[40px] !lg:pb-[60px]"><VideoBanner data={section_one} heroBanner={true} /></div> : null
       }
 
       {/* Company Description Section */}
