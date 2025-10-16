@@ -88,7 +88,7 @@ export const ScrollGroup = ({
  */
 
 // Fade in with slide up
-export const FadeInReveal = ({ children, className = '', delay = 0, duration = 1, stagger = 0.2, ...props }: Omit<ScrollRevealProps, 'from' | 'to'>) => (
+export const FadeInReveal = ({ children, className = '', delay = 0, duration = 1, stagger = 0.2, once = false, ...props }: Omit<ScrollRevealProps, 'from' | 'to'>) => (
   <ScrollReveal
     from={{ autoAlpha: 0, y: 50 }}
     to={{ autoAlpha: 1, y: 0 }}
@@ -97,6 +97,7 @@ export const FadeInReveal = ({ children, className = '', delay = 0, duration = 1
     stagger={stagger}
     ease="power3.out"
     className={className}
+    once={once}
     {...props}
   >
     {children}
@@ -307,7 +308,7 @@ export const TypewriterReveal = ({
     if (!textRef.current || !trigger) return;
 
     const text = textRef.current;
-    
+
     // Split text into characters for typewriter effect
     const textContent = text.textContent || '';
     text.innerHTML = textContent
@@ -316,7 +317,7 @@ export const TypewriterReveal = ({
       .join('');
 
     const spans = text.querySelectorAll('span');
-    
+
     // Set initial state - all characters invisible
     gsap.set(spans, { opacity: 0 });
 
@@ -396,13 +397,13 @@ export const LineReveal = ({
     if (!textRef.current || !trigger) return;
 
     const text = textRef.current;
-    
+
     // Kill old splits before re-splitting
     splitRef.current?.revert();
-    
+
     const split = new SplitType(text, { types: 'lines' });
     splitRef.current = split;
-    
+
     // Set initial state
     gsap.set(split.lines, { y: fromY, opacity: 0 });
 
@@ -464,13 +465,13 @@ export const WordReveal = ({
     if (!textRef.current || !trigger) return;
 
     const text = textRef.current;
-    
+
     // Kill old splits before re-splitting
     splitRef.current?.revert();
-    
+
     const split = new SplitType(text, { types: 'words' });
     splitRef.current = split;
-    
+
     // Set initial state
     gsap.set(split.words, { y: fromY, opacity: 0 });
 
@@ -532,13 +533,13 @@ export const LetterReveal = ({
     if (!textRef.current || !trigger) return;
 
     const text = textRef.current;
-    
+
     // Kill old splits before re-splitting
     splitRef.current?.revert();
-    
+
     const split = new SplitType(text, { types: 'chars' });
     splitRef.current = split;
-    
+
     // Set initial state
     gsap.set(split.chars, { y: fromY, opacity: 0 });
 
@@ -601,13 +602,13 @@ export const SplitTextReveal = ({
     if (!textRef.current || !trigger) return;
 
     const text = textRef.current;
-    
+
     // Kill old splits before re-splitting
     splitRef.current?.revert();
-    
+
     const split = new SplitType(text, { types: splitType });
     splitRef.current = split;
-    
+
     // Set initial state
     gsap.set(split[splitType], { y: fromY, opacity: 0 });
 

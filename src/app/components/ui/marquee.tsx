@@ -3,7 +3,7 @@ import React from 'react';
 import Typography from '@/app/components/typography';
 
 interface MarqueeItem {
-    text: string;
+    text: string | null;
 }
 
 interface MarqueeProps {
