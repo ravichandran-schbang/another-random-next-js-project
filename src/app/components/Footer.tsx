@@ -163,7 +163,7 @@ export default function Footer({ footerData }: FooterProps) {
                                 <AccordionSection
                                     title="Legals"
                                     isOpen={openSections['legals'] || false}
-                                    onClick={() => toggleSection('legals' as any)}
+                                    onClick={() => toggleSection('legals' as string | number)}
                                 >
                                     <ul className="space-y-3 pl-0">
                                         {footerData.hygiene_menus.map((item, index) => (

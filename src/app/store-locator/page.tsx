@@ -1,6 +1,6 @@
 import React from "react";
 import { FadeInReveal } from "../components/ScrollReveal";
-import DownloadAppImage from "../components/downloadAppImage";
+// import DownloadAppImage from "../components/downloadAppImage";
 import Image from "next/image";
 import { Search } from "lucide-react";
 import StoreAccordion from "../components/Store/StoreAccordion";

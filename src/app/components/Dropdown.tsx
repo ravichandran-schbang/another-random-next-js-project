@@ -1,19 +1,27 @@
 import React from "react";
-import Select, { StylesConfig } from "react-select";
+import Select, { StylesConfig, MultiValue, SingleValue } from "react-select";
 
 type OptionType = {
   value: string;
   label: string;
 };
 
+interface DropdownProps {
+  value: MultiValue<OptionType> | SingleValue<OptionType>;
+  onChange: (newValue: MultiValue<OptionType> | SingleValue<OptionType>) => void;
+  isMulti?: boolean;
+  options: OptionType[];
+  placeholder?: string;
+}
+
 export default function Dropdown({
   value,
   onChange,
-  isMulti,
+  isMulti = false,
   options,
   placeholder,
-}: any) {
-  const styles: StylesConfig<OptionType, false> = {
+}: DropdownProps) {
+  const styles: StylesConfig<OptionType, boolean> = {
     //option
     option: (provided, state) => ({
       ...provided,

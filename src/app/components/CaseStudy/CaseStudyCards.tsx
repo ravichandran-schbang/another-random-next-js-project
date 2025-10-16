@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { FadeInReveal, SplitTextReveal, WordReveal } from "../ScrollReveal";
 import Typography from "../typography";
 import Button from "../ui/ButtonLineAnimation";
@@ -18,7 +18,7 @@ export default function CaseStudyCards({ data }: CaseStudyCardsProps) {
   const totalPages = 10;
   const pageSize = 5;
 
-  const getProducts = async () => {
+  const getProducts = useCallback(async () => {
     const response = await fetch(
       `/api/getCaseStudyProducts?page=${currentPage}&pageSize=${pageSize}`
     );
@@ -29,11 +29,11 @@ export default function CaseStudyCards({ data }: CaseStudyCardsProps) {
       top: 0,
       behavior: "smooth",
     });
-  };
+  }, [currentPage, pageSize]);
 
   useEffect(() => {
     getProducts();
-  }, [currentPage]);
+  }, [getProducts]);
 
   return (
     <div className="pt-10 pb-20 lg:pb-25">

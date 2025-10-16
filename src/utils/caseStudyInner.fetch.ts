@@ -11,13 +11,14 @@ export const getCaseStudyInnerData = async (slug: string | null) => {
       },
     });
     const result = await response.json();
-   
+
     if (result) {
       return result;
     } else {
       throw new Error();
     }
   } catch (error) {
+    console.log("error :", error);
     return notFound();
   }
 };

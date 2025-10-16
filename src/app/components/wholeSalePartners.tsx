@@ -229,7 +229,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                 {data.section_accordions.map((item, index) => {
                                     const desktopImageUrl = getImageUrl(
                                         item?.accordion_media_desktop?.url,
-                                        `/images/default-img.png`
+                                        `/images/DefaultImage.png`
                                     );
 
                                     return (
@@ -265,7 +265,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                 {data.section_accordions.map((item, index) => {
                                     const mobileImageUrl = getImageUrl(
                                         item?.accordion_media_mobile?.url,
-                                        `/images/default-img.png`
+                                        `/images/DefaultImage.png`
                                     );
 
                                     return (

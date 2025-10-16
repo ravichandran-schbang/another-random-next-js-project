@@ -75,12 +75,11 @@ export default function RetailerCaseStudyStories({
             onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
             className="pb-12"
           >
-            {data?.related_case_studies?.map((story: any, index: number) => (
-              <SwiperSlide key={story.id || index}>
+            {data?.related_case_studies?.map((story, index: number) => (
+              <SwiperSlide key={index}>
                 <div
-                  className={`relative rounded-2xl overflow-hidden bg-white transition-all duration-300 ${
-                    index === activeIndex ? "" : "opacity-60"
-                  }`}
+                  className={`relative rounded-2xl overflow-hidden bg-white transition-all duration-300 ${index === activeIndex ? "" : "opacity-60"
+                    }`}
                 >
                   <div className="relative h-[420px]">
                     {/* Background Image */}

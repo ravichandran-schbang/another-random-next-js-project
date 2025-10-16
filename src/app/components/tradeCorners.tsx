@@ -95,7 +95,7 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
             <FadeInReveal>
                 <div className="w-full">
                     {/* Header */}
-                    <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center justify-between mb-6 custom-container mx-auto">
                         <div className="flex flex-col gap-2">
                             <SplitTextReveal splitType="words" stagger={0.05}>
                                 <Typography variant='h2-s' className='text-[var(--color-grey-60)]'>{data.title}</Typography>
@@ -189,7 +189,9 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
                                         },
                                         1024: {
                                             slidesPerView: 1.1,
-                                            spaceBetween: 60,
+                                            spaceBetween: 40,
+                                            slidesOffsetBefore: 80,
+                                            slidesOffsetAfter: 60,
                                         },
                                     }}
                                     className="w-full trade-corners-swiper"
@@ -198,26 +200,28 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
                                         trade.title && trade.event_media_desktop?.url ? (
                                             <SwiperSlide key={trade.id} data-scroll>
                                                 <div className="group cursor-pointer">
-                                                    <div className="relative overflow-hidden flex flex-col md:flex-row items-center gap-5 md:gap-20">
-                                                        <div className="image-wrapper rounded-lg h-full w-full md:w-[60%] relative">
-                                                            <FadeInReveal>
+                                                    <FadeInReveal>
+                                                        <div className="relative overflow-hidden flex flex-col md:flex-row items-start gap-5 md:gap-15 h-full">
+                                                            <div className="image-wrapper rounded-lg h-full w-full md:w-[60%] relative">
+
                                                                 <Image
                                                                     src={trade.event_media_desktop.url}
                                                                     alt={`Slide ${trade.id}`}
-                                                                    className="w-full h-[300px] transition-transform duration-300"
+                                                                    className="w-full h-[310px] object-cover rounded-2xl transition-transform duration-300"
                                                                     height={305}
                                                                     width={400}
                                                                 />
-                                                            </FadeInReveal>
-                                                        </div>
-                                                        <div className='trade-info-wrapper w-[95%]'>
-                                                            <FadeInReveal>
+
+                                                            </div>
+                                                            <div className='trade-info-wrapper w-[80%] pr-2.5 flex flex-col justify-between h-full gap-3.5'>
+
                                                                 <Typography variant='h3' className='mb-2 text-[var(--color-violet-40)]'>{trade.title}</Typography>
                                                                 <Typography variant='body-l' className='mb-5'>{trade.date}</Typography>
                                                                 <Typography variant='body-m' className='text-[var(--color-grey-60)]' dangerouslySetInnerHTML={{ __html: trade.description }}></Typography>
-                                                            </FadeInReveal>
+
+                                                            </div>
                                                         </div>
-                                                    </div>
+                                                    </FadeInReveal>
                                                 </div>
                                             </SwiperSlide>
                                         ) : null

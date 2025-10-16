@@ -1,7 +1,6 @@
 export interface NavMenusProps {
     title: string | null;
     link: string | null;
-    child_menus: Array<{}>;
 }
 
 

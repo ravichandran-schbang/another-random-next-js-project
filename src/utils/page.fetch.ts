@@ -22,6 +22,7 @@ export const getDataBySlug = async (slug: string | null) => {
         }
     }
     catch (error) {
+        console.log("error :", error);
         return notFound()
     }
 }

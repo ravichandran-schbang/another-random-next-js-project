@@ -56,7 +56,7 @@ const InfiniteCarousel = ({ data, className }: CarouselProps) => {
                             data.map((logo, index) => (
                                 <SwiperSlide key={index}>
                                     <Image
-                                        src={logo || '/images/default-img.png'}
+                                        src={logo || '/images/DefaultImage.png'}
                                         width={200}
                                         height={65}
                                         alt='Logo'

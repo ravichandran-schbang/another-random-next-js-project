@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Plus, Minus, MapPin } from "lucide-react";
 import Typography from "../typography";
 import { gsap } from "gsap";
@@ -24,22 +24,22 @@ interface AccordionItem {
 
 const StoreAccordion: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoPlay] = useState(true);
-  const [isPaused, setIsPaused] = useState(false);
+  // const [isAutoPlay] = useState(true);
+  // const [isPaused, setIsPaused] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
 
   // Refs
-  const startTimeRef = useRef<number>(Date.now());
-  const pausedTimeRef = useRef<number>(0);
-  const animationFrameRef = useRef<number | null>(null);
+  // const startTimeRef = useRef<number>(Date.now());
+  // const pausedTimeRef = useRef<number>(0);
+  // const animationFrameRef = useRef<number | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const accordionItemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const accordionContainerRef = useRef<HTMLDivElement>(null);
 
   // Config
-  const AUTOPLAY_DURATION = 5000;
+  // const AUTOPLAY_DURATION = 5000;
   const TRANSITION_DURATION = 400;
 
   // Sample Data
@@ -149,33 +149,33 @@ const StoreAccordion: React.FC = () => {
   // };
 
   // Next Accordion autoplay
-  const moveToNextAccordion = useCallback(() => {
-    setIsTransitioning(true);
-    const nextIndex = (activeIndex + 1) % accordionData.length;
+  // const moveToNextAccordion = useCallback(() => {
+  //   setIsTransitioning(true);
+  //   const nextIndex = (activeIndex + 1) % accordionData.length;
 
-    setTimeout(() => {
-      setActiveIndex(nextIndex);
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, TRANSITION_DURATION);
-    }, 50);
-  }, [activeIndex, accordionData.length]);
+  //   setTimeout(() => {
+  //     setActiveIndex(nextIndex);
+  //     setTimeout(() => {
+  //       setIsTransitioning(false);
+  //     }, TRANSITION_DURATION);
+  //   }, 50);
+  // }, [activeIndex, accordionData.length]);
 
-  // Autoplay Timer
-  const startTimer = useCallback(() => {
-    startTimeRef.current = Date.now();
-    pausedTimeRef.current = 0;
-    setIsPaused(false);
+  // // Autoplay Timer
+  // const startTimer = useCallback(() => {
+  //   startTimeRef.current = Date.now();
+  //   pausedTimeRef.current = 0;
+  //   setIsPaused(false);
 
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
+  //   if (timeoutRef.current) {
+  //     clearTimeout(timeoutRef.current);
+  //     timeoutRef.current = null;
+  //   }
 
-    timeoutRef.current = setTimeout(() => {
-      moveToNextAccordion();
-    }, AUTOPLAY_DURATION);
-  }, [moveToNextAccordion]);
+  //   timeoutRef.current = setTimeout(() => {
+  //     moveToNextAccordion();
+  //   }, AUTOPLAY_DURATION);
+  // }, [moveToNextAccordion]);
 
   // Handle Accordion Click
   const handleAccordionClick = (index: number) => {
@@ -234,11 +234,10 @@ const StoreAccordion: React.FC = () => {
                 ref={(el) => {
                   accordionItemRefs.current[index] = el;
                 }}
-                className={`accordion-item relative cursor-pointer transition-all lg:px-6 py-4  ${
-                  index === activeIndex
-                    ? "opacity-100 active lg:bg-[#F3EDF8] rounded-2xl mb-4"
-                    : "opacity-60 hover:opacity-80"
-                }`}
+                className={`accordion-item relative cursor-pointer transition-all lg:px-6 py-4  ${index === activeIndex
+                  ? "opacity-100 active lg:bg-[#F3EDF8] rounded-2xl mb-4"
+                  : "opacity-60 hover:opacity-80"
+                  }`}
                 style={{
                   transitionDuration: `${TRANSITION_DURATION}ms`,
                   transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -258,19 +257,17 @@ const StoreAccordion: React.FC = () => {
                           <div className={`flex flex-col gap-1 `}>
                             <div className="flex items-center gap-1 mb-2 lg:mb-4">
                               <MapPin
-                                className={`w-5 h-5  ${
-                                  index === activeIndex
-                                    ? "text-[#501573]"
-                                    : "text-[#1E1E1E]"
-                                }`}
+                                className={`w-5 h-5  ${index === activeIndex
+                                  ? "text-[#501573]"
+                                  : "text-[#1E1E1E]"
+                                  }`}
                               />
                               <Typography
                                 variant="stat-label"
-                                className={`transition-colors  ${
-                                  index === activeIndex
-                                    ? "text-[#501573]"
-                                    : "text-[var(--color-foreground)]"
-                                }`}
+                                className={`transition-colors  ${index === activeIndex
+                                  ? "text-[#501573]"
+                                  : "text-[var(--color-foreground)]"
+                                  }`}
                                 style={{
                                   transitionDuration: `${TRANSITION_DURATION}ms`,
                                 }}
@@ -281,9 +278,8 @@ const StoreAccordion: React.FC = () => {
 
                             <Typography
                               variant="body-m"
-                              className={`text-foreground ${
-                                index != activeIndex && "lg:mb-[11px]"
-                              } `}
+                              className={`text-foreground ${index != activeIndex && "lg:mb-[11px]"
+                                } `}
                             >
                               {item.address}
                             </Typography>

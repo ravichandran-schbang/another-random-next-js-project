@@ -2,7 +2,6 @@
 import React, { useState } from "react";
 import Accordion from "../Accordion";
 import clsx from "clsx";
-import { ArrowBigDown, ArrowBigUp } from "lucide-react";
 
 type LeftAccordionProps = {
   setactiveProduct: React.Dispatch<React.SetStateAction<string>>;

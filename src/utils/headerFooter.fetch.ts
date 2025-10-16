@@ -19,6 +19,7 @@ export const getHeaderFooterData = async () => {
             return null;
         }
     } catch (error) {
+        console.log("error :", error);
         return notFound()
     }
 

@@ -9,19 +9,29 @@ import Button from "../ui/buttonAnimation";
 import Typography from "../typography";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
+import { MultiValue, SingleValue } from "react-select";
+import Image from "next/image";
 
 type OptionType = {
   value: string;
   label: string;
 };
 
+type PhoneType = {
+  country: string;
+  code: string;
+  dialCode: string;
+  value: string;
+  valueWithoutPlus: string;
+};
+
 type FormData = {
   company_name: string;
   contact_person: string;
-  phone: any;
+  phone: PhoneType;
   email: string;
-  productCategories: string[] | null;
-  distCoverage: OptionType | null;
+  productCategories: MultiValue<OptionType>;
+  distCoverage: SingleValue<OptionType>;
   prodCatalogue?: FileList;
 };
 
@@ -36,9 +46,9 @@ export default function Form() {
     defaultValues: {
       company_name: "",
       contact_person: "",
-      phone: "",
+      phone: { country: "", value: "", code: "", dialCode: "", valueWithoutPlus: "" },
       email: "",
-      productCategories: null,
+      productCategories: [],
       distCoverage: null,
     },
   });
@@ -63,8 +73,7 @@ export default function Form() {
   ];
 
   const removeProdCatalogue = (item: File) => {
-    let _prodCatalgoue = [...prodCatalogue];
-    let filteredData = _prodCatalgoue.filter((file) => file !== item);
+    const filteredData = prodCatalogue.filter((file) => file !== item);
     setprodCatalogue(filteredData);
   };
 
@@ -92,11 +101,13 @@ export default function Form() {
 
     // check size
     if (oversizedFiles.length > 0) {
-      oversizedFiles?.length === 1
-        ? toast.error(`Please upload a file less than 20MB`)
-        : toast.error(
-            `${oversizedFiles?.length} files exceed 20MB limit. Please upload files less than 20MB`
-          );
+      if (oversizedFiles?.length === 1) {
+        toast.error(`Please upload a file less than 20MB`);
+      } else {
+        toast.error(
+          `${oversizedFiles?.length} files exceed 20MB limit. Please upload files less than 20MB`
+        );
+      }
       return false;
     }
 
@@ -150,10 +161,10 @@ export default function Form() {
   };
 
   const onSubmit = async (data: FormData) => {
-    console.log(data);
+    console.log(data?.phone);
     // Convert productCategories to array of strings
     const productCategoryValues =
-      data.productCategories?.map((categories: any) => categories.value) || [];
+      data.productCategories?.map((category) => category.value) || [];
 
     const formData = new FormData();
 
@@ -173,8 +184,6 @@ export default function Form() {
     });
 
     try {
-      // e.g., from localStorage or cookie
-
       const response = await fetch("/api/supplierForm", {
         method: "POST",
         body: formData,
@@ -211,9 +220,8 @@ export default function Form() {
           {...register("company_name", {
             required: "Company Name is required",
           })}
-          className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${
-            errors.company_name ? "border-red-500" : "border-[#CCCCCC]"
-          }`}
+          className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${errors.company_name ? "border-red-500" : "border-[#CCCCCC]"
+            }`}
         />
         {errors.company_name && (
           <p className="text-red-500 text-sm">{errors.company_name.message}</p>
@@ -231,9 +239,8 @@ export default function Form() {
           {...register("contact_person", {
             required: "Contact Person is required",
           })}
-          className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${
-            errors.contact_person ? "border-red-500" : "border-[#CCCCCC]"
-          }`}
+          className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${errors.contact_person ? "border-red-500" : "border-[#CCCCCC]"
+            }`}
         />
         {errors.contact_person && (
           <p className="text-red-500 text-sm">
@@ -254,9 +261,10 @@ export default function Form() {
               {...field}
               country="US"
               placeholder="Add your phone"
-              containerClass={`z-[1] !rounded-2xl ${
-                errors.phone ? "border-red-500 border-[1px]" : ""
-              }`}
+              value={field.value?.value || ""}
+              onChange={(phoneObj) => field.onChange(phoneObj)}
+              containerClass={`z-[1] !rounded-2xl ${errors.phone ? "border-red-500 border-[1px]" : ""
+                }`}
               inputClass="!py-4 !pl-4 placeholder:font-inter"
               iconComponent={<ChevronUp size={18} className="mr-2 mt-1" />}
             />
@@ -282,9 +290,8 @@ export default function Form() {
               message: "Invalid email address",
             },
           })}
-          className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${
-            errors.email ? "border-red-500" : "border-[#CCCCCC]"
-          }`}
+          className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${errors.email ? "border-red-500" : "border-[#CCCCCC]"
+            }`}
         />
         {errors.email && (
           <p className="text-red-500 text-sm">{errors.email.message}</p>
@@ -304,7 +311,7 @@ export default function Form() {
             <Dropdown
               {...field}
               value={field.value}
-              onChange={(data: string[] | null) => field.onChange(data)}
+              onChange={field.onChange}
               options={productOptions}
               isMulti
               placeholder="Select all that apply"
@@ -331,7 +338,7 @@ export default function Form() {
             <Dropdown
               {...field}
               value={field.value}
-              onChange={(data: OptionType | null) => field.onChange(data)}
+              onChange={field.onChange}
               options={distCoverageOptions}
               placeholder="Select"
             />
@@ -348,19 +355,20 @@ export default function Form() {
           Upload Product Catalogue (Optional)
         </label>
         <div
-          className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center mt-2 cursor-pointer relative transition-colors ${
-            isDragging
+          className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center mt-2 cursor-pointer relative transition-colors ${isDragging
               ? "border-violet-500 bg-violet-50"
               : "border-violet-10 bg-white"
-          }`}
+            }`}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
         >
-          <img
+          <Image
             src="/images/icons/CloudArrowUp.svg"
             alt="cloud"
-            className="mb-2 w-6 h-6"
+            width={24}
+            height={24}
+            className="mb-2"
           />
           <p className="text-sm font-inter">Drop your files here or browse</p>
           <p className="text-[10px] text-grey-20 font-inter">
@@ -384,7 +392,7 @@ export default function Form() {
             prodCatalogue?.map((item, index) => (
               <div
                 key={"product_" + index}
-                className="border-[1px] border-grey-10 p-2 rounded-lg flex  justify-between items-center"
+                className="border-[1px] border-grey-10 p-2 rounded-lg flex justify-between items-center"
               >
                 <div className="flex items-center gap-x-2 w-[60%]">
                   <div className="uppercase w-10 h-10 flex justify-center items-center bg-grey-5 rounded-lg py-[10px] px-2 text-[10px] text-grey-60 border-[1px] border-grey-10">

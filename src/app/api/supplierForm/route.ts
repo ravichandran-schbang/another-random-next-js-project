@@ -25,8 +25,19 @@ export async function POST(req: Request) {
         return new Response(JSON.stringify({ success: response.ok, data: result }), {
             status: response.ok ? 200 : 500,
         });
-    } catch (error: any) {
+    } catch (error) {
         console.error("Error forwarding form data:", error);
-        return new Response(JSON.stringify({ success: false, message: error.message }), { status: 500 });
+
+        let errorMessage = "An unknown error occurred";
+
+        if (error instanceof Error) {
+            errorMessage = error.message;
+        } else if (typeof error === "string") {
+            errorMessage = error;
+        } else if (error && typeof error === "object" && "message" in error) {
+            errorMessage = String(error.message);
+        }
+
+        return new Response(JSON.stringify({ success: false, message: errorMessage }), { status: 500 });
     }
 }

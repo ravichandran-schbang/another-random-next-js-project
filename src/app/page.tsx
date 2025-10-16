@@ -114,7 +114,7 @@ export default async function Home() {
     <div className="min-h-screen mt-[105px] lg:mt-[120px]">
       {/* Video Banner Section */}
       {
-        section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto !pt-[0px] !pb-[40px] !lg:pb-[60px]"><VideoBanner data={section_one} heroBanner={true} /></div> : null
+        section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[18px] !pb-[40px] lg:!pb-[60px]"><VideoBanner data={section_one} heroBanner={true} /></div> : null
       }
 
       {/* Company Description Section */}
@@ -149,7 +149,7 @@ export default async function Home() {
 
       {/* Trade Corners Section */}
       {
-        section_six ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><TradeCorners data={section_six} /></div> : null
+        section_six ? <div className="!pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><TradeCorners data={section_six} /></div> : null
       }
 
       {/* Store Locator Section */}

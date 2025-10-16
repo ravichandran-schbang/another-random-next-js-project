@@ -43,7 +43,7 @@ const PromotionData: React.FC<PromotionsProps> = ({ data }) => {
 
                     <div className="main_card_wrapper flex flex-col md:flex-row h-full items-end gap-10">
                         {data.section_cards?.map((item, index) => {
-                            const bgImageUrl = item.bg_media_desktop?.url || '/images/default-img.png';
+                            const bgImageUrl = item.bg_media_desktop?.url || '/images/DefaultImage.png';
                             const containerImageUrl = item.container_media_desktop?.url;
                             const totalCards = data.section_cards.length;
                             const isFirstCard = index === 0;

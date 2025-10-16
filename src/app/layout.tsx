@@ -7,6 +7,8 @@ import { GSAPProvider } from "@/app/contexts/GSAPContext";
 import SmoothScroll from '@/app//components/SmoothScroll';
 // import ToastWrapper from "./components/ToastWrapper";
 import { getHeaderFooterData } from '@/utils/headerFooter.fetch';
+import PageLoader from "./components/PageLoader";
+import { Suspense } from 'react';
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -42,6 +44,9 @@ export default async function RootLayout({
       <body
         className={`${workSans.variable} ${ptSerif.variable} ${inter.variable} antialiased min-h-screen`}
       >
+        <Suspense fallback={null}>
+          <PageLoader />
+        </Suspense>
         <GSAPProvider>
           <SmoothScroll>
             {/* <ToastWrapper /> */}

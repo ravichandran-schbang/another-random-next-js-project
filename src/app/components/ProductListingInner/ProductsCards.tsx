@@ -12,6 +12,8 @@ type ProductCardProps = {
 };
 
 export default function ProductsCards({ activeProduct }: ProductCardProps) {
+  console.log(activeProduct, "activeProduct");
+
   const [currentPage, setCurrentPage] = useState<number>(1);
   const totalPages = 40;
 
@@ -39,7 +41,7 @@ export default function ProductsCards({ activeProduct }: ProductCardProps) {
         {[
           16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
           16, 16, 16,
-        ]?.map((item, index) => (
+        ]?.map((_, index) => (
           <FadeInReveal delay={index * 0.1} key={"product_" + index}>
             <ProductDetailCard />
           </FadeInReveal>

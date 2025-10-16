@@ -26,7 +26,7 @@ export default async function Home() {
         <div className="min-h-screen mt-[105px] lg:mt-[120px]">
             {/* Video Banner Section */}
             {
-                section_one ? <div className="w-full px-[20px] md:px-[40px] mx-auto !pt-[20px] !pb-[40px] !lg:pb-[60px]"><Banner data={section_one} heroBanner={false} /></div> : null
+                section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[18px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_one} heroBanner={false} /></div> : null
             }
 
             {/* Whole Sales Partners Section */}

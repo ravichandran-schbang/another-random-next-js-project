@@ -35,9 +35,9 @@ const Button = ({
 
   const button = () => {
     return (
-      <button
+      <div
         className={clsx(
-          `relative inline-flex items-center cursor-pointer px-[40px] py-[15px] justify-center rounded-full uppercase overflow-hidden z-[1] transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group`,
+          `relative inline-flex items-center cursor-pointer px-[40px] py-[15px] whitespace-nowrap justify-center rounded-full uppercase overflow-hidden z-[1] transition-all duration-[800ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group`,
           darkBtn ? variantStyles["dark"] : variantStyles["transparent"],
           darkBGText
             ? "!text-[var(--color-violet-5)]"
@@ -47,7 +47,7 @@ const Button = ({
         {...(normalButton ? { onClick } : {})}
       >
         <Typography variant="button-m">{title}</Typography>
-      </button>
+      </div>
     );
   };
 

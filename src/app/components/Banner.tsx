@@ -154,7 +154,7 @@ const RenderRightVariant = ({ data, buttonRef, listRef }: { data: BannerData, bu
                         </LineReveal>
 
                         {data?.section_cta?.link && data?.section_cta?.title && (
-                            <div ref={buttonRef} className={`opacity-0 md:text-left text-center ${data?.section_pointers && data.section_pointers?.length > 0 ? 'text-left' : 'text-center md:text-left'}`}>
+                            <div ref={buttonRef} className={`opacity-0  !text-center md:!text-left  mt-3 ${data?.section_pointers && data.section_pointers?.length > 0 ? 'text-left' : 'text-center md:text-left'}`}>
                                 <Button
                                     href={data.section_cta.link}
                                     title={data.section_cta.title}
@@ -170,7 +170,7 @@ const RenderRightVariant = ({ data, buttonRef, listRef }: { data: BannerData, bu
     );
 };
 
-const Banner: React.FC<BannerProps> = ({ data,  mainClassName }) => {
+const Banner: React.FC<BannerProps> = ({ data, mainClassName }) => {
     const buttonRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const characterRef = useRef<HTMLDivElement>(null);
@@ -256,7 +256,7 @@ const Banner: React.FC<BannerProps> = ({ data,  mainClassName }) => {
                     <Image
                         height={400}
                         width={300}
-                        src={backgroundMedia?.url || 'default-img.png'}
+                        src={backgroundMedia?.url || 'DefaultImage.png'}
                         alt={backgroundMedia?.alternativeText || ''}
                         className="absolute inset-0 w-full h-full object-cover"
                         priority

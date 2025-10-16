@@ -34,7 +34,7 @@ export default function ProductBestseller() {
             <div className="flex flex-col gap-2">
               <WordReveal stagger={0.1} duration={0.6}>
                 <Typography variant="h2-m" className="font-Semibold">
-                 {item}
+                  {item}
                 </Typography>
               </WordReveal>
             </div>
@@ -46,8 +46,8 @@ export default function ProductBestseller() {
           </div>
 
           <div className="w-full grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
-            {[1, 2, 3, 4, 5].map((item, index) => (
-              <div>
+            {[1, 2, 3, 4, 5].map((index) => (
+              <div key={index}>
                 <ProductDetailCard key={index} />
               </div>
             ))}
