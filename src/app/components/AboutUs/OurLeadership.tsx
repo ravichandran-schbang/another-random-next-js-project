@@ -7,7 +7,7 @@ export default function OurLeadership() {
     <div className="w-full">
       <div className="mb-[56px]">
         <Typography variant="h2-s" className="text-grey-60 tracking-[1.96px]">
-          {" "}
+          
           Our Leadership
         </Typography>
         <Typography variant="h2-m">At the Helm of Dhamecha</Typography>
@@ -22,8 +22,8 @@ export default function OurLeadership() {
           className="w-full h-[554px] rounded-lg"
         />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-        <div className="p-[16px] bg-violet-5">
+      <div className="grid grid-cols-1 md:grid-cols-[30%_60%] gap-8 mt-8">
+        <div className="p-[16px] bg-violet-5 rounded-lg">
           <Typography variant="body-l" className="text-grey-60 ">
             With family leadership, a skilled management team, and the support
             of 1000+ colleagues, we serve over 18,000+ retailers with respect

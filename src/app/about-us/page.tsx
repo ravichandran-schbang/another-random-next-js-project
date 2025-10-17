@@ -6,6 +6,7 @@ import PeopleCommunity from "../components/AboutUs/PeopleCommunity";
 import OurValues from "../components/AboutUs/OurValues";
 import InsightReport from "../components/AboutUs/InsightReport";
 import OurLeadership from "../components/AboutUs/OurLeadership";
+import TimelineSlider from "../components/AboutUs/Timeline";
 
 export default async function page() {
   const data = await getDataBySlug("/page/by-slug/home");
@@ -16,26 +17,27 @@ export default async function page() {
       </div>
 
       <div className="custom-container mx-auto my-[120px]">
-        <TextAnimation/>
+        <TextAnimation />
       </div>
 
       <div className="custom-container mx-auto my-[120px]">
-        <OurValues/>
+        <OurValues />
       </div>
 
       <div className="custom-container mx-auto my-[120px]">
-        <PeopleCommunity/>
+        <PeopleCommunity />
       </div>
 
-       <div className="custom-container mx-auto my-[120px]">
-        <OurLeadership/>
+      <div className="custom-container mx-auto my-[120px]">
+        <OurLeadership />
       </div>
 
-       <div className="custom-container mx-auto my-[120px]">
-        <InsightReport/>
+      <div className="custom-container mx-auto my-[120px]">
+        <InsightReport />
       </div>
-
-     
+      <div className=" my-[120px]">
+        <TimelineSlider />
+      </div>
     </div>
   );
 }
