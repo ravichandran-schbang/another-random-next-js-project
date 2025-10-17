@@ -92,6 +92,10 @@ body {
   font-family: var(--font-work-sans);
 }
 
+.word {
+  display: inline-block;
+  transition: color 0.1s;
+}
 /* Target your scrollable container */
 .scroll-container {
   scrollbar-width: thin;
