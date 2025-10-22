@@ -19,6 +19,7 @@ export default async function Home() {
     section_two,
     section_three,
     section_four,
+    section_five,
     section_six,
     section_seven,
     section_nine,
@@ -144,7 +145,7 @@ export default async function Home() {
 
       {/* Latest deals Section  */}
       {
-        (sliderData.featured_deals && sliderData.featured_deals.length > 0) ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><LatestDeals data={sliderData} /></div> : null
+        (section_five.latest_deals && section_five.latest_deals.length > 0) ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><LatestDeals data={section_five} /></div> : null
       }
 
       {/* Trade Corners Section */}

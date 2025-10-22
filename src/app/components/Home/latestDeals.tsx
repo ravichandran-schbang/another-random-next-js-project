@@ -19,12 +19,13 @@ interface SlideItem {
     id: number;
     title: string;
     sub_title_one: string;
-    featured_deals: Array<{
+    latest_deals: Array<{
         id: number;
-        link: string | null;
-        image: {
-            url: string;
-        }
+        pdfImage: string;
+        promotionName: string;
+        pdfFile: string;
+        pdfFileUrl: string | null;
+        pdfImageUrl: string;
     }>
 }
 
@@ -46,10 +47,10 @@ const PromoSlider: React.FC<DealsProps> = ({ data }) => {
         window.addEventListener('resize', checkDesktop);
 
         // Set navigation visibility based on slide count and desktop status
-        setShowNavigation(data?.featured_deals?.length > 4 && isDesktop);
+        setShowNavigation(data?.latest_deals?.length > 4 && isDesktop);
 
         return () => window.removeEventListener('resize', checkDesktop);
-    }, [data?.featured_deals?.length, isDesktop]);
+    }, [data?.latest_deals?.length, isDesktop]);
 
     return (
         <>
@@ -131,16 +132,16 @@ const PromoSlider: React.FC<DealsProps> = ({ data }) => {
                                     }}
                                     className="w-full"
                                 >
-                                    {data?.featured_deals?.map((slide) => (
+                                    {data?.latest_deals?.map((slide) => (
                                         <SwiperSlide key={slide.id} data-scroll>
                                             <div className="group cursor-pointer">
-                                                <div className="relative overflow-hidden rounded-lg bg-gray-100 aspect-[4/5]">
-                                                    {slide.link ? (
-                                                        <Link href={slide.link}>
+                                                <div className="relative overflow-hidden rounded-lg bg-gray-100 aspect-[3.5/5]">
+                                                    {slide.pdfFileUrl ? (
+                                                        <Link href={slide.pdfFileUrl} target='_blank'>
                                                             <Image
                                                                 width={300}
                                                                 height={400}
-                                                                src={slide.image.url}
+                                                                src={slide.pdfImageUrl}
                                                                 alt={`Slide ${slide.id}`}
                                                                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                                             />
@@ -149,7 +150,7 @@ const PromoSlider: React.FC<DealsProps> = ({ data }) => {
                                                         <Image
                                                             width={300}
                                                             height={400}
-                                                            src={slide.image.url}
+                                                            src='/images/DefaultImage.png'
                                                             alt={`Slide ${slide.id}`}
                                                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                                         />

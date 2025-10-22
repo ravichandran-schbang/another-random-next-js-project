@@ -43,7 +43,7 @@ const PromotionData: React.FC<PromotionsProps> = ({ data }) => {
 
                     <div className="main_card_wrapper flex flex-col md:flex-row h-full items-end gap-10">
                         {data.section_cards?.map((item, index) => {
-                            const bgImageUrl = item.bg_media_desktop?.url || '/images/DefaultImage.png';
+                            const bgImageUrl = item.bg_media_desktop?.url || '/images/default-img.png';
                             const containerImageUrl = item.container_media_desktop?.url;
                             const totalCards = data.section_cards.length;
                             const isFirstCard = index === 0;
@@ -55,7 +55,7 @@ const PromotionData: React.FC<PromotionsProps> = ({ data }) => {
                             return (
                                 <div
                                     key={index}
-                                    className={`card_container rounded-3xl h-[440px] md:h-[480px] w-full relative flex items-end overflow-hidden ${index == 0 ? 'order-2 md:order-none' : index == 1 ? 'order-1 md:order-none' : 'order-3 md:order-none'} ${isFirstCard || isLastCard ? 'md:mt-10' : 'md:mb-10'
+                                    className={`card_container rounded-3xl h-[440px] md:h-[480px] w-full relative flex items-end overflow-hidden ${index == 0 ? 'order-2 lg:order-none' : index == 1 ? 'order-1 lg:order-none' : 'order-3 lg:order-none'} ${isFirstCard || isLastCard ? 'lg:mt-10' : 'lg:mb-10'
                                         }`}
                                 >
                                     <Image
