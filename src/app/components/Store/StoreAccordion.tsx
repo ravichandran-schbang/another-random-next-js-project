@@ -382,7 +382,7 @@ const StoreAccordion: React.FC = () => {
                           </button>
                         )}
                         {
-                          <button className="py-3 px-6 flex items-center cursor-pointer gap-2 border-[1px] border-[#6D52AD] rounded-[32px] text-base text-[#6D52AD] font-medium font-workSans tracking-[1px] mt-6 block lg:hidden">
+                          <button className="py-3 px-6 items-center cursor-pointer gap-2 border-[1px] border-[#6D52AD] rounded-[32px] text-base text-[#6D52AD] font-medium font-workSans tracking-[1px] mt-6 block lg:hidden">
                             <div className="w-2 h-2 bg-[#E3D8FF] rounded-[50%] "></div>
                             CALL STORE
                           </button>

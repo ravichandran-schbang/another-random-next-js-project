@@ -44,7 +44,7 @@ export default async function Supplier() {
             }
 
             {
-                section_five ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><TradeCorners data={section_five} /></div> : null
+                section_five ? <div className="!pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><TradeCorners data={section_five} /></div> : null
             }
 
             {
