@@ -26,56 +26,6 @@ export default async function Home() {
   } = data;
 
 
-  const sliderData = {
-    "id": 5,
-    "title": "Latest Deals",
-    "sub_title_one": "Flip through big time savings",
-    "featured_deals": [
-      {
-        "id": 1,
-        "link": "#",
-        "image": {
-          "url": "/slide1.png",
-        }
-      },
-      {
-        "id": 2,
-        "link": "#",
-        "image": {
-          "url": "/slide2.png",
-        }
-      },
-      {
-        "id": 3,
-        "link": "#",
-        "image": {
-          "url": "/slide3.png",
-        }
-      },
-      {
-        "id": 4,
-        "link": "#",
-        "image": {
-          "url": "/slide4.png",
-        }
-      },
-      {
-        "id": 5,
-        "link": "#",
-        "image": {
-          "url": "/slide4.png",
-        }
-      },
-      {
-        "id": 6,
-        "link": "#",
-        "image": {
-          "url": "/slide2.png",
-        }
-      },
-    ]
-
-  }
 
   const singleSliderData = {
     "id": 25,
