@@ -1,5 +1,4 @@
 "use client";
-import Typography from "../typography";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
@@ -7,10 +6,11 @@ import { useEffect, useRef } from "react";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function TextAnimation() {
-  const textRef = useRef(null);
+   const textRef = useRef<HTMLParagraphElement | null>(null); // Add type
 
   useEffect(() => {
     const textElement = textRef.current;
+     if (!textElement) return;
     console.log(textElement)
 
     // Split text into spans for each word

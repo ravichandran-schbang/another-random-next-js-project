@@ -29,7 +29,7 @@ export default function OurValues() {
 
   return (
     <div className="w-full">
-      <div className="mb-[56px] custom-container mx-auto">
+      <div className="mb-[24px] lg:mb-[56px] custom-container mx-auto">
         <Typography variant="h2-s" className="text-grey-60 tracking-[1.96px]">
           Our Values
         </Typography>

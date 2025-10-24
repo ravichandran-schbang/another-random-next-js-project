@@ -8,7 +8,8 @@ const TimelineSlider = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [progressWidth, setProgressWidth] = useState("0px");
 
-  const intervalRef = useRef(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const timelineRef = useRef<HTMLDivElement | null>(null);
   const SLIDE_DURATION = 4000; // 4 seconds per slide
 
   const timelineData = [
@@ -17,16 +18,14 @@ const TimelineSlider = () => {
       title: "The Beginning",
       description:
         "Three brothers, KR, SR and JR Dhamecha, turned a vision into Dhamecha Cash & Carry.",
-      image:
-        "",
+      image: "",
     },
     {
       year: "1980",
       title: "A Bigger New Beginning",
       description:
         "Expansion into new markets and establishing our presence as a trusted wholesale partner.",
-      image:
-        "",
+      image: "",
     },
     {
       year: "1990",
@@ -61,40 +60,23 @@ const TimelineSlider = () => {
         "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&h=400&fit=crop",
     },
   ];
-  const timelineRef = useRef(null);
 
-  // Calculate progress width
   const getProgressWidth = () => {
-    const index = currentIndex;
-
-    if (!timelineRef.current) return "0%";
+    if (!timelineRef.current) return "0px";
 
     const dots = timelineRef.current.querySelectorAll("button");
-    if (!dots || dots.length === 0) return "0%";
+    if (!dots || dots.length === 0) return "0px";
 
-    // Get the center position of the current dot relative to container
-    const dot = dots[index];
+    const dot = dots[currentIndex] as HTMLButtonElement;
     const containerRect = timelineRef.current.getBoundingClientRect();
     const dotRect = dot.getBoundingClientRect();
-
     const center = dotRect.left + dotRect.width / 2 - containerRect.left;
 
     return `${center}px`;
   };
 
   useEffect(() => {
-    if (!timelineRef.current) return;
-
-    const dots = timelineRef.current.querySelectorAll("button");
-    if (!dots || dots.length === 0) return;
-
-    const dot = dots[currentIndex];
-    const containerRect = timelineRef.current.getBoundingClientRect();
-    const dotRect = dot.getBoundingClientRect();
-
-    const center = dotRect.left + dotRect.width / 2 - containerRect.left;
-
-    setProgressWidth(`${center}px`);
+    setProgressWidth(getProgressWidth());
   }, [currentIndex]);
 
   // Auto advance slides
@@ -103,25 +85,17 @@ const TimelineSlider = () => {
       intervalRef.current = setInterval(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % timelineData.length);
       }, SLIDE_DURATION);
-    } else {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
     }
 
     return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
+      if (intervalRef.current) clearInterval(intervalRef.current);
     };
   }, [isPlaying, timelineData.length]);
 
-  const handlePointClick = (index) => {
+  const handlePointClick = (index: number) => {
     setCurrentIndex(index);
-    // Reset the interval when manually changing slides
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
+
+    if (intervalRef.current) clearInterval(intervalRef.current);
     if (isPlaying) {
       intervalRef.current = setInterval(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % timelineData.length);
@@ -132,11 +106,14 @@ const TimelineSlider = () => {
   const currentData = timelineData[currentIndex];
 
   return (
-    <div className="min-h-screen items-center justify-center hidden lg:flex ">
-      <div className=" w-full ">
+    <div className="min-h-screen items-center justify-center hidden lg:flex">
+      <div className="w-full">
         {/* Header */}
         <div className="mb-16 custom-container mx-auto">
-          <Typography variant="h2-s" className="text-grey-60 tracking-[1.96px]">
+          <Typography
+            variant="h2-s"
+            className="text-grey-60 tracking-[1.96px]"
+          >
             our story
           </Typography>
           <Typography variant="h2-m">
@@ -146,19 +123,14 @@ const TimelineSlider = () => {
 
         {/* Content Area */}
         <div className="flex flex-col lg:flex-row justify-between gap-[97px] items-center mb-20 min-h-[350px] px-[80px] xl:px-[300px]">
-          <div
-            key={`content-${currentIndex}`}
-            className="w-[60%] animate-fadeIn  "
-          >
+          <div key={`content-${currentIndex}`} className="w-[60%] animate-fadeIn">
             <Typography variant="body-m">{currentData.year}</Typography>
             <Typography variant="h3">{currentData.title}</Typography>
             <Typography variant="body-m">{currentData.description}</Typography>
           </div>
+
           {currentData.image ? (
-            <div
-              key={`image-${currentIndex}`}
-              className="w-[30%] animate-fadeInDelay"
-            >
+            <div key={`image-${currentIndex}`} className="w-[30%] animate-fadeInDelay">
               <img
                 src={currentData.image}
                 alt={currentData.title}
@@ -166,10 +138,7 @@ const TimelineSlider = () => {
               />
             </div>
           ) : (
-            <div
-              key={`image-${currentIndex}`}
-              className="flex-1 animate-fadeInDelay"
-            >
+            <div key={`image-${currentIndex}`} className="flex-1 animate-fadeInDelay">
               <Image
                 src={"/images/DefaultImage.png"}
                 width={343}
@@ -182,17 +151,14 @@ const TimelineSlider = () => {
         </div>
 
         {/* Timeline */}
-        <div
-          ref={timelineRef}
-          className="relative flex justify-evenly items-center"
-        >
+        <div ref={timelineRef} className="relative flex justify-evenly items-center">
           {/* Background Line */}
-          <div className="absolute top-[12%] left-0 right-0 h-[2px] bg-gray-200 -translate-y-1/2 z-0 " />
+          <div className="absolute top-[12%] left-0 right-0 h-[2px] bg-gray-200 -translate-y-1/2 z-0" />
 
           {/* Progress Line */}
           <div
             className="absolute top-[12%] left-0 h-[3px] bg-[#6D52AD] -translate-y-1/2 z-10 transition-all duration-500 ease-in-out"
-            style={{ width: getProgressWidth() }}
+            style={{ width: progressWidth }}
           />
 
           {/* Timeline Points */}
@@ -204,29 +170,25 @@ const TimelineSlider = () => {
             >
               <div
                 className={`
-                mx-auto mb-3 rounded-full transition-all duration-300
-                ${
-                  index === currentIndex
-                    ? "w-4 h-4 bg-[#E3D8FF] border-4 border-[#6D52AD]"
-                    : index < currentIndex
-                    ? "w-4 h-4 bg-[#E3D8FF] border-4 border-[#6D52AD]"
-                    : "w-3 h-3 bg-[#E3D8FF]"
-                }
-              `}
+                  mx-auto mb-3 rounded-full transition-all duration-300
+                  ${
+                    index <= currentIndex
+                      ? "w-4 h-4 bg-[#E3D8FF] border-4 border-[#6D52AD]"
+                      : "w-3 h-3 bg-[#E3D8FF]"
+                  }
+                `}
               />
-
               <Typography
                 variant="body-s"
-                className={` transition-colors duration-300 font-semibold font-inter ${
+                className={`transition-colors duration-300 font-semibold font-inter ${
                   index === currentIndex ? "text-violet-40" : "text-gray-400"
                 }`}
               >
                 {item.year}
               </Typography>
-
               <div
                 className={`text-xs max-w-[100px] leading-tight transition-colors duration-300 h-6 ${
-                  index === currentIndex ? "text-grey-60" : " text-violet-10"
+                  index === currentIndex ? "text-grey-60" : "text-violet-10"
                 }`}
               >
                 {item.title.length > 20
