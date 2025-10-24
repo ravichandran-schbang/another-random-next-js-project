@@ -38,7 +38,7 @@ export default function InsightReport() {
           </div>
         </div>
         <div className="p-[24px] rounded-2xl bg-[#F3EDF8] h-full ">
-          <div className="flex flex-col justify-between ">
+          <div className="flex flex-col justify-between h-full ">
             <Typography variant="body-xl">Risk Profile Reports</Typography>
             <div className="flex gap-2 items-center">
               <Typography variant="body-m" className="text-gray-600 mt-2">

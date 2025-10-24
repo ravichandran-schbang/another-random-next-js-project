@@ -7,6 +7,7 @@ import OurValues from "../components/AboutUs/OurValues";
 import InsightReport from "../components/AboutUs/InsightReport";
 import OurLeadership from "../components/AboutUs/OurLeadership";
 import TimelineSlider from "../components/AboutUs/Timeline";
+import CustomerFirst from "../components/AboutUs/CustomerFirst";
 
 export default async function page() {
   const data = await getDataBySlug("/page/by-slug/home");
@@ -26,6 +27,10 @@ export default async function page() {
 
       <div className="custom-container mx-auto my-[120px]">
         <OurValues />
+      </div>
+
+      <div className="custom-container mx-auto my-[120px]">
+        <CustomerFirst />
       </div>
 
       <div className="custom-container mx-auto my-[120px]">
