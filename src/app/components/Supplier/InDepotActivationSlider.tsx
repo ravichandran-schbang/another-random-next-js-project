@@ -11,7 +11,6 @@ import { FreeMode, Autoplay, Pagination } from 'swiper/modules';
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
-import { FadeInReveal } from "../ScrollReveal";
 
 interface DepotData {
     id: number;
@@ -558,135 +557,134 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
                 }
             `}</style>
 
-            <FadeInReveal>
-                <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[20px] lg:!pb-[40px]">
-                    <div className="text-left max-w-xl">
-                        <Typography variant="h2-s" className="mb-2.5">{data.title}</Typography>
-                        <Typography variant="h2-m" className="mb-2">{data.sub_title}</Typography>
-                        <Typography variant="body-s">{data.description}</Typography>
+            <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[20px] lg:!pb-[40px]">
+                <div className="text-left max-w-xl">
+                    <Typography variant="h2-s" className="mb-2.5">{data.title}</Typography>
+                    <Typography variant="h2-m" className="mb-2">{data.sub_title}</Typography>
+                    <Typography variant="body-s">{data.description}</Typography>
+                </div>
+            </div>
+            <div className="hidden md:block">
+                <div ref={containerRef} className="w-full h-[calc(100vh-90px)] relative  overflow-hidden">
+                    <div className="indicator"></div>
+
+                    <div id="demo">
+                        {SliderData.map((item, index) => (
+                            <React.Fragment key={item.id}>
+                                <div
+                                    className="card"
+                                    id={`card${index}`}
+                                    style={{ backgroundImage: `url(${item.section_media_desktop.url})` }}
+                                />
+
+                            </React.Fragment>
+                        ))}
+                    </div>
+
+                    {/* Details Even - uses evenSlideData */}
+                    <div className="details" id="details-even" style={{ display: isInitialized ? 'block' : 'none' }}>
+                        <div className="place-box">
+                            <div className="text">
+                                <Image src={evenSlideData.logo.url} alt="" width={150} height={50} className="w-full h-full" />
+                            </div>
+                        </div>
+                        <div className="title-box-1">
+                            <div className="title-1">
+                                <Typography variant="h2-m" className="text-white">{evenSlideData.title}</Typography>
+                            </div>
+                        </div>
+                        <div className="desc"><Typography variant="body-s" className="text-white">{evenSlideData.description}</Typography></div>
+                    </div>
+
+                    {/* Details Odd - uses oddSlideData */}
+                    <div className="details" id="details-odd" style={{ display: isInitialized ? 'block' : 'none' }}>
+                        <div className="place-box">
+                            <div className="text">
+                                <Image src={oddSlideData.logo.url} alt="" width={50} height={50} className="w-full h-full" />
+                            </div>
+                        </div>
+                        <div className="title-box-1">
+                            <div className="title-1">
+                                <Typography variant="h2-m" className="text-white">{oddSlideData.title}</Typography>
+                            </div>
+                        </div>
+                        <div className="desc"><Typography variant="body-s" className="text-white">{oddSlideData.description}</Typography></div>
+                    </div>
+
+                    <div className="pagination" id="pagination">
+                        <div className="progress-sub-container">
+                            <div className="progress-sub-background">
+                                <div className="progress-sub-foreground"></div>
+                            </div>
+                        </div>
+                        <div className="arrow arrow-left" onClick={handlePrev}>
+                            <ArrowLeft className="w-[40px] h-[40px]" />
+                        </div>
+                        <div className="arrow arrow-right" onClick={handleNext}>
+                            <ArrowRight className="w-[40px] h-[40px]" />
+                        </div>
+
                     </div>
                 </div>
-                <div className="hidden md:block">
-                    <div ref={containerRef} className="w-full h-[calc(100vh-90px)] relative  overflow-hidden">
-                        <div className="indicator"></div>
+            </div>
 
-                        <div id="demo">
-                            {SliderData.map((item, index) => (
-                                <React.Fragment key={item.id}>
-                                    <div
-                                        className="card"
-                                        id={`card${index}`}
-                                        style={{ backgroundImage: `url(${item.section_media_desktop.url})` }}
-                                    />
-
-                                </React.Fragment>
-                            ))}
-                        </div>
-
-                        {/* Details Even - uses evenSlideData */}
-                        <div className="details" id="details-even" style={{ display: isInitialized ? 'block' : 'none' }}>
-                            <div className="place-box">
-                                <div className="text">
-                                    <Image src={evenSlideData.logo.url} alt="" width={150} height={50} className="w-full h-full" />
-                                </div>
-                            </div>
-                            <div className="title-box-1">
-                                <div className="title-1">
-                                    <Typography variant="h2-m" className="text-white">{evenSlideData.title}</Typography>
-                                </div>
-                            </div>
-                            <div className="desc"><Typography variant="body-s" className="text-white">{evenSlideData.description}</Typography></div>
-                        </div>
-
-                        {/* Details Odd - uses oddSlideData */}
-                        <div className="details" id="details-odd" style={{ display: isInitialized ? 'block' : 'none' }}>
-                            <div className="place-box">
-                                <div className="text">
-                                    <Image src={oddSlideData.logo.url} alt="" width={50} height={50} className="w-full h-full" />
-                                </div>
-                            </div>
-                            <div className="title-box-1">
-                                <div className="title-1">
-                                    <Typography variant="h2-m" className="text-white">{oddSlideData.title}</Typography>
-                                </div>
-                            </div>
-                            <div className="desc"><Typography variant="body-s" className="text-white">{oddSlideData.description}</Typography></div>
-                        </div>
-
-                        <div className="pagination" id="pagination">
-                            <div className="progress-sub-container">
-                                <div className="progress-sub-background">
-                                    <div className="progress-sub-foreground"></div>
-                                </div>
-                            </div>
-                            <div className="arrow arrow-left" onClick={handlePrev}>
-                                <ArrowLeft className="w-[40px] h-[40px]" />
-                            </div>
-                            <div className="arrow arrow-right" onClick={handleNext}>
-                                <ArrowRight className="w-[40px] h-[40px]" />
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <div className="md:hidden px-4">
-                    <div className="w-full h-full">
-                        {
-                            SliderData.length > 0 && (
-                                <Swiper
-                                    modules={[Pagination, FreeMode, Autoplay]}
-                                    spaceBetween={20}
-                                    slidesPerView={1}
-                                    pagination={{
-                                        el: '.swiper-pagination-custom',
-                                        clickable: true,
-                                        type: 'bullets',
-                                        renderBullet: function (index, className) {
-                                            return '<span data-index="' + index + '" class="' + className + '"></span>';
-                                        },
-                                    }}
-                                    loop={true}
-                                    speed={2000}
-                                    freeMode={true}
-                                    autoplay={{
-                                        delay: 2000,
-                                        disableOnInteraction: false,
-                                    }}
-                                    className="w-full mb-3"
-                                >
-                                    {
-                                        SliderData.map((item, index) => (
-                                            <SwiperSlide key={index}>
-                                                <div className="w-full h-full">
-                                                    <div className="image-wrapper">
-                                                        <Image
-                                                            width={400}
-                                                            height={300}
-                                                            src={item.section_media_mobile.url}
-                                                            alt={item.title}
-                                                            className="w-full h-full rounded-xl mb-4"
-                                                        />
-                                                    </div>
-                                                    <div className="content_warpper">
-                                                        <div className="mb-2">
-                                                            <Typography variant="body-m" className="">{item.description}</Typography>
-                                                        </div>
+            <div className="md:hidden px-4">
+                <div className="w-full h-full">
+                    {
+                        SliderData.length > 0 && (
+                            <Swiper
+                                modules={[Pagination, FreeMode, Autoplay]}
+                                spaceBetween={20}
+                                slidesPerView={1}
+                                pagination={{
+                                    el: '.swiper-pagination-custom',
+                                    clickable: true,
+                                    type: 'bullets',
+                                    renderBullet: function (index, className) {
+                                        return '<span data-index="' + index + '" class="' + className + '"></span>';
+                                    },
+                                }}
+                                loop={true}
+                                speed={2000}
+                                freeMode={true}
+                                autoplay={{
+                                    delay: 2000,
+                                    disableOnInteraction: false,
+                                }}
+                                className="w-full mb-3"
+                            >
+                                {
+                                    SliderData.map((item, index) => (
+                                        <SwiperSlide key={index}>
+                                            <div className="w-full h-full">
+                                                <div className="image-wrapper">
+                                                    <Image
+                                                        width={400}
+                                                        height={300}
+                                                        src={item.section_media_mobile.url}
+                                                        alt={item.title}
+                                                        className="w-full h-full rounded-xl mb-4"
+                                                    />
+                                                </div>
+                                                <div className="content_warpper">
+                                                    <div className="mb-2">
+                                                        <Typography variant="body-m" className="">{item.description}</Typography>
                                                     </div>
                                                 </div>
-                                            </SwiperSlide>
-                                        ))
-                                    }
-                                </Swiper>
-                            )
-                        }
+                                            </div>
+                                        </SwiperSlide>
+                                    ))
+                                }
+                            </Swiper>
+                        )
+                    }
 
-                        <div className="lg:hidden flex justify-center">
-                            <div className="swiper-pagination-custom"></div>
-                        </div>
+                    <div className="lg:hidden flex justify-center">
+                        <div className="swiper-pagination-custom"></div>
                     </div>
                 </div>
-            </FadeInReveal>
+            </div>
+
         </>
     );
 };
