@@ -20,6 +20,10 @@ export default async function page() {
         <TextAnimation />
       </div>
 
+      <div className=" my-[120px]">
+        <TimelineSlider />
+      </div>
+
       <div className="custom-container mx-auto my-[120px]">
         <OurValues />
       </div>
@@ -34,9 +38,6 @@ export default async function page() {
 
       <div className="custom-container mx-auto my-[120px]">
         <InsightReport />
-      </div>
-      <div className=" my-[120px]">
-        <TimelineSlider />
       </div>
     </div>
   );

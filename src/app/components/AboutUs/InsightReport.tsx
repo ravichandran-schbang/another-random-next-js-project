@@ -11,7 +11,50 @@ export default function InsightReport() {
         </Typography>
         <Typography variant="h2-m">Insights and Resources</Typography>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-[56px] mt-8"></div>
+      <div className="grid  grid-cols-[70%_30%] gap-[30px]">
+        <div className="p-[24px] rounded-2xl bg-[#F3EDF8] grid grid-cols-2 gap-[32px] ">
+          <Image
+            src="/images/character1.png"
+            alt="Insight Report 1"
+            width={424}
+            height={267}
+            className="w-[424px] h-[267px] object-cover rounded-2xl"
+          />
+          <div className="flex flex-col justify-between">
+            <Typography variant="body-xl">Risk Profile Reports</Typography>
+
+            <div className="flex gap-2 items-center">
+              <Typography variant="body-m" className="text-gray-600 mt-2">
+                Financial year ending 31st March 2025
+              </Typography>
+              <Image
+                src={"/images/icons/ArrowUpRight.svg"}
+                width={20}
+                height={20}
+                alt="svg"
+                className="w-[20px] h-[20px]"
+              />
+            </div>
+          </div>
+        </div>
+        <div className="p-[24px] rounded-2xl bg-[#F3EDF8] h-full ">
+          <div className="flex flex-col justify-between ">
+            <Typography variant="body-xl">Risk Profile Reports</Typography>
+            <div className="flex gap-2 items-center">
+              <Typography variant="body-m" className="text-gray-600 mt-2">
+                Financial year ending 31st March 2025
+              </Typography>
+              <Image
+                src={"/images/icons/ArrowUpRight.svg"}
+                width={20}
+                height={20}
+                alt="svg"
+                className="w-[20px] h-[20px]"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

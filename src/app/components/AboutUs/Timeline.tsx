@@ -5,6 +5,8 @@ import Typography from "../typography";
 const TimelineSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [progressWidth, setProgressWidth] = useState("0px");
+
   const intervalRef = useRef(null);
   const SLIDE_DURATION = 4000; // 4 seconds per slide
 
@@ -58,14 +60,41 @@ const TimelineSlider = () => {
         "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&h=400&fit=crop",
     },
   ];
+  const timelineRef = useRef(null);
 
   // Calculate progress width
   const getProgressWidth = () => {
-    if (currentIndex === 0) {
-      return "8%"; // Show line up to first point
-    }
-    return `${(currentIndex / (timelineData.length - 1)) * 100}%`;
+    const index = currentIndex;
+
+    if (!timelineRef.current) return "0%";
+
+    const dots = timelineRef.current.querySelectorAll("button");
+    if (!dots || dots.length === 0) return "0%";
+
+    // Get the center position of the current dot relative to container
+    const dot = dots[index];
+    const containerRect = timelineRef.current.getBoundingClientRect();
+    const dotRect = dot.getBoundingClientRect();
+
+    const center = dotRect.left + dotRect.width / 2 - containerRect.left;
+
+    return `${center}px`;
   };
+
+  useEffect(() => {
+    if (!timelineRef.current) return;
+
+    const dots = timelineRef.current.querySelectorAll("button");
+    if (!dots || dots.length === 0) return;
+
+    const dot = dots[currentIndex];
+    const containerRect = timelineRef.current.getBoundingClientRect();
+    const dotRect = dot.getBoundingClientRect();
+
+    const center = dotRect.left + dotRect.width / 2 - containerRect.left;
+
+    setProgressWidth(`${center}px`);
+  }, [currentIndex]);
 
   // Auto advance slides
   useEffect(() => {
@@ -99,42 +128,26 @@ const TimelineSlider = () => {
     }
   };
 
-  const togglePlayPause = () => {
-    setIsPlaying(!isPlaying);
-  };
-
-  const restart = () => {
-    setCurrentIndex(0);
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-    }
-    if (isPlaying) {
-      setTimeout(() => {
-        intervalRef.current = setInterval(() => {
-          setCurrentIndex((prevIndex) => (prevIndex + 1) % timelineData.length);
-        }, SLIDE_DURATION);
-      }, 100);
-    }
-  };
-
   const currentData = timelineData[currentIndex];
 
   return (
     <div className="min-h-screen  flex items-center justify-center ">
       <div className=" w-full ">
         {/* Header */}
-        <div className=" mb-16">
+        <div className="mb-16 custom-container mx-auto">
           <Typography variant="h2-s" className="text-grey-60 tracking-[1.96px]">
-           our story
+            our story
           </Typography>
-          <Typography variant="h2-m">Building Wholesale Success Since 1976</Typography>
+          <Typography variant="h2-m">
+            Building Wholesale Success Since 1976
+          </Typography>
         </div>
 
         {/* Content Area */}
-        <div className="flex flex-col lg:flex-row gap-12 items-center mb-20 min-h-[350px]">
+        <div className="flex flex-col lg:flex-row gap-12 items-center mb-20 min-h-[350px]  mx-[200px]">
           <div
             key={`content-${currentIndex}`}
-            className="flex-1 animate-fadeIn"
+            className="flex-1 animate-fadeIn w-full "
           >
             <div className="text-indigo-600 text-lg font-semibold mb-4">
               {currentData.year}
@@ -160,13 +173,16 @@ const TimelineSlider = () => {
         </div>
 
         {/* Timeline */}
-        <div className="relative flex justify-between items-center">
+        <div
+          ref={timelineRef}
+          className="relative flex justify-evenly items-center"
+        >
           {/* Background Line */}
-          <div className="absolute top-1/2 left-5 right-5 h-0.5 bg-gray-200 -translate-y-1/2 z-0" />
+          <div className="absolute top-[12%] left-0 right-0 h-[2px] bg-gray-200 -translate-y-1/2 z-0 " />
 
           {/* Progress Line */}
           <div
-            className="absolute top-1/2 left-5 h-0.5 bg-indigo-600 -translate-y-1/2 z-10 transition-all duration-500 ease-in-out"
+            className="absolute top-[12%] left-0 h-[3px] bg-[#6D52AD] -translate-y-1/2 z-10 transition-all duration-500 ease-in-out"
             style={{ width: getProgressWidth() }}
           />
 
@@ -175,17 +191,17 @@ const TimelineSlider = () => {
             <button
               key={index}
               onClick={() => handlePointClick(index)}
-              className="relative z-20 text-center cursor-pointer group transition-all duration-300"
+              className="relative z-20 text-center cursor-pointer group transition-all duration-300 h-20"
             >
               <div
                 className={`
                 mx-auto mb-3 rounded-full transition-all duration-300
                 ${
                   index === currentIndex
-                    ? "w-6 h-6 bg-indigo-600 border-3 border-indigo-600"
+                    ? "w-4 h-4 bg-[#E3D8FF] border-4 border-[#6D52AD]"
                     : index < currentIndex
-                    ? "w-4 h-4 bg-indigo-600 border-3 border-indigo-600"
-                    : "w-4 h-4 bg-white border-3 border-gray-300"
+                    ? "w-4 h-4 bg-[#E3D8FF] border-4 border-[#6D52AD]"
+                    : "w-3 h-3 bg-[#E3D8FF]"
                 }
               `}
               />
@@ -199,7 +215,7 @@ const TimelineSlider = () => {
               </div>
 
               <div
-                className={`text-xs max-w-[100px] leading-tight transition-colors duration-300 ${
+                className={`text-xs max-w-[100px] leading-tight transition-colors duration-300 h-6 ${
                   index === currentIndex ? "text-gray-600" : "text-gray-400"
                 }`}
               >
@@ -211,21 +227,6 @@ const TimelineSlider = () => {
           ))}
         </div>
 
-        {/* Controls */}
-        <div className="flex justify-center gap-2 mt-12">
-          <button
-            onClick={togglePlayPause}
-            className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transform hover:-translate-y-0.5 transition-all duration-200 font-medium"
-          >
-            {isPlaying ? "Pause" : "Play"}
-          </button>
-          <button
-            onClick={restart}
-            className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transform hover:-translate-y-0.5 transition-all duration-200 font-medium"
-          >
-            Restart
-          </button>
-        </div>
       </div>
 
       <style jsx>{`
