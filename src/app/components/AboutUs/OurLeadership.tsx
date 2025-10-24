@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function OurLeadership() {
   return (
     <div className="w-full">
-      <div className="mb-[56px]">
+      <div className="mb-[24px] md:mb-[56px]">
         <Typography variant="h2-s" className="text-grey-60 tracking-[1.96px]">
           
           Our Leadership
@@ -13,17 +13,17 @@ export default function OurLeadership() {
         <Typography variant="h2-m">At the Helm of Dhamecha</Typography>
       </div>
 
-      <div>
+      <div className="bg-violet-5">
         <Image
           src="/images/ss2.png"
           alt="Our Leadership Team"
           width={1200}
           height={554}
-          className="w-full h-[554px] rounded-lg"
+          className="w-full h-[183px] md:h-[554px] rounded-tl-3xl rounded-tr-3xl md:rounded-lg"
         />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-[30%_60%] gap-8 mt-8">
-        <div className="p-[16px] bg-violet-5 rounded-lg">
+      <div className="grid grid-cols-1 md:grid-cols-[30%_60%] gap-6 md:mt-8">
+        <div className="p-[16px] bg-violet-5 rounded-bl-3xl rounded-br-3xl  md:rounded-lg">
           <Typography variant="body-l" className="text-grey-60 ">
             With family leadership, a skilled management team, and the support
             of 1000+ colleagues, we serve over 18,000+ retailers with respect

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import Typography from "../typography";
+import Image from "next/image";
 
 const TimelineSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -17,18 +18,18 @@ const TimelineSlider = () => {
       description:
         "Three brothers, KR, SR and JR Dhamecha, turned a vision into Dhamecha Cash & Carry.",
       image:
-        "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600&h=400&fit=crop",
+        "",
     },
     {
-      year: "1980s",
+      year: "1980",
       title: "A Bigger New Beginning",
       description:
         "Expansion into new markets and establishing our presence as a trusted wholesale partner.",
       image:
-        "https://images.unsplash.com/photo-1578662996442-48f60103fc61?w=600&h=400&fit=crop",
+        "",
     },
     {
-      year: "1990s",
+      year: "1990",
       title: "Our Expansion Story",
       description:
         "Opening multiple locations and diversifying our product range to serve growing customer needs.",
@@ -36,7 +37,7 @@ const TimelineSlider = () => {
         "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop",
     },
     {
-      year: "2000s",
+      year: "2000",
       title: "Years of Innovation",
       description:
         "Implementing cutting-edge technology and modernizing our supply chain operations.",
@@ -44,7 +45,7 @@ const TimelineSlider = () => {
         "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
     },
     {
-      year: "2010s",
+      year: "2010",
       title: "Digital Transformation",
       description:
         "Embracing e-commerce and digital solutions to better serve our customers in the modern age.",
@@ -52,7 +53,7 @@ const TimelineSlider = () => {
         "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=600&h=400&fit=crop",
     },
     {
-      year: "2020s",
+      year: "2020",
       title: "A Resilient Future",
       description:
         "Adapting to new challenges and continuing our legacy of excellence in wholesale distribution.",
@@ -131,7 +132,7 @@ const TimelineSlider = () => {
   const currentData = timelineData[currentIndex];
 
   return (
-    <div className="min-h-screen  flex items-center justify-center ">
+    <div className="min-h-screen items-center justify-center hidden lg:flex ">
       <div className=" w-full ">
         {/* Header */}
         <div className="mb-16 custom-container mx-auto">
@@ -144,32 +145,40 @@ const TimelineSlider = () => {
         </div>
 
         {/* Content Area */}
-        <div className="flex flex-col lg:flex-row gap-12 items-center mb-20 min-h-[350px]  mx-[200px]">
+        <div className="flex flex-col lg:flex-row justify-between gap-[97px] items-center mb-20 min-h-[350px] px-[80px] xl:px-[300px]">
           <div
             key={`content-${currentIndex}`}
-            className="flex-1 animate-fadeIn w-full "
+            className="w-[60%] animate-fadeIn  "
           >
-            <div className="text-indigo-600 text-lg font-semibold mb-4">
-              {currentData.year}
+            <Typography variant="body-m">{currentData.year}</Typography>
+            <Typography variant="h3">{currentData.title}</Typography>
+            <Typography variant="body-m">{currentData.description}</Typography>
+          </div>
+          {currentData.image ? (
+            <div
+              key={`image-${currentIndex}`}
+              className="w-[30%] animate-fadeInDelay"
+            >
+              <img
+                src={currentData.image}
+                alt={currentData.title}
+                className="w-full h-72 object-cover rounded-2xl shadow-xl"
+              />
             </div>
-            <h2 className="text-3xl lg:text-4xl text-gray-900 font-semibold mb-5">
-              {currentData.title}
-            </h2>
-            <p className="text-gray-500 text-base lg:text-lg leading-relaxed max-w-lg">
-              {currentData.description}
-            </p>
-          </div>
-
-          <div
-            key={`image-${currentIndex}`}
-            className="flex-1 animate-fadeInDelay"
-          >
-            <img
-              src={currentData.image}
-              alt={currentData.title}
-              className="w-full h-72 object-cover rounded-2xl shadow-xl"
-            />
-          </div>
+          ) : (
+            <div
+              key={`image-${currentIndex}`}
+              className="flex-1 animate-fadeInDelay"
+            >
+              <Image
+                src={"/images/DefaultImage.png"}
+                width={343}
+                height={395}
+                alt=""
+                className="w-full h-72"
+              />
+            </div>
+          )}
         </div>
 
         {/* Timeline */}
@@ -206,17 +215,18 @@ const TimelineSlider = () => {
               `}
               />
 
-              <div
-                className={`text-sm font-semibold mb-1 transition-colors duration-300 ${
-                  index === currentIndex ? "text-indigo-600" : "text-gray-400"
+              <Typography
+                variant="body-s"
+                className={` transition-colors duration-300 font-semibold font-inter ${
+                  index === currentIndex ? "text-violet-40" : "text-gray-400"
                 }`}
               >
                 {item.year}
-              </div>
+              </Typography>
 
               <div
                 className={`text-xs max-w-[100px] leading-tight transition-colors duration-300 h-6 ${
-                  index === currentIndex ? "text-gray-600" : "text-gray-400"
+                  index === currentIndex ? "text-grey-60" : " text-violet-10"
                 }`}
               >
                 {item.title.length > 20
@@ -226,7 +236,6 @@ const TimelineSlider = () => {
             </button>
           ))}
         </div>
-
       </div>
 
       <style jsx>{`

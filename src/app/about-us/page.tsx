@@ -17,31 +17,30 @@ export default async function page() {
         <Banner data={data.section_one} />
       </div>
 
-      <div className="custom-container mx-auto my-[120px]">
+      <div className="custom-container mx-auto my-[80px] lg:my-[120px]">
         <TextAnimation />
       </div>
 
-      <div className=" my-[120px]">
+      <div className="my-[80px] lg:my-[120px]">
         <TimelineSlider />
       </div>
 
-      <div className="custom-container mx-auto my-[120px]">
-        <OurValues />
-      </div>
-
-      <div className="custom-container mx-auto my-[120px]">
+      <div className="custom-container mx-auto my-[80px] lg:my-[120px]">
         <CustomerFirst />
       </div>
 
-      <div className="custom-container mx-auto my-[120px]">
+      <div className="custom-container mx-auto my-[80px] lg:my-[120px]">
+        <OurLeadership />
+      </div>
+      <div className=" my-[80px] lg:my-[120px]">
+        <OurValues />
+      </div>
+
+      <div className="custom-container mx-auto lg:my-[120px]">
         <PeopleCommunity />
       </div>
 
-      <div className="custom-container mx-auto my-[120px]">
-        <OurLeadership />
-      </div>
-
-      <div className="custom-container mx-auto my-[120px]">
+      <div className="custom-container mx-auto my-[80px] lg:my-[120px]">
         <InsightReport />
       </div>
     </div>
