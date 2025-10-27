@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
       },
     ],
     // Legacy approach (still works but deprecated)
-    domains: ['d1o3z86ogb84r5.cloudfront.net'],
+    domains: ['d1o3z86ogb84r5.cloudfront.net', 'maps.googleapis.com'],
   },
 };
 

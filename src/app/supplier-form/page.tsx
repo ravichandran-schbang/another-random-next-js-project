@@ -12,7 +12,7 @@ import { getDataBySlug } from "@/utils/page.fetch";
 
 export default async function page() {
   const data = await getDataBySlug("/page/by-slug/supplier-form");
-  console.log(data);
+  // console.log(data);
 
   const { section_one, section_two } = data;
 
@@ -53,7 +53,7 @@ export default async function page() {
             className="w-full h-full rounded-2xl object-cover hidden md:block"
           />
 
-           <Image
+          <Image
             src={section_one.section_media_mobile.url}
             alt="Banner"
             width={595}

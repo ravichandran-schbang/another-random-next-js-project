@@ -1,14 +1,19 @@
-import { notFound } from "next/navigation";
+// import { notFound } from "next/navigation";
 
 export const getHeaderFooterData = async () => {
 
     try {
         const response = await fetch(process.env.BASE_API_URL + '/header-and-footer', {
-            cache: 'no-store',
+            next: { revalidate: 30 },
+            // cache: 'no-store',
             headers: {
                 Authorization: `Bearer ${process.env.TOKEN}`
             }
         });
+        if (!response.ok) {
+            console.error('Header-footer API request failed with status:', response.status);
+            return null;
+        }
         const result = await response.json();
 
         if (result?.data) {
@@ -19,8 +24,8 @@ export const getHeaderFooterData = async () => {
             return null;
         }
     } catch (error) {
-        console.log("error :", error);
-        return notFound()
+        console.error("Error fetching header-footer data:", error);
+        return null;
     }
 
 

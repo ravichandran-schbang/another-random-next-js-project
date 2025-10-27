@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+// import { notFound } from "next/navigation";
 
 export const getDataBySlug = async (slug: string | null) => {
 
@@ -7,11 +7,16 @@ export const getDataBySlug = async (slug: string | null) => {
         if (!slug) throw new Error()
 
         const response = await fetch(process.env.BASE_API_URL + slug, {
-            cache: 'no-store',
+            next: { revalidate: 30 },
+            // cache: 'no-store',
             headers: {
                 Authorization: `Bearer ${process.env.TOKEN}`
             }
         });
+        if (!response.ok) {
+            console.error('Page API request failed with status:', response.status);
+            return null;
+        }
         const result = await response.json();
 
         if (result?.data?.[0]?.layouts?.[0]) {
@@ -23,6 +28,6 @@ export const getDataBySlug = async (slug: string | null) => {
     }
     catch (error) {
         console.log("error :", error);
-        return notFound()
+        return null
     }
 }
