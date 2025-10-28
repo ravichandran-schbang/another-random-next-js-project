@@ -4,90 +4,116 @@ import Typography from "../typography";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
-
 import "swiper/css";
 import "swiper/css/pagination";
 
-export default function OurValues() {
-  const values = [
-    {
-      icon: "/images/icons/moon.svg",
-      title: "We Act",
-      desc: "We’ve built our business the way family businesses do, by stepping in, showing up, and doing what needs to be done. Our customers rely on ",
-    },
-    {
-      icon: "/images/icons/misc.svg",
-      title: "We Care",
-      desc: "We take every effort seriously and ensure attention to detail in all we deliver, keeping the experience positive for everyone involved.",
-    },
-    {
-      icon: "/images/icons/flower.svg",
-      title: "We Grow",
-      desc: "We constantly push for better, learning and evolving as we grow together with our customers and partners.",
-    },
-  ];
+interface OurValuesProps {
+  id: number;
+  title: string;
+  sub_title: string;
+  section_cards: {
+    title: string;
+    description: string;
+    section_media_desktop: {
+      url: string;
+      alternativeText: string | null;
+      mime: string;
+    };
+    section_media_mobile: {
+      url: string;
+      alternativeText: string | null;
+      mime: string;
+    };
+    logo: {
+      url: string;
+      alternativeText: string | null;
+      mime: string;
+    };
+  }[];
+}
+
+export default function OurValues({ data }: { data: OurValuesProps }) {
+  const { title, sub_title, section_cards } = data;
 
   return (
     <div className="w-full">
       <div className="mb-[24px] lg:mb-[56px] custom-container mx-auto">
-        <Typography variant="h2-s" className="text-grey-60 tracking-[1.96px]">
-          Our Values
-        </Typography>
-        <Typography variant="h2-m">what we stand for</Typography>
+        {title && (
+          <Typography variant="h2-s" className="text-grey-60 tracking-[1.96px]">
+            {title}
+          </Typography>
+        )}
+        {sub_title && <Typography variant="h2-m">{sub_title}</Typography>}
       </div>
 
       {/* Mobile: Swiper */}
-      <div className="block md:hidden ml-5">
-        <Swiper
-          modules={[Pagination]}
-          spaceBetween={30}
-          slidesPerView={1.5}
-          loop
-          pagination={{
-            clickable: true,
-          }}
-          id="ourvalue"
-        >
-          {values.map((item, index) => (
-            <SwiperSlide key={index}>
-              <div className="flex gap-4">
-                <Image
-                  src={item.icon}
-                  width={64}
-                  height={64}
-                  alt=""
-                  className="w-[40px] h-[40px] md:w-[64px] md:h-[64px]"
-                />
-                <div>
-                  <Typography
-                    variant="body-xl"
-                    className="md:my-2 !font-medium"
-                  >
-                    {item.title}
-                  </Typography>
-                  <Typography variant="body-l">{item.desc}</Typography>
+      {section_cards?.length > 0 && (
+        <div className="block md:hidden ml-5">
+          <Swiper
+            modules={[Pagination]}
+            spaceBetween={10}
+            slidesPerView={1.3}
+            loop
+            pagination={{
+              clickable: true,
+            }}
+            id="ourvalue"
+          >
+            {section_cards?.map((item, index) => (
+              <SwiperSlide key={index}>
+                <div className="flex gap-4">
+                  {item?.logo?.url && (
+                    <Image
+                      src={item?.logo?.url}
+                      width={64}
+                      height={64}
+                      alt={item?.logo?.alternativeText || "icon"}
+                      className="w-[40px] h-[40px] md:w-[64px] md:h-[64px]"
+                    />
+                  )}
+                  <div>
+                    {item?.title && (
+                      <Typography
+                        variant="body-xl"
+                        className="md:my-2 !font-medium"
+                      >
+                        {item.title}
+                      </Typography>
+                    )}
+                    {item?.description && (
+                      <Typography variant="body-l">
+                        {item.description}
+                      </Typography>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      )}
 
       {/* Desktop: Grid */}
-      <div className="hidden md:grid grid-cols-3 gap-[56px] mt-8 custom-container mx-auto">
-        {values.map((item, index) => (
-          <div key={index}>
-            <Image
-              src={item.icon}
-              width={64}
-              height={64}
-              alt=""
-              className="w-[64px] h-[64px]"
-            />
-            <Typography variant="body-xl" className="my-2 !font-medium">
-              {item.title}
-            </Typography>
-            <Typography variant="body-l">{item.desc}</Typography>
+      <div className="hidden md:grid grid-cols-3 gap-[30px] lg:gap-[56px] mt-8 custom-container mx-auto">
+        {section_cards?.map((item, index) => (
+          <div key={"second" + index}>
+            {item?.logo?.url && (
+              <Image
+                src={item?.logo?.url}
+                width={64}
+                height={64}
+                alt={item?.logo?.alternativeText || "icon"}
+                className="w-[64px] h-[64px]"
+              />
+            )}
+            {item?.title && (
+              <Typography variant="body-xl" className="my-2 !font-medium">
+                {item.title}
+              </Typography>
+            )}
+            {item?.description && (
+              <Typography variant="body-l">{item.description}</Typography>
+            )}
           </div>
         ))}
       </div>

@@ -3,69 +3,60 @@ import React, { useState, useEffect, useRef } from "react";
 import Typography from "../typography";
 import Image from "next/image";
 
-const TimelineSlider = () => {
+interface TimelineSliderProps {
+  sub_title: string;
+  title: string;
+  section_cards: {
+    description: string;
+    sub_title: string;
+    tilte: string;
+    media_desktop: {
+      alternativeText: string;
+      url: string;
+    };
+    media_mobile: {
+      alternativeText: string;
+      url: string;
+    };
+  }[];
+}
+
+const TimelineSlider = ({ data }: { data: TimelineSliderProps }) => {
+  const { sub_title, section_cards, title } = data;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [progressWidth, setProgressWidth] = useState("0px");
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const timelineRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const SLIDE_DURATION = 4000; // 4 seconds per slide
 
-  const timelineData = [
-    {
-      year: "1976",
-      title: "The Beginning",
-      description:
-        "Three brothers, KR, SR and JR Dhamecha, turned a vision into Dhamecha Cash & Carry.",
-      image: "",
-    },
-    {
-      year: "1980",
-      title: "A Bigger New Beginning",
-      description:
-        "Expansion into new markets and establishing our presence as a trusted wholesale partner.",
-      image: "",
-    },
-    {
-      year: "1990",
-      title: "Our Expansion Story",
-      description:
-        "Opening multiple locations and diversifying our product range to serve growing customer needs.",
-      image:
-        "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop",
-    },
-    {
-      year: "2000",
-      title: "Years of Innovation",
-      description:
-        "Implementing cutting-edge technology and modernizing our supply chain operations.",
-      image:
-        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-    },
-    {
-      year: "2010",
-      title: "Digital Transformation",
-      description:
-        "Embracing e-commerce and digital solutions to better serve our customers in the modern age.",
-      image:
-        "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=600&h=400&fit=crop",
-    },
-    {
-      year: "2020",
-      title: "A Resilient Future",
-      description:
-        "Adapting to new challenges and continuing our legacy of excellence in wholesale distribution.",
-      image:
-        "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&h=400&fit=crop",
-    },
-  ];
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsPlaying(true); // Start auto-timer
+        } else {
+          setIsPlaying(false); // Pause when out of view
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
 
   const getProgressWidth = () => {
     if (!timelineRef.current) return "0px";
 
     const dots = timelineRef.current.querySelectorAll("button");
-    if (!dots || dots.length === 0) return "0px";
+    if (!dots || dots?.length === 0) return "0px";
 
     const dot = dots[currentIndex] as HTMLButtonElement;
     const containerRect = timelineRef.current.getBoundingClientRect();
@@ -83,14 +74,14 @@ const TimelineSlider = () => {
   useEffect(() => {
     if (isPlaying) {
       intervalRef.current = setInterval(() => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % timelineData.length);
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % section_cards?.length);
       }, SLIDE_DURATION);
     }
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [isPlaying, timelineData.length]);
+  }, [isPlaying, section_cards?.length]);
 
   const handlePointClick = (index: number) => {
     setCurrentIndex(index);
@@ -98,47 +89,68 @@ const TimelineSlider = () => {
     if (intervalRef.current) clearInterval(intervalRef.current);
     if (isPlaying) {
       intervalRef.current = setInterval(() => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % timelineData.length);
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % section_cards?.length);
       }, SLIDE_DURATION);
     }
   };
 
-  const currentData = timelineData[currentIndex];
+  const currentData = section_cards[currentIndex];
 
   return (
-    <div className="min-h-screen items-center justify-center hidden lg:flex">
+    <div
+      ref={sectionRef}
+      className="min-h-screen items-center justify-center hidden lg:flex"
+    >
       <div className="w-full">
         {/* Header */}
         <div className="mb-16 custom-container mx-auto">
-          <Typography
-            variant="h2-s"
-            className="text-grey-60 tracking-[1.96px]"
-          >
-            our story
-          </Typography>
-          <Typography variant="h2-m">
-            Building Wholesale Success Since 1976
-          </Typography>
+          {title && (
+            <Typography
+              variant="h2-s"
+              className="text-grey-60 tracking-[1.96px]"
+            >
+              {title}
+            </Typography>
+          )}
+          {sub_title && <Typography variant="h2-m">{sub_title}</Typography>}
         </div>
 
         {/* Content Area */}
         <div className="flex flex-col lg:flex-row justify-between gap-[97px] items-center mb-20 min-h-[350px] px-[80px] xl:px-[300px]">
-          <div key={`content-${currentIndex}`} className="w-[60%] animate-fadeIn">
-            <Typography variant="body-m">{currentData.year}</Typography>
-            <Typography variant="h3">{currentData.title}</Typography>
-            <Typography variant="body-m">{currentData.description}</Typography>
+          <div
+            key={`content-${currentIndex}`}
+            className="w-[60%] animate-fadeIn"
+          >
+            {currentData?.tilte && (
+              <Typography variant="body-m">{currentData.tilte}</Typography>
+            )}
+            {currentData?.sub_title && (
+              <Typography variant="h3">{currentData.sub_title}</Typography>
+            )}
+            {currentData?.description && (
+              <Typography
+                variant="body-m"
+                dangerouslySetInnerHTML={{ __html: currentData.description }}
+              ></Typography>
+            )}
           </div>
 
-          {currentData.image ? (
-            <div key={`image-${currentIndex}`} className="w-[30%] animate-fadeInDelay">
+          {currentData?.media_desktop?.url ? (
+            <div
+              key={`image-${currentIndex}`}
+              className="w-[30%] animate-fadeInDelay"
+            >
               <img
-                src={currentData.image}
-                alt={currentData.title}
+                src={currentData?.media_desktop?.url}
+                alt={currentData.tilte}
                 className="w-full h-72 object-cover rounded-2xl shadow-xl"
               />
             </div>
           ) : (
-            <div key={`image-${currentIndex}`} className="flex-1 animate-fadeInDelay">
+            <div
+              key={`image-${currentIndex}`}
+              className="flex-1 animate-fadeInDelay"
+            >
               <Image
                 src={"/images/DefaultImage.png"}
                 width={343}
@@ -151,7 +163,10 @@ const TimelineSlider = () => {
         </div>
 
         {/* Timeline */}
-        <div ref={timelineRef} className="relative flex justify-evenly items-center">
+        <div
+          ref={timelineRef}
+          className="relative flex justify-evenly items-center"
+        >
           {/* Background Line */}
           <div className="absolute top-[12%] left-0 right-0 h-[2px] bg-gray-200 -translate-y-1/2 z-0" />
 
@@ -162,14 +177,15 @@ const TimelineSlider = () => {
           />
 
           {/* Timeline Points */}
-          {timelineData.map((item, index) => (
-            <button
-              key={index}
-              onClick={() => handlePointClick(index)}
-              className="relative z-20 text-center cursor-pointer group transition-all duration-300 h-20"
-            >
-              <div
-                className={`
+          {section_cards.length > 0 &&
+            section_cards.map((item, index) => (
+              <button
+                key={index}
+                onClick={() => handlePointClick(index)}
+                className="relative z-20 text-center cursor-pointer group transition-all duration-300 h-20"
+              >
+                <div
+                  className={`
                   mx-auto mb-3 rounded-full transition-all duration-300
                   ${
                     index <= currentIndex
@@ -177,26 +193,24 @@ const TimelineSlider = () => {
                       : "w-3 h-3 bg-[#E3D8FF]"
                   }
                 `}
-              />
-              <Typography
-                variant="body-s"
-                className={`transition-colors duration-300 font-semibold font-inter ${
-                  index === currentIndex ? "text-violet-40" : "text-gray-400"
-                }`}
-              >
-                {item.year}
-              </Typography>
-              <div
-                className={`text-xs max-w-[100px] leading-tight transition-colors duration-300 h-6 ${
-                  index === currentIndex ? "text-grey-60" : "text-violet-10"
-                }`}
-              >
-                {item.title.length > 20
-                  ? `${item.title.substring(0, 20)}...`
-                  : item.title}
-              </div>
-            </button>
-          ))}
+                />
+                <Typography
+                  variant="body-s"
+                  className={`transition-colors duration-300 font-semibold font-inter ${
+                    index === currentIndex ? "text-[#6D52AD]" : "text-[#E3D8FF]"
+                  }`}
+                >
+                  {item.tilte}
+                </Typography>
+                <div
+                  className={`text-xs max-w-[100px] leading-tight transition-colors duration-300 h-6 ${
+                    index === currentIndex ? "text-grey-60" : "text-[#E3D8FF]"
+                  }`}
+                >
+                  {item.sub_title}
+                </div>
+              </button>
+            ))}
         </div>
       </div>
 

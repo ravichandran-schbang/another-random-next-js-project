@@ -44,9 +44,9 @@ export default async function RootLayout({
       <body
         className={`${workSans.variable} ${ptSerif.variable} ${inter.variable} antialiased min-h-screen`}
       >
-        {/* <Suspense fallback={null}>
+        <Suspense fallback={null}>
           <PageLoader />
-        </Suspense> */}
+        </Suspense>
         <GSAPProvider>
           <SmoothScroll>
             {/* <ToastWrapper /> */}

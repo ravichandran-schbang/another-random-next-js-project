@@ -10,52 +10,97 @@ import TimelineSlider from "../components/AboutUs/Timeline";
 import CustomerFirst from "../components/AboutUs/CustomerFirst";
 import DownloadAppImage from "../components/downloadAppImage";
 import TimelineSwiperWithProgress from "../components/AboutUs/TimelineMobile";
+import Messager from "../components/AboutUs/Messager";
+import CustomerFirstMobile from "../components/AboutUs/CustomerFirstMobile";
 
 export default async function page() {
-  const data = await getDataBySlug("/page/by-slug/home");
+  const data = await getDataBySlug("/page/by-slug/about-us");
+
+  const {
+    section_one,
+    section_two,
+    section_three,
+    section_four,
+    section_five,
+    section_six,
+    section_seven,
+    section_eight,
+    section_nine,
+  } = data;
+
+  console.log(data);
   return (
-    <div className=" min-h-screen mt-[105px] lg:mt-[140px]">
-      <div className="custom-container mx-auto ">
-        <Banner data={data.section_one} />
-      </div>
-
-      <div className="custom-container mx-auto my-[80px] lg:my-[120px]">
-        <TextAnimation />
-      </div>
-
-      <div className="my-[80px] lg:my-[120px]">
-        <TimelineSlider />
-
-        <div className="block md:hidden custom-container mx-auto">
-          <TimelineSwiperWithProgress />
+    <div className=" min-h-screen ">
+      {section_one && (
+        <div className="custom-container mx-auto mt-[105px] lg:mt-[140px] pb-[40px] lg:!pb-[60px]">
+          <Banner data={section_one} centerVariantDesc="!hidden"  />
         </div>
-      </div>
+      )}
 
-      <div className="custom-container mx-auto my-[80px] lg:my-[120px]">
-        <OurLeadership />
-      </div>
+      {section_one?.description && (
+        <div className="custom-container mx-auto !py-[40px] lg:!py-[60px]">
+          <TextAnimation data={section_one.description} />
+        </div>
+      )}
 
-      <div className=" my-[80px] lg:my-[120px]">
-        <OurValues />
-      </div>
+      {section_two && (
+        <div className="!py-[40px] lg:!py-[60px]">
+          <TimelineSlider data={section_two} />
 
-      <div className="custom-container mx-auto my-[80px] lg:my-[0px]">
-        <CustomerFirst />
-      </div>
+          <div className="block md:hidden custom-container mx-auto">
+            <TimelineSwiperWithProgress data={section_two} />
+          </div>
+        </div>
+      )}
 
-      <div className="custom-container mx-auto lg:mb-[80px]">
-        <PeopleCommunity />
-      </div>
+      {section_three && (
+        <div className="custom-container mx-auto !py-[40px] lg:!py-[60px]">
+          <OurLeadership data={section_three} />
+        </div>
+      )}
 
-      <div className="custom-container mx-auto my-[80px] lg:my-[120px]">
-        <InsightReport />
-      </div>
+      {section_four && (
+        <div className="custom-container mx-auto !py-[40px] lg:!py-[60px]">
+          <Messager data={section_four} />
+        </div>
+      )}
+
+      {section_five && (
+        <div className="!py-[40px] lg:!py-[60px]">
+          <OurValues data={section_five} />
+        </div>
+      )}
+
+      {section_six && (
+        <div className="custom-container mx-auto !py-[40px] lg:!pt-[60px]">
+          <div className="hidden md:block">
+            <CustomerFirst data={section_six} />
+          </div>
+
+          <div className="block md:hidden">
+            <CustomerFirstMobile data={section_six} />
+          </div>
+        </div>
+      )}
+      
+      {section_seven && (
+        <div className="custom-container mx-auto !py-[40px] lg:!pt-[0px]">
+          <PeopleCommunity data={section_seven} />
+        </div>
+      )}
+
+      {section_eight && (
+        <div className="custom-container mx-auto !py-[40px] lg:!py-[60px]">
+          <InsightReport data={section_eight} />
+        </div>
+      )}
 
       {/* Download App Section */}
-
-      <div>
-        <DownloadAppImage data={data.section_nine} />
-      </div>
+      {section_nine && (
+        <div className="!pt-[40px] lg:!pt-[60px]">
+          <DownloadAppImage data={section_nine} />
+        </div>
+      )}
     </div>
   );
 }

@@ -6,9 +6,27 @@ import Image from "next/image";
 import Typography from "../typography";
 import clsx from "clsx";
 
+interface CustomerFirstProps {
+  section_cards: {
+    title: string;
+    description: string;
+  }[];
+  section_media_desktop: {
+    url: string;
+    alternativeText: string | null;
+    mime: string;
+  };
+  section_media_mobile: {
+    url: string;
+    alternativeText: string | null;
+    mime: string;
+  };
+}
+
 gsap.registerPlugin(ScrollTrigger);
 
-export default function CustomerFirst() {
+export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
+  const { section_cards, section_media_desktop } = data;
   const circleRef = useRef<SVGCircleElement | null>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -124,24 +142,6 @@ export default function CustomerFirst() {
     return () => ctx.revert();
   }, []);
 
-  const data = [
-    {
-      title: "Our Purpose",
-      description:
-        "Enabling every community to thrive locally by supporting retailers & suppliers and creating opportunities for our people.",
-    },
-    {
-      title: "Our Vision",
-      description:
-        "To always be the number one choice for independent retailers through our growing network of depots across the UK.",
-    },
-    {
-      title: "Our Mission",
-      description:
-        "Committed to offering competitive prices, unrivalled service, flagship connected depots, and the range of products our customers want, always available when they need it.",
-    },
-  ];
-
   return (
     <>
       <div
@@ -151,7 +151,7 @@ export default function CustomerFirst() {
         {/* Center logo */}
         <div className="w-[116px] md:w-[170px] h-[116px] md:h-[170px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 logo">
           <Image
-            src="/images/aboutcustomerlogo.png"
+            src={section_media_desktop?.url || "/images/DefaultImage.png"}
             alt="logo"
             width={170}
             height={170}
@@ -180,56 +180,71 @@ export default function CustomerFirst() {
         </svg>
 
         {/* Cards - Desktop only */}
-        <div className="hidden md:flex justify-center">
-          {data.map((item, index) => (
-            <div
-              key={index}
-              ref={(el) => {
-                if (el) cardsRef.current[index] = el;
-              }}
-              className={clsx(
-                "bg-violet-5 rounded-3xl py-4 px-6 absolute opacity-0 transition-all",
-                index === 0 &&
-                  "top-[20%] left-[4%] xl:left-[18%] max-w-[300px]",
-                index === 1 &&
-                  "top-[20%] right-[4%] xl:right-[18%] max-w-[300px]",
-                index === 2 &&
-                  "bottom-[20%] lg:bottom-[10%] xl:bottom-[12%] max-w-[480px]"
-              )}
-            >
-              <Typography variant="body-xl" className="text-center font-bold">
-                {item.title}
-              </Typography>
-              <Typography
-                variant="body-m"
-                className="pt-2 text-center text-gray-600"
+        {section_cards?.length > 0 && (
+          <div className="hidden md:flex justify-center">
+            {section_cards?.map((item, index) => (
+              <div
+                key={index}
+                ref={(el) => {
+                  if (el) cardsRef.current[index] = el;
+                }}
+                className={clsx(
+                  "bg-violet-5 rounded-3xl py-4 px-6 absolute opacity-0 transition-all",
+                  index === 0 &&
+                    "top-[20%] left-[4%] xl:left-[18%] max-w-[300px]",
+                  index === 1 &&
+                    "top-[20%] right-[4%] xl:right-[18%] max-w-[300px]",
+                  index === 2 &&
+                    "bottom-[20%] lg:bottom-[10%] xl:bottom-[12%] max-w-[480px]"
+                )}
               >
-                {item.description}
-              </Typography>
-            </div>
-          ))}
-        </div>
+                {item?.title && (
+                  <Typography
+                    variant="body-xl"
+                    className="text-center font-bold"
+                  >
+                    {item.title}
+                  </Typography>
+                )}
+                {item?.description && (
+                  <Typography
+                    variant="body-m"
+                    className="pt-2 text-center text-gray-600"
+                  >
+                    {item.description}
+                  </Typography>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Mobile */}
-      <div className="block md:hidden relative -mt-40">
-        {data.map((item, index) => (
-          <div
-            key={index}
-            className="bg-violet-5 rounded-3xl py-4 px-6 transition-all mb-4"
-          >
-            <Typography variant="body-xl" className="text-center font-bold">
-              {item.title}
-            </Typography>
-            <Typography
-              variant="body-m"
-              className="pt-2 text-center text-gray-600"
+      {section_cards?.length > 0 && (
+        <div className="block md:hidden relative -mt-40">
+          {section_cards?.map((item, index) => (
+            <div
+              key={index}
+              className="bg-violet-5 rounded-3xl py-4 px-6 transition-all mb-4"
             >
-              {item.description}
-            </Typography>
-          </div>
-        ))}
-      </div>
+              {item?.title && (
+                <Typography variant="body-xl" className="text-center font-bold">
+                  {item.title}
+                </Typography>
+              )}
+              {item?.description && (
+                <Typography
+                  variant="body-m"
+                  className="pt-2 text-center text-gray-600"
+                >
+                  {item.description}
+                </Typography>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }

@@ -5,13 +5,12 @@ import { useEffect, useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function TextAnimation() {
+export default function TextAnimation({data}:{data:string}) {
    const textRef = useRef<HTMLParagraphElement | null>(null); // Add type
 
   useEffect(() => {
     const textElement = textRef.current;
      if (!textElement) return;
-    console.log(textElement)
 
     // Split text into spans for each word
     const words = textElement.innerText.split(" ");
@@ -40,15 +39,12 @@ export default function TextAnimation() {
 
   return (
     <div className="w-full">
-      <p
+     {data && <p
         ref={textRef}
         className="max-w-[1060px] mx-auto text-center leading-relaxed text-[25px]"
       >
-        Since 1976, Dhamecha has grown from a small family business into one of
-        the UK’s leading wholesalers. What started with a single depot is today
-        a network of 13 across the UK. Through it all, our commitment to putting
-        your business first remains unchanged.
-      </p>
+        {data}
+      </p>}
     </div>
   );
 }

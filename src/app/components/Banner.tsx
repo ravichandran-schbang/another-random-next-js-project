@@ -45,6 +45,7 @@ interface BannerProps {
   heroBanner?: boolean;
   className?: string;
   mainClassName?: string;
+  centerVariantDesc?: string
 }
 
 import Typography from "@/app/components/typography";
@@ -56,10 +57,12 @@ const RenderCenterVariant = ({
   data,
   buttonRef,
   heroBanner,
+  centerVariantDesc
 }: {
   data: BannerData;
   buttonRef: RefObject<HTMLDivElement | null>;
   heroBanner?: boolean;
+  centerVariantDesc?:string;
 }) => {
   return (
     <div className="relative z-10 flex flex-col items-center justify-center h-full px-10 sm:px-10 lg:px-8">
@@ -95,7 +98,10 @@ const RenderCenterVariant = ({
         <LineReveal delay={0.7}>
           <Typography
             variant={heroBanner ? "body-l" : "body-m"}
-            className="text-white/90 mb-8 max-w-3xl mx-auto"
+            className={clsx(
+              "text-white/90 mb-8 max-w-3xl mx-auto",
+              centerVariantDesc
+            )}
             dangerouslySetInnerHTML={{ __html: data?.description || "" }}
           />
         </LineReveal>
@@ -213,7 +219,7 @@ const RenderRightVariant = ({
   );
 };
 
-const Banner: React.FC<BannerProps> = ({ data, mainClassName }) => {
+const Banner: React.FC<BannerProps> = ({ data, mainClassName, centerVariantDesc }) => {
   const buttonRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const characterRef = useRef<HTMLDivElement>(null);
@@ -319,7 +325,7 @@ const Banner: React.FC<BannerProps> = ({ data, mainClassName }) => {
 
         {/* Render content based on variant */}
         {data?.variant === "center" ? (
-          <RenderCenterVariant data={data} buttonRef={buttonRef} />
+          <RenderCenterVariant data={data} buttonRef={buttonRef} centerVariantDesc={centerVariantDesc} />
         ) : (
           <RenderRightVariant
             data={data}
