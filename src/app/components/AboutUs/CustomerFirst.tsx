@@ -59,28 +59,16 @@ export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
         strokeDashoffset: length + 2,
       });
 
+      // Set logo initial state
+      gsap.set(".logo", {
+        opacity: 0,
+        scale: 0.6,
+      });
+
       // Only set cards initial state on desktop
       if (!isMobile) {
         gsap.set(cards, { opacity: 0, y: 40 });
       }
-
-      gsap.fromTo(
-        ".logo",
-        {
-          opacity: 0,
-          scale: 0.6,
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 1,
-          scrollTrigger: {
-            trigger: ".logo",
-            start: "top center",
-            scrub: 1,
-          },
-        }
-      );
 
       // Timeline with pinned section
       const tl = gsap.timeline({
@@ -94,11 +82,19 @@ export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
         },
       });
 
-      // Circle draw (entire 360°)
+      // Logo animation (first in timeline)
+      tl.to(".logo", {
+        opacity: 1,
+        scale: 1,
+        duration: 0.3,
+        ease: "none",
+      });
+
+      // Circle draw (starts after logo completes)
       tl.to(circle, {
         strokeDashoffset: 0,
         ease: "none",
-        duration: 3,
+        duration: 1,
       });
 
       // Only animate cards on desktop
@@ -109,10 +105,10 @@ export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
           {
             opacity: 1,
             y: 0,
-            duration: 0.4,
+            duration: 0.1,
             ease: "none",
           },
-          0.1
+          "0.3" // Starts slightly before circle completes
         );
 
         tl.to(
@@ -120,10 +116,10 @@ export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
           {
             opacity: 1,
             y: 0,
-            duration: 0.4,
+            duration: 0.1,
             ease: "none",
           },
-          0.6
+          "0.6"
         );
 
         tl.to(
@@ -131,10 +127,10 @@ export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
           {
             opacity: 1,
             y: 0,
-            duration: 0.4,
+            duration: 0.1,
             ease: "none",
           },
-          2.0
+          "1.0"
         );
       }
     }, containerRef);
@@ -220,31 +216,7 @@ export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
         )}
       </div>
 
-      {/* Mobile */}
-      {section_cards?.length > 0 && (
-        <div className="block md:hidden relative -mt-40">
-          {section_cards?.map((item, index) => (
-            <div
-              key={index}
-              className="bg-violet-5 rounded-3xl py-4 px-6 transition-all mb-4"
-            >
-              {item?.title && (
-                <Typography variant="body-xl" className="text-center font-bold">
-                  {item.title}
-                </Typography>
-              )}
-              {item?.description && (
-                <Typography
-                  variant="body-m"
-                  className="pt-2 text-center text-gray-600"
-                >
-                  {item.description}
-                </Typography>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
+      
     </>
   );
 }

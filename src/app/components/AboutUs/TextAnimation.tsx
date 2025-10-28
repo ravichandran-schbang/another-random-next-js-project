@@ -32,7 +32,6 @@ export default function TextAnimation({data}:{data:string}) {
         start: "top 90%",
         end: "bottom 50%",
         scrub: true, // animation follows scroll
-        markers: true, // remove later
       },
     });
   }, []);
