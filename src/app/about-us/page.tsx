@@ -28,12 +28,11 @@ export default async function page() {
     section_nine,
   } = data;
 
-  console.log(data);
   return (
     <div className=" min-h-screen ">
       {section_one && (
         <div className="custom-container mx-auto mt-[105px] lg:mt-[140px] pb-[40px] lg:!pb-[60px]">
-          <Banner data={section_one} centerVariantDesc="!hidden"  />
+          <Banner data={section_one} centerVariantDesc="!hidden" />
         </div>
       )}
 
@@ -82,7 +81,7 @@ export default async function page() {
           </div>
         </div>
       )}
-      
+
       {section_seven && (
         <div className="custom-container mx-auto !py-[40px] lg:!pt-[0px]">
           <PeopleCommunity data={section_seven} />
