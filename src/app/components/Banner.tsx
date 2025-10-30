@@ -43,6 +43,7 @@ interface BannerData {
 interface BannerProps {
     data: BannerData;
     heroBanner?: boolean;
+    roundedEdge?: boolean;
     className?: string
     mainClassName?: string
 }
@@ -54,7 +55,7 @@ import clsx from 'clsx';
 
 const RenderCenterVariant = ({ data, buttonRef, heroBanner }: { data: BannerData, buttonRef: RefObject<HTMLDivElement | null>, heroBanner?: boolean }) => {
     return (
-        <div className="relative z-10 flex flex-col items-center justify-center h-full px-10 sm:px-10 lg:px-8">
+        <div className={`relative z-10 flex flex-col items-center justify-center h-full px-10 sm:px-10 lg:px-8`}>
             <div className="text-center max-w-4xl mx-auto w-full flex flex-col items-center justify-center">
                 {
                     data?.section_logo?.url && (
@@ -63,7 +64,7 @@ const RenderCenterVariant = ({ data, buttonRef, heroBanner }: { data: BannerData
                             height={80}
                             alt=''
                             src={data?.section_logo?.url}
-                            className='w-auto h-auto mb-3'
+                            className='w-auto h-[52px] mb-3'
                         />
                     )
                 }
@@ -78,7 +79,7 @@ const RenderCenterVariant = ({ data, buttonRef, heroBanner }: { data: BannerData
 
                 <WordReveal stagger={0.05} duration={0.6}>
                     <Typography
-                        variant={heroBanner ? "h1" : "h2-m"}
+                        variant={heroBanner ? "h1" : "h2-l"}
                         className="text-white mb-4"
                         dangerouslySetInnerHTML={{ __html: data?.title || '' }}
                     />
@@ -170,7 +171,7 @@ const RenderRightVariant = ({ data, buttonRef, listRef }: { data: BannerData, bu
     );
 };
 
-const Banner: React.FC<BannerProps> = ({ data, mainClassName }) => {
+const Banner: React.FC<BannerProps> = ({ data, mainClassName, roundedEdge }) => {
     const buttonRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const characterRef = useRef<HTMLDivElement>(null);
@@ -239,7 +240,7 @@ const Banner: React.FC<BannerProps> = ({ data, mainClassName }) => {
 
     return (
         <FadeInReveal delay={0.15}>
-            <div className={clsx(`relative w-full h-[calc(100vh-135px)] md:h-[calc(100vh-150px)] overflow-hidden md:rounded-[24px]`, mainClassName)}>
+            <div className={clsx(`relative w-full h-[calc(100vh-140px)] md:h-[calc(100vh-180px)] overflow-hidden md:rounded-[24px]`, mainClassName, roundedEdge ? 'rounded-3xl' : '')}>
                 {/* Background Media */}
                 {data?.background_type === 'video' && backgroundMedia?.url ? (
                     <video
@@ -264,7 +265,8 @@ const Banner: React.FC<BannerProps> = ({ data, mainClassName }) => {
                 )}
 
                 {/* Overlay for better text readability */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#13001E]/50 to-[#13001E]/30" />
+                <div className="lg:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(19,0,30,0)_15.21%,rgba(19,0,30,0.4)_37.02%)]" />
+
 
                 {/* Render content based on variant */}
                 {data?.variant === 'center'
