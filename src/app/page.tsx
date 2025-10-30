@@ -62,7 +62,7 @@ export default async function Home() {
   }
 
   return (
-    <div className="min-h-screen mt-[105px] lg:mt-[120px]">
+    <div className="min-h-screen mt-[105px] lg:mt-[150px]">
       {/* Video Banner Section */}
       {
         section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[18px] !pb-[40px] lg:!pb-[60px]"><VideoBanner data={section_one} heroBanner={true} /></div> : null

@@ -92,6 +92,10 @@ body {
   font-family: var(--font-work-sans);
 }
 
+.word {
+  display: inline-block;
+  transition: color 0.1s;
+}
 /* Target your scrollable container */
 .scroll-container {
   scrollbar-width: thin;
@@ -318,7 +322,6 @@ body {
   letter-spacing: 0%;
 }
 
-
 .text-body-xs {
   font-family: var(--font-inter);
   font-size: var(--text-body-xs-size);
@@ -457,9 +460,11 @@ body {
 
 /* Background */
 .btn-animate-chars__bg {
-  background: linear-gradient(135deg,
-      rgba(124, 58, 237, 0.05) 0%,
-      rgba(124, 58, 237, 0.1) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.05) 0%,
+    rgba(124, 58, 237, 0.1) 100%
+  );
   border-radius: 0.25em;
   position: absolute;
   inset: 0;
@@ -536,7 +541,7 @@ body {
   -o-transition-timing-function: linear !important;
 }
 
-.infiniteCarousel .swiper-free-mode>.swiper-wrapper {
+.infiniteCarousel .swiper-free-mode > .swiper-wrapper {
   transition-timing-function: linear !important;
 }
 
@@ -551,7 +556,7 @@ body {
   place-items: center !important;
 }
 
-.pagination .active>* {
+.pagination .active > * {
   background-color: #6d52ad !important;
   color: #fff !important;
 }
@@ -605,4 +610,59 @@ body {
   100% {
     background-position: 1000px 0;
   }
+}
+
+/* Timeline */
+
+#timelineMobile .swiper-horizontal > .swiper-pagination-progressbar, .swiper-pagination-progressbar.swiper-pagination-horizontal{
+  top: 310px !important;
+  background-color: #E3D8FF !important;
+}
+
+
+#timelineMobile .swiper-pagination-progressbar .swiper-pagination-progressbar-fill{
+  background-color: #6D52AD !important;
+}
+
+#timelineMobile .swiper-slide {
+  transition: all 0.3s ease;
+}
+
+#timelineMobile .swiper-slide:not(.swiper-slide-active) {
+  transform: scale(0.95);
+  opacity: 0.7 !important;
+}
+
+/* Our values- about us page */
+#ourvalue .swiper-slide {
+  transition: all 0.3s ease;
+}
+
+#ourvalue .swiper-slide:not(.swiper-slide-active) {
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+
+#ourvalue .swiper-pagination {
+  position: relative !important;
+  margin-top: 30px !important;
+}
+
+#ourvalue .swiper-pagination-bullet {
+  width: 35px !important;
+  height: 3px !important;
+  border-radius: 20px;
+  background: #7430ac !important;
+}
+
+#ourvalue .swiper-pagination-bullet-active {
+  width: 70px !important;
+  height: 3px !important;
+  border-radius: 20px;
+  background-color: #6D52AD !important;
+}
+
+/* messager section about us page */
+.messager-text span{
+  line-height: 140% !important;
 }
