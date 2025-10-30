@@ -1,24 +1,34 @@
 pipeline {
     agent any
+
     environment {
         REMOTE_USER = 'ubuntu'
         REMOTE_HOST = '13.204.185.163'
         GITHUB_TOKEN_ID = 'cicd-token'
         REPO_DIR = '/home/ubuntu/dhamecha-fe'
         BRANCH = 'staging'
+
+        SNS_TOPIC_ARN = 'arn:aws:sns:ap-south-1:713769308151:jenkins-deploy'
+        AWS_REGION = 'ap-south-1'
+
+        PROJECT_NAME = 'dhamecha-fe-staging'
+        STAGING_URL = 'https://dhamecha.letschbang.com/'
+        JENKINS_JOB_URL = 'https://jenkins.schbang.in/job/dhamech-staging/'
     }
+
     triggers {
-        githubPush()  // This ensures that the pipeline will trigger automatically on push events.
+        githubPush()
     }
-    
+
     stages {
         stage('Checkout') {
             steps {
                 script {
+                    currentStage = "Checkout"
                     withCredentials([string(credentialsId: "${GITHUB_TOKEN_ID}", variable: 'GITHUB_TOKEN')]) {
                         sshScript = """
                         cd ${REPO_DIR}
-                        git log -1  # Print last commit before pull
+                        git log -1
                         git pull https://$GITHUB_TOKEN@github.com/letsSchbang/dhamecha-fe.git ${BRANCH}
                         """
                         sh "ssh ${REMOTE_USER}@${REMOTE_HOST} '${sshScript}'"
@@ -26,10 +36,11 @@ pipeline {
                 }
             }
         }
-        
+
         stage('Build') {
             steps {
                 script {
+                    currentStage = "Build"
                     sshScript = """
                     cd ${REPO_DIR}
                     source ~/.nvm/nvm.sh
@@ -37,18 +48,17 @@ pipeline {
                     npm run build
                     """
                     def result = sh(script: "ssh ${REMOTE_USER}@${REMOTE_HOST} '${sshScript}'", returnStatus: true)
-                    
-                    // Check the exit status of npm run build
                     if (result != 0) {
                         error "npm build failed"
-                    }    
+                    }
                 }
             }
         }
-        
+
         stage('Deploy') {
             steps {
                 script {
+                    currentStage = "Deploy"
                     sshScript = """
                     source ~/.nvm/nvm.sh
                     pm2 restart 0
@@ -58,15 +68,48 @@ pipeline {
                 }
             }
         }
-        
+
         stage('Git-Log') {
             steps {
                 script {
+                    currentStage = "Git-Log"
                     sshScript = """
                     cd ${REPO_DIR}
-                    git log -1  # Print last commit after deployment
+                    git log -1
                     """
                     sh "ssh ${REMOTE_USER}@${REMOTE_HOST} '${sshScript}'"
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "✅ ${PROJECT_NAME} deployment succeeded — notifying via SNS"
+            // Use your added AWS credential ID (replace sns-user if your ID differs)
+            withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'sns-user']]) {
+                sh """
+                    aws sns publish \
+                        --region ${AWS_REGION} \
+                        --topic-arn ${SNS_TOPIC_ARN} \
+                        --subject "✅ ${PROJECT_NAME} Deployment Successful" \
+                        --message "✅ ${PROJECT_NAME} has been deployed successfully.\\n\\nYou can verify the deployment here: ${STAGING_URL}\\n\\nBranch: ${BRANCH}"
+                """
+            }
+        }
+
+        failure {
+            echo "❌ ${PROJECT_NAME} deployment failed — notifying via SNS"
+            script {
+                def failedStage = currentStage ?: "Unknown Stage"
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'sns-user']]) {
+                    sh """
+                        aws sns publish \
+                            --region ${AWS_REGION} \
+                            --topic-arn ${SNS_TOPIC_ARN} \
+                            --subject "❌ ${PROJECT_NAME} Deployment Failed at ${failedStage}" \
+                            --message "❌ ${PROJECT_NAME} pipeline failed at stage '${failedStage}'.\\nCheck Jenkins job for logs:\\n${JENKINS_JOB_URL}"
+                    """
                 }
             }
         }
