@@ -11,7 +11,7 @@ export default async function page() {
 
   return (
     <>
-      <div className="custom-container mx-auto mt-[105px] lg:mt-[120px]">
+      <div className="custom-container mx-auto mt-[105px] lg:mt-[130px]">
         {section_one && (
           <FadeInReveal>
             <CaseStudyCards data={section_one} />

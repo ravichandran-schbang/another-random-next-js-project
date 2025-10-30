@@ -24,7 +24,7 @@ export default async function Supplier() {
 
     const sliderData = section_four.section_cards;
     return (
-        <div className='min-h-screen mt-[105px] lg:mt-[120px] overflow-hidden'>
+        <div className='min-h-screen mt-[105px] lg:mt-[130px] overflow-hidden'>
 
             {
                 section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto !pt-[0px] !pb-[40px] !lg:pb-[60px]"><Banner data={section_one} /></div> : null
