@@ -133,11 +133,10 @@ export default function DemartClubMmember({ data }: CaseStudyInnerProps) {
                         itemRefs.current[index] = el;
                       }}
                       onClick={() => scrollToSection(index)}
-                      className={`cursor-pointer ${
-                        activeIndex === index
+                      className={`cursor-pointer ${activeIndex === index
                           ? "text-violet-80 font-bold"
                           : "text-violet-20"
-                      }`}
+                        }`}
                     >
                       {tab}
                     </div>

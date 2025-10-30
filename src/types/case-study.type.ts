@@ -60,6 +60,7 @@ export type CaseStudyInnerProps = {
       };
     };
     social_fields: {
+      title: string;
       icon: {
         url: string;
         alternativeText: string;

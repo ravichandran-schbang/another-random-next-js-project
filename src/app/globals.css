@@ -96,6 +96,7 @@ body {
   display: inline-block;
   transition: color 0.1s;
 }
+
 /* Target your scrollable container */
 .scroll-container {
   scrollbar-width: thin;
@@ -306,6 +307,14 @@ body {
   letter-spacing: 0%;
 }
 
+.text-body-l-bold {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-body-l-size);
+  font-weight: 500;
+  line-height: 160%;
+  /* letter-spacing: 0%; */
+}
+
 .text-body-m {
   font-family: var(--font-inter);
   font-size: var(--text-body-m-size);
@@ -460,11 +469,9 @@ body {
 
 /* Background */
 .btn-animate-chars__bg {
-  background: linear-gradient(
-    135deg,
-    rgba(124, 58, 237, 0.05) 0%,
-    rgba(124, 58, 237, 0.1) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(124, 58, 237, 0.05) 0%,
+      rgba(124, 58, 237, 0.1) 100%);
   border-radius: 0.25em;
   position: absolute;
   inset: 0;
@@ -541,7 +548,7 @@ body {
   -o-transition-timing-function: linear !important;
 }
 
-.infiniteCarousel .swiper-free-mode > .swiper-wrapper {
+.infiniteCarousel .swiper-free-mode>.swiper-wrapper {
   transition-timing-function: linear !important;
 }
 
@@ -556,7 +563,7 @@ body {
   place-items: center !important;
 }
 
-.pagination .active > * {
+.pagination .active>* {
   background-color: #6d52ad !important;
   color: #fff !important;
 }
@@ -612,15 +619,60 @@ body {
   }
 }
 
+/* Gallery Image  Css*/
+
+.galleyImage_wrapper {
+  position: relative;
+}
+
+.galleyImage_wrapper:nth-child(1) {
+  padding-top: 205%;
+}
+
+.galleyImage_wrapper:nth-child(2) {
+  padding-top: 100%;
+}
+
+.galleyImage_wrapper:nth-child(3) {
+  padding-top: 50%;
+}
+
+.galleyImage_wrapper:nth-child(4) {
+  padding-top: 50%;
+}
+
+.galleyImage_wrapper:nth-child(5) {
+  padding-top: 100%;
+}
+
+.galleyImage_wrapper:nth-child(6) {
+  padding-top: 50%;
+}
+
+.galleyImage_wrapper:nth-child(7) {
+  padding-top: 50%;
+}
+
+
+.two-span-row {
+  grid-row: auto / span 2;
+}
+
+.two-span-column {
+  grid-column: auto / span 2;
+
+}
+
 /* Timeline */
 
-#timelineMobile .swiper-horizontal > .swiper-pagination-progressbar, .swiper-pagination-progressbar.swiper-pagination-horizontal{
+#timelineMobile .swiper-horizontal>.swiper-pagination-progressbar,
+.swiper-pagination-progressbar.swiper-pagination-horizontal {
   top: 310px !important;
   background-color: #E3D8FF !important;
 }
 
 
-#timelineMobile .swiper-pagination-progressbar .swiper-pagination-progressbar-fill{
+#timelineMobile .swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
   background-color: #6D52AD !important;
 }
 
@@ -663,6 +715,6 @@ body {
 }
 
 /* messager section about us page */
-.messager-text span{
+.messager-text span {
   line-height: 140% !important;
 }

@@ -10,6 +10,7 @@ import TradeCorners from "@/app/components/tradeCorners";
 import WholeSalesPartners from "@/app/components/wholeSalePartners";
 import { FadeInReveal } from "./components/ScrollReveal";
 import { getDataBySlug } from "@/utils/page.fetch";
+import ImageGallery from "./components/Home/imageGallery";
 
 export default async function Home() {
   const data = await getDataBySlug('/page/by-slug/home');
@@ -22,44 +23,45 @@ export default async function Home() {
     section_five,
     section_six,
     section_seven,
+    section_eight,
     section_nine,
   } = data;
 
 
 
-  const singleSliderData = {
-    "id": 25,
-    'featured_brands': [
-      {
-        'id': 1,
-        'link': '#',
-        'image': {
-          'url': '/slide1.png'
-        }
-      },
-      {
-        'id': 2,
-        'link': '#',
-        'image': {
-          'url': '/slide2.png'
-        }
-      },
-      {
-        'id': 3,
-        'link': '#',
-        'image': {
-          'url': '/slide3.png'
-        }
-      },
-      {
-        'id': 4,
-        'link': '#',
-        'image': {
-          'url': '/slide4.png'
-        }
-      },
-    ]
-  }
+  // const singleSliderData = {
+  //   "id": 25,
+  //   'featured_brands': [
+  //     {
+  //       'id': 1,
+  //       'link': '#',
+  //       'image': {
+  //         'url': '/slide1.png'
+  //       }
+  //     },
+  //     {
+  //       'id': 2,
+  //       'link': '#',
+  //       'image': {
+  //         'url': '/slide2.png'
+  //       }
+  //     },
+  //     {
+  //       'id': 3,
+  //       'link': '#',
+  //       'image': {
+  //         'url': '/slide3.png'
+  //       }
+  //     },
+  //     {
+  //       'id': 4,
+  //       'link': '#',
+  //       'image': {
+  //         'url': '/slide4.png'
+  //       }
+  //     },
+  //   ]
+  // }
 
   return (
     <div className="min-h-screen mt-[105px] lg:mt-[150px]">
@@ -80,7 +82,7 @@ export default async function Home() {
 
       {/* Single Image Slider Section */}
       {
-        (singleSliderData.featured_brands && singleSliderData.featured_brands.length > 0) ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><SingleImageSlider data={singleSliderData} /></div> : null
+        (section_two.section_medias_desktop && section_two.section_medias_desktop.length > 0) ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><SingleImageSlider data={section_two} /></div> : null
       }
 
       {/* Whole Sales Partners Section */}
@@ -106,6 +108,10 @@ export default async function Home() {
       {/* Store Locator Section */}
       {
         section_seven ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><StoreLocator data={section_seven} /></div> : null
+      }
+
+      {
+        section_eight ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><ImageGallery data={section_eight} /></div> : null
       }
 
       {/* Download App Section */}

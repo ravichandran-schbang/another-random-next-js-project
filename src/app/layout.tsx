@@ -19,6 +19,7 @@ const ptSerif = PT_Serif({
   variable: "--font-pt-serif",
   subsets: ["latin"],
   weight: ["400", "700"],
+  style: ["normal", "italic"]
 });
 
 const inter = Inter({

@@ -11,6 +11,7 @@ type Variant =
     | "body"
     | "body-xl"
     | "body-l"
+    | "body-l-bold"
     | "body-m"
     | "body-s"
     | "body-xs"
@@ -37,7 +38,8 @@ const styles: Record<string, string> = {
     "h3": "h3 text-h3",
     "body": "body text-body-xl",
     "body-xl": "body-xl text-body-xl",
-    "body-l": "body-l texh2-t-body-l",
+    "body-l": "body-l text-body-l",
+    "body-l-bold": "body-l-bold text-body-l-bold",
     "body-m": "body-m text-body-m",
     "body-s": "body-s text-body-s",
     "body-xs": "body-xs text-body-xs",

@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import ProductDetailCard from "../ProductDetailCard";
+// import ProductDetailCard from "../ProductDetailCard";
 import ResponsivePagination from "react-responsive-pagination";
 import "react-responsive-pagination/themes/classic.css";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -37,7 +37,7 @@ export default function ProductsCards({ activeProduct }: ProductCardProps) {
         </SplitTextReveal>
       </div>
 
-      <div className="grid grid-cols-4 gap-x-5 gap-y-[30px] ">
+      {/* <div className="grid grid-cols-4 gap-x-5 gap-y-[30px] ">
         {[
           16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
           16, 16, 16,
@@ -46,7 +46,7 @@ export default function ProductsCards({ activeProduct }: ProductCardProps) {
             <ProductDetailCard />
           </FadeInReveal>
         ))}
-      </div>
+      </div> */}
       <FadeInReveal className="w-[96%] md:w-[60%] mx-auto md:mt-14 hidden md:block">
         <ResponsivePagination
           total={totalPages}

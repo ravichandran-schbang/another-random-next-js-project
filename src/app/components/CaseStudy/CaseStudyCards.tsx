@@ -104,7 +104,7 @@ export default function CaseStudyCards({ data }: CaseStudyCardsProps) {
                       }
                       width={600}
                       height={400}
-                      className="w-full h-full"
+                      className="w-full h-full object-cover object-center"
                     />
                   </FadeInReveal>
                 )}
@@ -120,7 +120,7 @@ export default function CaseStudyCards({ data }: CaseStudyCardsProps) {
                       }
                       width={600}
                       height={400}
-                      className="w-full h-full"
+                      className="w-full h-full object-cover object-center"
                     />
                   </FadeInReveal>
                 )}

@@ -559,9 +559,9 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
 
             <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[20px] lg:!pb-[40px]">
                 <div className="text-left max-w-xl">
-                    <Typography variant="h2-s" className="mb-2.5">{data.title}</Typography>
+                    <Typography variant="h2-s" className="mb-2.5 text-[var(--color-grey-60)]">{data.title}</Typography>
                     <Typography variant="h2-m" className="mb-2">{data.sub_title}</Typography>
-                    <Typography variant="body-s">{data.description}</Typography>
+                    <Typography variant="body-s" className="text-[var(--color-grey-40)]">{data.description}</Typography>
                 </div>
             </div>
             <div className="hidden md:block">
@@ -593,7 +593,7 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
                                 <Typography variant="h2-m" className="text-white">{evenSlideData.title}</Typography>
                             </div>
                         </div>
-                        <div className="desc"><Typography variant="body-s" className="text-white">{evenSlideData.description}</Typography></div>
+                        <div className="desc"><Typography variant="body-s" className="text-[var(--color-grey-5)]">{evenSlideData.description}</Typography></div>
                     </div>
 
                     {/* Details Odd - uses oddSlideData */}
@@ -608,7 +608,7 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
                                 <Typography variant="h2-m" className="text-white">{oddSlideData.title}</Typography>
                             </div>
                         </div>
-                        <div className="desc"><Typography variant="body-s" className="text-white">{oddSlideData.description}</Typography></div>
+                        <div className="desc"><Typography variant="body-s" className="text-[var(--color-grey-5)]">{oddSlideData.description}</Typography></div>
                     </div>
 
                     <div className="pagination" id="pagination">

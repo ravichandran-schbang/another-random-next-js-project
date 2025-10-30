@@ -19,26 +19,34 @@ interface companyDescriptionProps {
 
 const CompanyDescription: React.FC<companyDescriptionProps> = ({ data }) => {
     return (
-        <FadeInReveal>
-            <div className="flex flex-col items-start justify-center">
-                <div className="w-full text-left">
-                    <SplitTextReveal splitType="words" stagger={0.05}>
-                        <Typography
-                            variant="h2-l"
-                            className="text-[var(--color-foreground)] mb-8"
-                            dangerouslySetInnerHTML={{ __html: "<p><i>Since 1976</i>, Dhamecha has grown alongside <i>every retailer</i> it serves. We’re <i>family-run</i>, growing and always <i>committed to you.</i></p>" }}
+        <>
+            {
+                data.title ? (
+                    <FadeInReveal>
+                        <div className="flex flex-col items-start justify-center">
+                            <div className="w-full text-left">
+                                <SplitTextReveal splitType="words" stagger={0.05}>
+                                    <Typography
+                                        variant="h2-l"
+                                        className="text-[var(--color-foreground)] mb-8"
+                                        dangerouslySetInnerHTML={{ __html: data.title || '' }}
 
-                        />
-                    </SplitTextReveal>
-                    <FadeInReveal delay={0.3}>
-                        <Button href={data.section_cta.link}
-                            title={data.section_cta.title}
-                            darkBtn={false}
-                            className=''></Button>
+                                    />
+                                </SplitTextReveal>
+                                <FadeInReveal delay={0.3}>
+                                    <Button href={data.section_cta.link}
+                                        title={data.section_cta.title}
+                                        darkBtn={false}
+                                        className=''></Button>
+                                </FadeInReveal>
+                            </div>
+                        </div>
                     </FadeInReveal>
-                </div>
-            </div>
-        </FadeInReveal>
+                ) : null
+            }
+
+        </>
+
     );
 };
 
