@@ -135,7 +135,7 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
                     </div>
 
                     {/* Swiper Container */}
-                    <div className='flex flex-col gap-5'>
+                    <div className='flex flex-col gap-5 px-[20px] md:px-0'>
                         <FadeInGroup stagger={0.2}>
                             <div className="relative">
                                 {/* Mobile Navigation Overlay - Positioned over the swiper */}
@@ -179,41 +179,43 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
                                         swiperRef.current = swiper;
                                     }}
                                     breakpoints={{
-                                        640: {
-                                            slidesPerView: 1.1,
+                                        300: {
+                                            slidesPerView: 1,
                                             spaceBetween: 20,
                                         },
-                                        768: {
-                                            slidesPerView: 1.15,
+                                        767: {
+                                            slidesPerView: 1.2,
                                             spaceBetween: 35,
+                                            slidesOffsetBefore: 30,
+                                            slidesOffsetAfter: 60,
                                         },
                                         1024: {
-                                            slidesPerView: 1.1,
+                                            slidesPerView: 1.15,
                                             spaceBetween: 40,
                                             slidesOffsetBefore: 80,
                                             slidesOffsetAfter: 60,
                                         },
                                     }}
-                                    className="w-full trade-corners-swiper"
+                                    className="w-full trade-corners-swiper "
                                 >
                                     {(data.latest_trade_events || []).map((trade) => (
                                         trade.title && trade.event_media_desktop?.url ? (
                                             <SwiperSlide key={trade.id} data-scroll>
                                                 <div className="group cursor-pointer">
                                                     <FadeInReveal>
-                                                        <div className="relative overflow-hidden flex flex-col md:flex-row items-start gap-5 md:gap-15 h-full">
-                                                            <div className="image-wrapper rounded-lg h-full w-full md:w-[60%] relative">
+                                                        <div className="relative overflow-hidden flex flex-col lg:flex-row items-start gap-5 md:gap-15 h-full">
+                                                            <div className="image-wrapper rounded-lg h-full w-full lg:w-[60%] relative">
 
                                                                 <Image
                                                                     src={trade.event_media_desktop.url}
                                                                     alt={`Slide ${trade.id}`}
-                                                                    className="w-full h-[310px] object-cover rounded-2xl transition-transform duration-300"
+                                                                    className="w-full h-[310px] lg:h-[320px] object-cover rounded-2xl transition-transform duration-300"
                                                                     height={305}
                                                                     width={400}
                                                                 />
 
                                                             </div>
-                                                            <div className='trade-info-wrapper w-[80%] pr-2.5 flex flex-col justify-between h-full gap-3.5'>
+                                                            <div className='trade-info-wrapper md:w-[80%] pr-2.5 flex flex-col justify-between h-full gap-3.5'>
 
                                                                 <Typography variant='h3' className='mb-2 text-[var(--color-violet-40)]'>{trade.title}</Typography>
                                                                 <Typography variant='body-l' className='mb-5'>{trade.date}</Typography>

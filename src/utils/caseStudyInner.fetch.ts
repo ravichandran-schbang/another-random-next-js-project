@@ -1,15 +1,21 @@
-import { notFound } from "next/navigation";
+// import { notFound } from "next/navigation";
 
 export const getCaseStudyInnerData = async (slug: string | null) => {
   try {
     if (!slug) throw new Error();
 
     const response = await fetch(process.env.BASE_API_URL + slug, {
-      cache: "no-store",
+      next: { revalidate: 30 },
+      // cache: "no-store",
       headers: {
         Authorization: `Bearer ${process.env.TOKEN}`,
       },
     });
+    if (!response.ok) {
+      console.error('Case Study API request failed with status:', response.status);
+      return null;
+    }
+
     const result = await response.json();
 
     if (result) {
@@ -19,6 +25,6 @@ export const getCaseStudyInnerData = async (slug: string | null) => {
     }
   } catch (error) {
     console.log("error :", error);
-    return notFound();
+    return null;
   }
 };

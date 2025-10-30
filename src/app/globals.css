@@ -92,6 +92,11 @@ body {
   font-family: var(--font-work-sans);
 }
 
+.word {
+  display: inline-block;
+  transition: color 0.1s;
+}
+
 /* Target your scrollable container */
 .scroll-container {
   scrollbar-width: thin;
@@ -302,6 +307,14 @@ body {
   letter-spacing: 0%;
 }
 
+.text-body-l-bold {
+  font-family: var(--font-work-sans);
+  font-size: var(--text-body-l-size);
+  font-weight: 500;
+  line-height: 160%;
+  /* letter-spacing: 0%; */
+}
+
 .text-body-m {
   font-family: var(--font-inter);
   font-size: var(--text-body-m-size);
@@ -317,7 +330,6 @@ body {
   line-height: 170%;
   letter-spacing: 0%;
 }
-
 
 .text-body-xs {
   font-family: var(--font-inter);
@@ -605,4 +617,104 @@ body {
   100% {
     background-position: 1000px 0;
   }
+}
+
+/* Gallery Image  Css*/
+
+.galleyImage_wrapper {
+  position: relative;
+}
+
+.galleyImage_wrapper:nth-child(1) {
+  padding-top: 205%;
+}
+
+.galleyImage_wrapper:nth-child(2) {
+  padding-top: 100%;
+}
+
+.galleyImage_wrapper:nth-child(3) {
+  padding-top: 50%;
+}
+
+.galleyImage_wrapper:nth-child(4) {
+  padding-top: 50%;
+}
+
+.galleyImage_wrapper:nth-child(5) {
+  padding-top: 100%;
+}
+
+.galleyImage_wrapper:nth-child(6) {
+  padding-top: 50%;
+}
+
+.galleyImage_wrapper:nth-child(7) {
+  padding-top: 50%;
+}
+
+
+.two-span-row {
+  grid-row: auto / span 2;
+}
+
+.two-span-column {
+  grid-column: auto / span 2;
+
+}
+
+/* Timeline */
+
+#timelineMobile .swiper-horizontal>.swiper-pagination-progressbar,
+.swiper-pagination-progressbar.swiper-pagination-horizontal {
+  top: 310px !important;
+  background-color: #E3D8FF !important;
+}
+
+
+#timelineMobile .swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+  background-color: #6D52AD !important;
+}
+
+#timelineMobile .swiper-slide {
+  transition: all 0.3s ease;
+}
+
+#timelineMobile .swiper-slide:not(.swiper-slide-active) {
+  transform: scale(0.95);
+  opacity: 0.7 !important;
+}
+
+/* Our values- about us page */
+#ourvalue .swiper-slide {
+  transition: all 0.3s ease;
+}
+
+#ourvalue .swiper-slide:not(.swiper-slide-active) {
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+
+#ourvalue .swiper-pagination {
+  position: relative !important;
+  margin-top: 30px !important;
+}
+
+#ourvalue .swiper-pagination-bullet {
+  width: 35px !important;
+  height: 3px !important;
+  border-radius: 20px;
+  background: #7430ac !important;
+}
+
+#ourvalue .swiper-pagination-bullet-active {
+  width: 70px !important;
+  height: 3px !important;
+  border-radius: 20px;
+  background-color: #6D52AD !important;
+}
+
+/* messager section about us page */
+.messager-text span {
+  line-height: 140% !important;
 }

@@ -225,7 +225,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                     {data.section_accordions.length > 0 && (
                         <div id="accordion-container" className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
                             {/* Left Side - Image */}
-                            <div className="relative h-[400px] lg:h-[500px] overflow-hidden rounded-lg bg-gray-100 hidden lg:block">
+                            <div className="relative h-[400px] lg:h-[500px] overflow-hidden rounded-3xl bg-gray-100 hidden lg:block">
                                 {data.section_accordions.map((item, index) => {
                                     const desktopImageUrl = getImageUrl(
                                         item?.accordion_media_desktop?.url,
@@ -291,10 +291,10 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                                 <div className={`accordion-header flex items-start justify-between`}>
                                                     <div className="flex items-start space-x-4 flex-1">
                                                         <Typography
-                                                            variant='body-l'
+                                                            variant='body-l-bold'
                                                             className={`hidden lg:flex transition-colors ${index === activeIndex
                                                                 ? 'text-[var(--color-violet-40)]'
-                                                                : 'text-[var(--color-foreground)]'
+                                                                : 'text-grey-20'
                                                                 }`}
                                                             style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}
                                                         >
@@ -305,10 +305,10 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                                             <div className={`flex items-center justify-between ${index === activeIndex ? 'mb-4 md:mb-3' : ''
                                                                 }`}>
                                                                 <Typography
-                                                                    variant='body-l'
+                                                                    variant='body-l-bold'
                                                                     className={`transition-colors ${index === activeIndex
                                                                         ? 'text-[var(--color-violet-40)] mb-2'
-                                                                        : 'text-[var(--color-foreground)]'
+                                                                        : 'text-grey-20 '
                                                                         }`}
                                                                     style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}
                                                                 >
@@ -366,7 +366,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                                                         </div>
                                                                     </div>
 
-                                                                    <Typography variant='body-m' className='text-[var(--color-grey-60)] mb-4'>
+                                                                    <Typography variant='body-m' className='!text-[var(--color-grey-40)] mb-4'>
                                                                         {item?.description}
                                                                     </Typography>
 

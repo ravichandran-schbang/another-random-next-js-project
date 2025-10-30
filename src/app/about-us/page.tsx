@@ -1,0 +1,105 @@
+import React from "react";
+import Banner from "../components/Banner";
+import { getDataBySlug } from "@/utils/page.fetch";
+import TextAnimation from "../components/AboutUs/TextAnimation";
+import PeopleCommunity from "../components/AboutUs/PeopleCommunity";
+import OurValues from "../components/AboutUs/OurValues";
+import InsightReport from "../components/AboutUs/InsightReport";
+import OurLeadership from "../components/AboutUs/OurLeadership";
+import TimelineSlider from "../components/AboutUs/Timeline";
+import CustomerFirst from "../components/AboutUs/CustomerFirst";
+import DownloadAppImage from "../components/downloadAppImage";
+import TimelineSwiperWithProgress from "../components/AboutUs/TimelineMobile";
+import Messager from "../components/AboutUs/Messager";
+import CustomerFirstMobile from "../components/AboutUs/CustomerFirstMobile";
+
+export default async function page() {
+  const data = await getDataBySlug("/page/by-slug/about-us");
+
+  const {
+    section_one,
+    section_two,
+    section_three,
+    section_four,
+    section_five,
+    section_six,
+    section_seven,
+    section_eight,
+    section_nine,
+  } = data;
+
+  return (
+    <div className=" min-h-screen ">
+      {section_one && (
+        <div className="custom-container mx-auto mt-[105px] lg:mt-[140px] pb-[40px] lg:!pb-[60px]">
+          <Banner data={section_one} centerVariantDesc="!hidden" />
+        </div>
+      )}
+
+      {section_one?.description && (
+        <div className="custom-container mx-auto !py-[40px] lg:!py-[60px]">
+          <TextAnimation data={section_one.description} />
+        </div>
+      )}
+
+      {section_two && (
+        <div className="!py-[40px] lg:!py-[60px]">
+          <TimelineSlider data={section_two} />
+
+          <div className="block md:hidden custom-container mx-auto">
+            <TimelineSwiperWithProgress data={section_two} />
+          </div>
+        </div>
+      )}
+
+      {section_three && (
+        <div className="custom-container mx-auto !py-[40px] lg:!py-[60px]">
+          <OurLeadership data={section_three} />
+        </div>
+      )}
+
+      {section_four && (
+        <div className="custom-container mx-auto !py-[40px] lg:!py-[60px]">
+          <Messager data={section_four} />
+        </div>
+      )}
+
+      {section_five && (
+        <div className="!py-[40px] lg:!py-[60px]">
+          <OurValues data={section_five} />
+        </div>
+      )}
+
+      {section_six && (
+        <div className="custom-container mx-auto !py-[40px] lg:!pt-[60px]">
+          <div className="hidden md:block">
+            <CustomerFirst data={section_six} />
+          </div>
+
+          <div className="block md:hidden">
+            <CustomerFirstMobile data={section_six} />
+          </div>
+        </div>
+      )}
+
+      {section_seven && (
+        <div className="custom-container mx-auto !py-[40px] lg:!pt-[0px]">
+          <PeopleCommunity data={section_seven} />
+        </div>
+      )}
+
+      {section_eight && (
+        <div className="custom-container mx-auto !py-[40px] lg:!py-[60px]">
+          <InsightReport data={section_eight} />
+        </div>
+      )}
+
+      {/* Download App Section */}
+      {section_nine && (
+        <div className="!pt-[40px] lg:!pt-[60px]">
+          <DownloadAppImage data={section_nine} />
+        </div>
+      )}
+    </div>
+  );
+}

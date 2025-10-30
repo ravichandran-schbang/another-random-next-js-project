@@ -39,87 +39,14 @@ interface AppInfoProps {
     data: AppInfo;
 }
 
-const section_nine = {
-    "id": 6,
-    "title": "Your gateway to better margins and faster restocks.",
-    "section_bg_media_desktop": {
-        "id": 2,
-        "documentId": "h8nbr9rssy53gab069bx516t",
-        "url": "/images/downloadBg.png",
-        "alternativeText": null,
-        "mime": "image/png",
-        "ext": ".png",
-        "isUrlSigned": false
-    },
-    "section_bg_media_mobile": {
-        "id": 2,
-        "documentId": "h8nbr9rssy53gab069bx516t",
-        "url": "https://d2zauhv9s4ytmi.cloudfront.net/dummy_image_f2c3ef6449.png",
-        "alternativeText": null,
-        "mime": "image/png",
-        "ext": ".png",
-        "isUrlSigned": false
-    },
-    "container_media_desktop": {
-        "id": 2,
-        "documentId": "h8nbr9rssy53gab069bx516t",
-        "url": "/images/hand.png",
-        "alternativeText": null,
-        "mime": "image/png",
-        "ext": ".png",
-        "isUrlSigned": false
-    },
-    "container_media_mobile": {
-        "id": 2,
-        "documentId": "h8nbr9rssy53gab069bx516t",
-        "url": "https://d2zauhv9s4ytmi.cloudfront.net/dummy_image_f2c3ef6449.png",
-        "alternativeText": null,
-        "mime": "image/png",
-        "ext": ".png",
-        "isUrlSigned": false
-    },
-    "section_icons": {
-        "id": 2,
-        "documentId": "h8nbr9rssy53gab069bx516t",
-        "url": "https://d2zauhv9s4ytmi.cloudfront.net/dummy_image_f2c3ef6449.png",
-        "alternativeText": null,
-        "mime": "image/png",
-        "ext": ".png",
-        "isUrlSigned": false
-    },
-    "section_cta": [
-        {
-            "id": 6,
-            "title": "Download on the",
-            "provider": "App Store",
-            "provider_icon": {
-                "id": 2,
-                "documentId": "h8nbr9rssy53gab069bx516t",
-                "url": "https://d2zauhv9s4ytmi.cloudfront.net/dummy_image_f2c3ef6449.png",
-                "alternativeText": null,
-                "mime": "image/png",
-                "ext": ".png",
-                "isUrlSigned": false
-            }
-        }
-    ],
-    "qr_code": {
-        "id": 2,
-        "documentId": "h8nbr9rssy53gab069bx516t",
-        "url": "/images/qrcode.png",
-        "alternativeText": null,
-        "mime": "image/png",
-        "ext": ".png",
-        "isUrlSigned": false
-    }
-}
+
 
 const DownloadAppImage: React.FC<AppInfoProps> = ({ data }) => {
     return (
         <>
             <FadeInReveal>
                 <div
-                    className='relative w-full min-h-[500px] h-full overflow-hidden'>
+                    className='relative w-full min-h-[500px] h-full overflow-hidden py-[40px] lg:py-[60px]'>
                     <div className='absolute top-0 left-0 w-full h-full -z-10'>
                         <Image
                             src={data?.section_bg_media_desktop?.url || '/images/downloadBg.png'}
@@ -209,13 +136,20 @@ const DownloadAppImage: React.FC<AppInfoProps> = ({ data }) => {
 
                     </div>
                     {/* Right Side  */}
-                    <div className='absolute bottom-0 -right-[16%] lg:right-[15%] w-auto h-auto'>
+                    <div className='absolute bottom-0 -right-[16%] lg:right-[15%] w-[310px] lg:w-auto h-auto'>
                         <Image
-                            src={section_nine.container_media_desktop.url}
+                            src={data.container_media_mobile.url}
+                            width={330}
+                            height={500}
+                            alt='Hand Image'
+                            className='block lg:hidden w-full h-full object-cover'
+                        />
+                        <Image
+                            src={data.container_media_desktop.url}
                             width={770}
                             height={500}
                             alt='Hand Image'
-                            className='w-full h-full lg:w-[770px] lg:h-[500px] object-cover'
+                            className='hidden lg:block w-full h-full lg:w-[770px] lg:h-[500px] object-cover'
                         />
                     </div>
                 </div>

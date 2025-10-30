@@ -23,7 +23,7 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
         // Search logic will be implemented later
-        console.log('Searching for:', searchValue);
+        // console.log('Searching for:', searchValue);
     };
 
     return (

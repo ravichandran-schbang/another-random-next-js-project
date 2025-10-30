@@ -21,14 +21,14 @@ export default async function page() {
         {section_two && (
           <div className="pb-[80px] md:pb-[100px]">
             <FadeInReveal>
-              <Banner data={section_two} heroBanner={false} />
+              <Banner data={section_two} heroBanner={false} roundedEdge={true} />
             </FadeInReveal>
           </div>
         )}
       </div>
 
       {section_three && (
-        <div>
+        <div >
           <FadeInReveal>
             <DownloadAppImage data={section_three} />
           </FadeInReveal>

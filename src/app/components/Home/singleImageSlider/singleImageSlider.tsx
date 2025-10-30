@@ -15,12 +15,13 @@ import { FadeInReveal } from '../../ScrollReveal';
 
 interface images {
     id: number;
-    featured_brands: Array<{
+    section_medias_mobile: Array<{
         id: number;
-        link: string | null;
-        image: {
-            url: string;
-        }
+        url: string | null;
+    }>
+    section_medias_desktop: Array<{
+        id: number;
+        url: string | null;
     }>
 }
 interface SwiperSliderProps {
@@ -40,7 +41,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
     effect = 'fade'
 }) => {
 
-    if (!data || data?.featured_brands?.length === 0) {
+    if (!data || (data?.section_medias_desktop?.length === 0 && data?.section_medias_mobile?.length === 0)) {
         return (
             <div className={`flex items-center justify-center h-64 md:h-80 lg:h-96 bg-gray-100 rounded-lg ${className}`}>
                 <p className="text-gray-500">No images to display</p>
@@ -48,75 +49,86 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
         );
     }
 
+    const renderSwiper = (images: Array<{ id: number; url: string | null }>, paginationClass: string) => (
+        <>
+            <div className='w-full mb-[15px] md:mb-[20px] lg:mb-[30px] h-[150px] md:h-[300px] lg:h-[450px] xl:h-[500px]  overflow-hidden rounded-[8px] md:rounded-3xl '>
+                <Swiper
+                    className="w-full h-full bg-transparent"
+                    spaceBetween={30}
+                    allowTouchMove={true}
+                    effect={effect}
+                    centeredSlides={false}
+                    loop={true}
+                    pagination={{
+                        el: `.${paginationClass}`,
+                        clickable: true,
+                        type: 'bullets',
+                        renderBullet: function (index, className) {
+                            return '<span data-index="' + index + '" class="' + className + '"></span>';
+                        },
+                    }}
+                    breakpoints={{
+                        640: {
+                            slidesPerView: 1,
+                            spaceBetween: 20,
+                        },
+                        768: {
+                            slidesPerView: 1,
+                            spaceBetween: 25,
+                        },
+                        1024: {
+                            slidesPerView: 1,
+                            spaceBetween: 40,
+                        },
+                    }}
+                    autoplay={autoplay ? {
+                        delay: autoplayDelay,
+                        disableOnInteraction: false,
+                    } : false}
+                    modules={[EffectFade, Autoplay, Pagination]}
+                >
+                    {images?.map((image, index) => (
+                        <SwiperSlide key={index} className='h-full'>
+                            <Image
+                                src={image?.url || 'DefaultImage.png'}
+                                alt={`Slide ${index + 1}`}
+                                fill
+                                className=" h-full w-full"
+                                priority={index === 0}
+                                sizes="" />
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+            </div>
+            <div className="flex justify-center">
+                <div className={paginationClass}></div>
+            </div>
+        </>
+    );
+
     return (
         <>
             <FadeInReveal>
                 <div className={`relative w-full flex flex-col gap-5 items-center justify-center ${className}`}>
-                    {data?.featured_brands?.length > 0 && (
-                        <>
-                            <div className='w-full overflow-hidden rounded-lg shadow-lg'>
-                                <Swiper
-                                    className="w-full h-64 md:h-80 lg:h-96"
-                                    spaceBetween={30}
-                                    allowTouchMove={true}
-                                    effect={effect}
-                                    centeredSlides={false}
-                                    loop={true}
-                                    pagination={{
-                                        el: '.promo-slider-pagination',
-                                        clickable: true,
-                                        type: 'bullets',
-                                        renderBullet: function (index, className) {
-                                            return '<span data-index="' + index + '" class="' + className + '"></span>';
-                                        },
-                                    }}
-                                    breakpoints={{
-                                        640: {
-                                            slidesPerView: 1,
-                                            spaceBetween: 20,
-                                        },
-                                        768: {
-                                            slidesPerView: 1,
-                                            spaceBetween: 25,
-                                        },
-                                        1024: {
-                                            slidesPerView: 1,
-                                            spaceBetween: 40,
-                                        },
-                                    }}
-                                    autoplay={autoplay ? {
-                                        delay: autoplayDelay,
-                                        disableOnInteraction: false,
-                                    } : false}
-                                    modules={[EffectFade, Autoplay, Pagination]}
-                                >
-                                    {data?.featured_brands?.map((image, index) => (
-                                        <SwiperSlide key={index}>
-                                            <div className={`relative w-full h-64 md:h-80 lg:h-96`}>
-                                                <Image
-                                                    src={image?.image?.url}
-                                                    alt={`Slide ${index + 1}`}
-                                                    fill
-                                                    className="object-cover"
-                                                    priority={index === 0}
-                                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw" />
-                                            </div>
-                                        </SwiperSlide>
-                                    ))}
-                                </Swiper>
-                            </div>
-                            <div className="flex justify-center">
-                                <div className="promo-slider-pagination"></div>
-                            </div>
-                        </>
+                    {/* Mobile Images - Show on screens smaller than 1024px */}
+                    {data?.section_medias_mobile?.length > 0 && (
+                        <div className="block lg:hidden w-full">
+                            {renderSwiper(data.section_medias_mobile, 'promo-slider-pagination-mobile')}
+                        </div>
                     )}
 
+                    {/* Desktop Images - Show on screens 1024px and larger */}
+                    {data?.section_medias_desktop?.length > 0 && (
+                        <div className="hidden lg:block w-full">
+                            {renderSwiper(data.section_medias_desktop, 'promo-slider-pagination-desktop')}
+                        </div>
+                    )}
 
                     {/* Custom CSS for pagination styling - specific to this component */}
                     <style jsx global>{`
                         /* Mobile-only pagination styles for PromoSlider */
                         @media (max-width: 1023px) {
-                            .promo-slider-pagination {
+                            .promo-slider-pagination-mobile {
                                 position: relative !important;
                                 bottom: auto !important;
                                 left: auto !important;
@@ -127,7 +139,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                                 align-items: center;
                             }
 
-                            .promo-slider-pagination .swiper-pagination-bullet {
+                            .promo-slider-pagination-mobile .swiper-pagination-bullet {
                                 width: 35px;
                                 height: 3.5px;
                                 background: #D0D0D0;
@@ -138,7 +150,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                                 cursor: pointer;
                             }
 
-                            .promo-slider-pagination .swiper-pagination-bullet-active {
+                            .promo-slider-pagination-mobile .swiper-pagination-bullet-active {
                                 background: #501573;
                                 width: 70px;
                                 border-radius: 4px;
@@ -147,7 +159,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
 
                         /* Desktop pagination styles for PromoSlider */
                         @media (min-width: 1024px) {
-                            .promo-slider-pagination {
+                            .promo-slider-pagination-desktop {
                                 position: relative !important;
                                 bottom: auto !important;
                                 left: auto !important;
@@ -158,7 +170,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                                 align-items: center;
                             }
 
-                            .promo-slider-pagination .swiper-pagination-bullet {
+                            .promo-slider-pagination-desktop .swiper-pagination-bullet {
                                 width: 50px;
                                 height: 5px;
                                 background: var(--color-violet-5);
@@ -169,7 +181,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                                 cursor: pointer;
                             }
 
-                            .promo-slider-pagination .swiper-pagination-bullet-active {
+                            .promo-slider-pagination-desktop .swiper-pagination-bullet-active {
                                 background:var(--color-violet-80);
                                 width: 100px;
                                 border-radius: 4px;

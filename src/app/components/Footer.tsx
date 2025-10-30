@@ -46,7 +46,7 @@ export default function Footer({ footerData }: FooterProps) {
 
     const handleSubscribe = (e: React.FormEvent) => {
         e.preventDefault();
-        console.log('Subscribe:', email);
+        // console.log('Subscribe:', email);
     };
 
     const toggleSection = (index: string | number) => {

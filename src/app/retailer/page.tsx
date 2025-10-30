@@ -40,7 +40,7 @@ export default async function Home() {
             }
 
             {
-                section_four ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px] bg-[var(--color-violet-100)]"> <Banner data={section_four} heroBanner={false} /> </div> : null
+                section_four ? <div className="w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[0px] lg:!pb-[60px] bg-[var(--color-violet-100)]"> <Banner data={section_four} heroBanner={false} /> </div> : null
             }
 
             {
@@ -48,7 +48,7 @@ export default async function Home() {
             }
 
             {
-                section_six ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_six} heroBanner={false} /></div> : null
+                section_six ? <div className=" w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_six} heroBanner={false} /></div> : null
             }
 
             {

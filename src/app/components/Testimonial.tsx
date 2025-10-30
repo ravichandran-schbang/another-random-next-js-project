@@ -201,7 +201,7 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                                                 </div>
                                                 <div className='content_wrapper'>
                                                     <div className="description">
-                                                        <Typography variant='body-xl' className='mb-5' dangerouslySetInnerHTML={{ __html: testimonial.description ?? "" }}></Typography>
+                                                        <Typography variant='body-xl' className='mb-5 text-[var(--color-grey-60)]' dangerouslySetInnerHTML={{ __html: testimonial.description ?? "" }}></Typography>
                                                     </div>
                                                     <Typography variant='body-m' className=''>{testimonial.owner_name}</Typography>
                                                     <Typography variant='body-s' className='opacity-60'>{testimonial.shop_name}</Typography>
