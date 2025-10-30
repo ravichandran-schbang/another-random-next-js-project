@@ -291,7 +291,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                                 <div className={`accordion-header flex items-start justify-between`}>
                                                     <div className="flex items-start space-x-4 flex-1">
                                                         <Typography
-                                                            variant='body-l-bold'
+                                                            variant={index === activeIndex ? 'body-l-bold' : 'body-l'}
                                                             className={`hidden lg:flex transition-colors ${index === activeIndex
                                                                 ? 'text-[var(--color-violet-40)]'
                                                                 : 'text-grey-20'
@@ -305,7 +305,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                                             <div className={`flex items-center justify-between ${index === activeIndex ? 'mb-4 md:mb-3' : ''
                                                                 }`}>
                                                                 <Typography
-                                                                    variant='body-l-bold'
+                                                                    variant={index === activeIndex ? 'body-l-bold' : 'body-l'}
                                                                     className={`transition-colors ${index === activeIndex
                                                                         ? 'text-[var(--color-violet-40)] mb-2'
                                                                         : 'text-grey-20 '
