@@ -35,7 +35,7 @@ const SupplierBenefits: React.FC<SupplierProps> = ({ data }) => {
 
                     <div className='max-w-[650px] w-full h-auto'>
                         <SplitTextReveal splitType="words" stagger={0.05}>
-                            <Typography variant='h2-s' className='uppercase'>{data?.title}</Typography>
+                            <Typography variant='h2-s' className='uppercase text-[var(--color-grey-60)]'>{data?.title}</Typography>
                         </SplitTextReveal>
                         <WordReveal stagger={0.1} duration={0.6}>
                             <Typography variant='h2-m' className='tracking-[-0.24px] md:tracking-[-0.4px]'>

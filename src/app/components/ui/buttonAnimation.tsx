@@ -30,7 +30,7 @@ const Button = ({
 
   const variantStyles = {
     transparent: `dot-animation relative border-2 border-[var(--color-violet-40)] text-[var(--color-violet-40)] bg-transparent hover:text-white`,
-    dark: `white-dot-animation border-[var(--color-violet-40)] text-white/80 bg-[var(--color-violet-40)] hover:text-[var(--color-violet-40)]`,
+    dark: `white-dot-animation border-[var(--color-violet-40)] text-white bg-[var(--color-violet-40)] hover:text-[var(--color-violet-40)]`,
   };
 
   const button = () => {

@@ -17,7 +17,7 @@
   --violet-80: #500977;
   --violet-40: #6d52ad;
   --violet-20: #b7a2d2;
-  --violet-10: #b7a2d2;
+  --violet-10: #E3D8FF;
   --violet-5: #f3edf8;
 
   --text-h1-size: 62px;
@@ -717,4 +717,14 @@ body {
 /* messager section about us page */
 .messager-text span {
   line-height: 140% !important;
+}
+
+/* Inactive slides will have 0.5 opacity */
+.trade-corners-swiper .swiper-slide:not(.swiper-slide-active) {
+  opacity: 0.3 !important;
+}
+
+/* Active slide will have full opacity */
+.trade-corners-swiper .swiper-slide-active {
+  opacity: 1;
 }

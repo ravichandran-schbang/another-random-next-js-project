@@ -212,7 +212,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                     {/* Header */}
                     <div className="mb-6 md:mb-12">
                         <SplitTextReveal splitType="words" stagger={0.05}>
-                            <Typography variant='h2-s'>{data?.title}</Typography>
+                            <Typography variant='h2-s' className='text-[var(--color-grey-60)]'>{data?.title}</Typography>
                         </SplitTextReveal>
                         <WordReveal stagger={0.1} duration={0.6}>
                             <Typography variant='h2-m' className='tracking-[-0.24px] md:tracking-[-0.4px] md:w-[50%]'>
@@ -283,8 +283,8 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                             {/* Main Content */}
                                             <div
                                                 className={`relative pb-5 transition-all ${index === activeIndex
-                                                    ? 'border-b-2 border-[var(--color-violet-10)] pb-4'
-                                                    : 'border-b-[1.5px] border-[var(--color-violet-10)]'
+                                                    ? 'border-b-2 border-[#E3D8FF] pb-4'
+                                                    : 'border-b-[2px] border-[#E3D8FF]'
                                                     }`}
                                                 style={{ transitionDuration: `${TRANSITION_DURATION}ms` }}
                                             >
@@ -381,7 +381,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
 
                                                 {/* Progress Bar - Only for active item */}
                                                 {index === activeIndex && isAutoPlay && (
-                                                    <div className="absolute bottom-[-1.5px] left-0 right-0 h-0.5 bg-[var(--color-violet-5)]">
+                                                    <div className="absolute bottom-[-1.5px] left-0 right-0 h-0.5 bg-[#E3D8FF]">
                                                         <div
                                                             id={`progressBar${index}`}
                                                             ref={index === activeIndex ? progressBarRef : null}

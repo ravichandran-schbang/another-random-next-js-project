@@ -37,7 +37,7 @@ const PromotionData: React.FC<PromotionsProps> = ({ data }) => {
             <FadeInReveal>
                 <div className="w-full h-full">
                     <div className="section_title_wrapper mb-8">
-                        <Typography variant="h2-s" className="mb-2.5">{data?.title}</Typography>
+                        <Typography variant="h2-s" className="mb-2.5 text-[var(--color-grey-60)]">{data?.title}</Typography>
                         <Typography variant="h2-m" className="">{data?.sub_title}</Typography>
                     </div>
 

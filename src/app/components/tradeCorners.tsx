@@ -135,7 +135,7 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
                     </div>
 
                     {/* Swiper Container */}
-                    <div className='flex flex-col gap-5 px-[20px] md:px-0'>
+                    <div className='flex flex-col gap-5 px-[20px] md:px-0 relative '>
                         <FadeInGroup stagger={0.2}>
                             <div className="relative">
                                 {/* Mobile Navigation Overlay - Positioned over the swiper */}
@@ -200,7 +200,7 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
                                 >
                                     {(data.latest_trade_events || []).map((trade) => (
                                         trade.title && trade.event_media_desktop?.url ? (
-                                            <SwiperSlide key={trade.id} data-scroll>
+                                            <SwiperSlide key={trade.id} data-scroll className='transition-opacity duration-300'>
                                                 <div className="group cursor-pointer">
                                                     <FadeInReveal>
                                                         <div className="relative overflow-hidden flex flex-col lg:flex-row items-start gap-5 md:gap-15 h-full">
@@ -234,6 +234,7 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
                     </div>
                 </div>
             </FadeInReveal>
+
         </>
 
     );

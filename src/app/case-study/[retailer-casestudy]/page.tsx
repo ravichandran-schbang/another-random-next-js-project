@@ -19,8 +19,8 @@ export default async function RetailerCaseStudy({ params }: PageProps) {
   const { section_two, section_four } = data;
 
   return (
-    <div className="mt-[105px] lg:mt-[130px]">
-      <div className="custom-container mx-auto !pt-[20px] lg:!pt-[40px] !pb-[20px] lg:!pb-[40px]">
+    <div className="mt-[105px] lg:mt-[125px]">
+      <div className="custom-container mx-auto !pt-[20px] lg:!pt-[15px] !pb-[20px] lg:!pb-[40px]">
         <DemartClubMmember data={data} />
       </div>
 

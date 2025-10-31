@@ -29,9 +29,9 @@ export default async function page() {
   } = data;
 
   return (
-    <div className=" min-h-screen mt-[105px] lg:mt-[135px]">
+    <div className=" min-h-screen mt-[105px] lg:mt-[125px]">
       {section_one && (
-        <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[18px] !pb-[40px] lg:!pb-[60px]">
+        <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]">
           <Banner data={section_one} centerVariantDesc="!hidden" />
         </div>
       )}

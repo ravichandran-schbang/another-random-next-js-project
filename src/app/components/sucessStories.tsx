@@ -252,7 +252,7 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data, darkBG }) => {
                     {/* Header */}
                     <div className="mb-8 md:px-0">
                         <SplitTextReveal splitType="words" stagger={0.05}>
-                            <Typography variant='h2-s' className={clsx(`mb-2 `, darkBG ? 'text-[var(--color-grey-5)]' : '')}>{data?.title || 'SUCCESS STORIES'}</Typography>
+                            <Typography variant='h2-s' className={clsx(`mb-2 `, darkBG ? '!text-[var(--color-grey-5)]' : 'text-[var(--color-grey-60)]')}>{data?.title || 'SUCCESS STORIES'}</Typography>
                         </SplitTextReveal>
 
                         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">

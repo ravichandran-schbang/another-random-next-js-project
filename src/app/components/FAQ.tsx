@@ -52,6 +52,10 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
 
     return (
         <>
+
+            <div className='mb-10'>
+                <Typography variant='h2-m'>{data.title}</Typography>
+            </div>
             <div className="accordion-grid">
                 {/* Left Column */}
                 <div className="accordion-container w-full">

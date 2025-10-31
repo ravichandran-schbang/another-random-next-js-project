@@ -49,8 +49,8 @@ export default async function page() {
     section_three
   } = data;
   return (
-    <div className="min-h-screen mt-[105px] lg:mt-[130px] overflow-hidden">
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+    <div className="min-h-screen mt-[105px] lg:mt-[125px] overflow-hidden">
+      <div className="custom-container mx-auto !pt-[18px] lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]">
         {section_one.product_categories && section_one.product_categories.length > 0 ? (
           <FadeInReveal>
             <ProductCategories data={section_one} />
