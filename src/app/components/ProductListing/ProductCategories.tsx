@@ -6,14 +6,19 @@ interface ProductCategoriesData {
   title: string;
   sub_title: string;
   product_categories: Array<{
-    category: {
-      categoryName: string;
-      imageFileName: string;
-    };
-    subCategory: Array<{
-      subcategoryName: string;
-      imageFileName: string;
-    }>
+    name: string;
+    slug: string;
+    data: {
+      category: {
+        categoryName: string;
+        imageFileName: string;
+      };
+      subCategory: Array<{
+        subcategoryName: string;
+        imageFileName: string;
+      }>
+    }
+
   }>
 }
 
@@ -31,17 +36,17 @@ const ProductCategories: React.FC<ProductCatProps> = ({ data }) => {
     data.product_categories.forEach(item => {
 
       items.push({
-        name: item.category.categoryName,
-        image: item.category.imageFileName
+        name: item.data.category.categoryName,
+        image: item.data.category.imageFileName || '/images/DefaultImage.png',
       });
 
 
-      item.subCategory.forEach(sub => {
-        items.push({
-          name: sub.subcategoryName,
-          image: sub.imageFileName
-        });
-      });
+      // item.data.subCategory.forEach(sub => {
+      //   items.push({
+      //     name: sub.subcategoryName,
+      //     image: sub.imageFileName
+      //   });
+      // });
     });
 
     return items;

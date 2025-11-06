@@ -41,13 +41,13 @@ const AccordionSection = ({ title, children, isOpen, onClick }: AccordionSection
 };
 
 export default function Footer({ footerData }: FooterProps) {
-    const [email, setEmail] = useState('');
+    // const [email, setEmail] = useState('');
     const [openSections, setOpenSections] = useState<Record<string | number, boolean>>({});
 
-    const handleSubscribe = (e: React.FormEvent) => {
-        e.preventDefault();
-        // console.log('Subscribe:', email);
-    };
+    // const handleSubscribe = (e: React.FormEvent) => {
+    //     e.preventDefault();
+    //     // console.log('Subscribe:', email);
+    // };
 
     const toggleSection = (index: string | number) => {
         setOpenSections(prev => ({
@@ -106,7 +106,7 @@ export default function Footer({ footerData }: FooterProps) {
                         </div>
 
                         {/* Subscribe Section - Visible on all screen sizes */}
-                        <div className="mb-8 md:mb-0 hidden md:block">
+                        {/* <div className="mb-8 md:mb-0 hidden md:block">
                             <Typography variant="h2-s" className="text-violet-20 mb-[15px] uppercase tracking-wider">
                                 {footerData?.subscribe_form?.title || "Subscribe"}
                             </Typography>
@@ -130,13 +130,13 @@ export default function Footer({ footerData }: FooterProps) {
                                     </svg>
                                 </button>
                             </form>
-                        </div>
+                        </div> */}
                     </div>
 
                     {/* Navigation Columns - Accordion on Mobile, Grid on Desktop */}
-                    <div className="lg:col-span-9 lg:pl-[10rem] border-t border-[var(--color-violet-40)] md:border-none pt-5 md:pb-0">
+                    <div className="lg:col-span-9 lg:pl-[1rem] border-t border-[var(--color-violet-40)] md:border-none pt-5 md:pb-0">
                         {/* Mobile Accordion View */}
-                        <div className="md:hidden">
+                        <div className="lg:hidden">
                             {footerData?.footer_menus?.map((menu, index) => (
                                 <AccordionSection
                                     key={index}
@@ -182,7 +182,7 @@ export default function Footer({ footerData }: FooterProps) {
                         </div>
 
                         {/* Desktop Grid View */}
-                        <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-5 gap-6">
+                        <div className="hidden lg:grid md:grid-cols-3 lg:grid-cols-6 gap-5">
                             {footerData?.footer_menus?.map((menu, index) => (
                                 <div key={index}>
                                     <Typography variant="body-m" className="text-white mb-4 uppercase tracking-wider">
@@ -206,7 +206,7 @@ export default function Footer({ footerData }: FooterProps) {
                 </div>
 
                 {/* Subscribe Section - Visible on all screen sizes */}
-                <div className="my-8 md:mb-0  md:hidden">
+                {/* <div className="my-8 md:mb-0  md:hidden">
                     <Typography variant="h2-s" className="text-violet-20 mb-[15px] uppercase tracking-wider">
                         {footerData?.subscribe_form?.title || "Subscribe"}
                     </Typography>
@@ -230,7 +230,7 @@ export default function Footer({ footerData }: FooterProps) {
                             </svg>
                         </button>
                     </form>
-                </div>
+                </div> */}
 
                 {/* Bottom Bar */}
                 <div className="md:mt-12 pt-5 border-t border-[var(--color-violet-40)]">
