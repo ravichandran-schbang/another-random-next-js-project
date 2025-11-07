@@ -33,7 +33,7 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
                     <div className=" flex flex-col md:flex-row items-center gap-5 justify-between">
                         <div className="content-wrapper md:w-[40%]">
                             <SplitTextReveal splitType="words" stagger={0.05}>
-                                <Typography variant='h2-s' className='mb-[10px]'>{data.title}</Typography>
+                                <Typography variant='h2-s' className='mb-[10px] text-[var(--color-grey-60)]'>{data.title}</Typography>
                             </SplitTextReveal>
                             <WordReveal stagger={0.1} duration={0.6}>
                                 <Typography variant='h2-m' className='mb-[20px]'>

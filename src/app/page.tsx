@@ -64,10 +64,10 @@ export default async function Home() {
   // }
 
   return (
-    <div className="min-h-screen mt-[105px] lg:mt-[135px]">
+    <div className="min-h-screen mt-[105px] lg:mt-[125px]">
       {/* Video Banner Section */}
       {
-        section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[18px] !pb-[40px] lg:!pb-[60px]"><VideoBanner data={section_one} heroBanner={true} /></div> : null
+        section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]"><VideoBanner data={section_one} heroBanner={true} /></div> : null
       }
 
       {/* Company Description Section */}

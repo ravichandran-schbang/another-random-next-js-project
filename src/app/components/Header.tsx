@@ -26,7 +26,7 @@ const Header = ({ navbarData }: HeaderComponentProps) => {
   return (
     <>
       {/* Fixed Header Container */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-white">
+      <div className="fixed top-0 left-0 right-0 z-100 bg-white">
         {/* Top Banner with Marquee */}
         <Marquee text={navbarData.hearder_scroll_text} />
 

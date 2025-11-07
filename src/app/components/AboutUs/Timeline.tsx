@@ -99,7 +99,7 @@ const TimelineSlider = ({ data }: { data: TimelineSliderProps }) => {
   return (
     <div
       ref={sectionRef}
-      className="min-h-screen items-center justify-center hidden lg:flex"
+      className="items-center justify-center hidden lg:flex"
     >
       <div className="w-full">
         {/* Header */}
@@ -187,25 +187,22 @@ const TimelineSlider = ({ data }: { data: TimelineSliderProps }) => {
                 <div
                   className={`
                   mx-auto mb-3 rounded-full transition-all duration-300
-                  ${
-                    index <= currentIndex
+                  ${index <= currentIndex
                       ? "w-4 h-4 bg-[#E3D8FF] border-4 border-[#6D52AD]"
                       : "w-3 h-3 bg-[#E3D8FF]"
-                  }
+                    }
                 `}
                 />
                 <Typography
                   variant="body-s"
-                  className={`transition-colors duration-300 font-semibold font-inter ${
-                    index === currentIndex ? "text-[#6D52AD]" : "text-[#E3D8FF]"
-                  }`}
+                  className={`transition-colors duration-300 font-semibold font-inter ${index === currentIndex ? "text-[#6D52AD]" : "text-[#E3D8FF]"
+                    }`}
                 >
                   {item.tilte}
                 </Typography>
                 <div
-                  className={`text-xs max-w-[100px] leading-tight transition-colors duration-300 h-6 ${
-                    index === currentIndex ? "text-grey-60" : "text-[#E3D8FF]"
-                  }`}
+                  className={`text-xs max-w-[100px] leading-tight transition-colors duration-300 h-6 ${index === currentIndex ? "text-grey-60" : "text-[#E3D8FF]"
+                    }`}
                 >
                   {item.sub_title}
                 </div>

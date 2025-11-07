@@ -46,7 +46,7 @@ export default function OurLeadership({ data }: { data: OurLeadershipProps }) {
           alt={section_media_desktop?.alternativeText || "Our Leadership Team"}
           width={1200}
           height={554}
-          className="w-full h-[554px] rounded-tl-3xl rounded-tr-3xl md:rounded-lg object-cover hidden md:block"
+          className="w-full h-[554px] rounded-tl-3xl rounded-tr-3xl md:rounded-lg object-top object-cover hidden md:block"
         />
 
         <Image
@@ -66,7 +66,7 @@ export default function OurLeadership({ data }: { data: OurLeadershipProps }) {
             </Typography>
           </div>
         )}
-        
+
         {section_texts[1]?.text && (
           <div>
             <Typography variant="body-l" className="text-grey-60 ">
