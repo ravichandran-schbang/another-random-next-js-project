@@ -10,9 +10,22 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import { EffectFade, Autoplay, Pagination } from 'swiper/modules';
+import { FadeInReveal } from '../../ScrollReveal';
 
+
+interface images {
+    id: number;
+    section_medias_mobile: Array<{
+        id: number;
+        url: string | null;
+    }>
+    section_medias_desktop: Array<{
+        id: number;
+        url: string | null;
+    }>
+}
 interface SwiperSliderProps {
-    images?: string[];
+    data: images;
     autoplay?: boolean;
     autoplayDelay?: number;
     showPagination?: boolean;
@@ -20,23 +33,15 @@ interface SwiperSliderProps {
     effect?: string;
 }
 
-const defaultSliderImages = [
-    "/slide1.png",
-    "/slide2.png",
-    "/slide3.png",
-    "/slide4.png"
-];
-
 const SingleImageSlider: React.FC<SwiperSliderProps> = ({
-    images = defaultSliderImages,
+    data,
     autoplay = true,
     autoplayDelay = 3000,
-    showPagination = true,
     className = '',
     effect = 'fade'
 }) => {
 
-    if (!images || images.length === 0) {
+    if (!data || (data?.section_medias_desktop?.length === 0 && data?.section_medias_mobile?.length === 0)) {
         return (
             <div className={`flex items-center justify-center h-64 md:h-80 lg:h-96 bg-gray-100 rounded-lg ${className}`}>
                 <p className="text-gray-500">No images to display</p>
@@ -44,22 +49,22 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
         );
     }
 
-    return (
-        <div className={`relative w-full flex flex-col gap-5 items-center justify-center ${className}`}>
-            <div className='w-full overflow-hidden rounded-lg shadow-lg'>
+    const renderSwiper = (images: Array<{ id: number; url: string | null }>, paginationClass: string) => (
+        <>
+            <div className='w-full mb-[15px] md:mb-[20px] lg:mb-[30px] h-[150px] md:h-[300px] lg:h-[450px] xl:h-[500px]  overflow-hidden rounded-[8px] md:rounded-3xl '>
                 <Swiper
-                    className="w-full h-64 md:h-80 lg:h-96"
+                    className="w-full h-full bg-transparent"
                     spaceBetween={30}
                     allowTouchMove={true}
                     effect={effect}
                     centeredSlides={false}
                     loop={true}
                     pagination={{
-                        el: '.promo-slider-pagination',
+                        el: `.${paginationClass}`,
                         clickable: true,
                         type: 'bullets',
                         renderBullet: function (index, className) {
-                            return `<span class="${className}"><i></i><b></b></span>`;
+                            return '<span data-index="' + index + '" class="' + className + '"></span>';
                         },
                     }}
                     breakpoints={{
@@ -82,89 +87,111 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                     } : false}
                     modules={[EffectFade, Autoplay, Pagination]}
                 >
-                    {images.map((image, index) => (
-                        <SwiperSlide key={index}>
-                            <div className={`relative w-full h-64 md:h-80 lg:h-96`}>
-                                <Image
-                                    src={image}
-                                    alt={`Slide ${index + 1}`}
-                                    fill
-                                    className="object-cover"
-                                    priority={index === 0}
-                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
-                                />
-                            </div>
+                    {images?.map((image, index) => (
+                        <SwiperSlide key={index} className='h-full'>
+                            <Image
+                                src={image?.url || 'DefaultImage.png'}
+                                alt={`Slide ${index + 1}`}
+                                fill
+                                className=" h-full w-full"
+                                priority={index === 0}
+                                sizes="" />
                         </SwiperSlide>
                     ))}
                 </Swiper>
             </div>
             <div className="flex justify-center">
-                <div className="promo-slider-pagination"></div>
+                <div className={paginationClass}></div>
             </div>
+        </>
+    );
 
-            {/* Custom CSS for pagination styling - specific to this component */}
-            <style jsx global>{`
-                /* Mobile-only pagination styles for PromoSlider */
-                @media (max-width: 1023px) {
-                    .promo-slider-pagination {
-                        position: relative !important;
-                        bottom: auto !important;
-                        left: auto !important;
-                        transform: none !important;
-                        display: flex;
-                        gap: 8px;
-                        justify-content: center;
-                        align-items: center;
-                    }
+    return (
+        <>
+            <FadeInReveal>
+                <div className={`relative w-full flex flex-col gap-5 items-center justify-center ${className}`}>
+                    {/* Mobile Images - Show on screens smaller than 1024px */}
+                    {data?.section_medias_mobile?.length > 0 && (
+                        <div className="block lg:hidden w-full">
+                            {renderSwiper(data.section_medias_mobile, 'promo-slider-pagination-mobile')}
+                        </div>
+                    )}
 
-                    .promo-slider-pagination .swiper-pagination-bullet {
-                        width: 35px;
-                        height: 3.5px;
-                        background: #D0D0D0;
-                        opacity: 1;
-                        margin: 0 !important;
-                        border-radius: 8px;
-                        transition: all 0.3s ease;
-                    }
+                    {/* Desktop Images - Show on screens 1024px and larger */}
+                    {data?.section_medias_desktop?.length > 0 && (
+                        <div className="hidden lg:block w-full">
+                            {renderSwiper(data.section_medias_desktop, 'promo-slider-pagination-desktop')}
+                        </div>
+                    )}
 
-                    .promo-slider-pagination .swiper-pagination-bullet-active {
-                        background: #501573;
-                        width: 70px;
-                        border-radius: 4px;
-                    }
-                }
+                    {/* Custom CSS for pagination styling - specific to this component */}
+                    <style jsx global>{`
+                        /* Mobile-only pagination styles for PromoSlider */
+                        @media (max-width: 1023px) {
+                            .promo-slider-pagination-mobile {
+                                position: relative !important;
+                                bottom: auto !important;
+                                left: auto !important;
+                                transform: none !important;
+                                display: flex;
+                                gap: 8px;
+                                justify-content: center;
+                                align-items: center;
+                            }
 
-                /* Hide pagination on desktop for PromoSlider only */
-                @media (min-width: 1024px) {
-                    .promo-slider-pagination {
-                        position: relative !important;
-                        bottom: auto !important;
-                        left: auto !important;
-                        transform: none !important;
-                        display: flex;
-                        gap: 8px;
-                        justify-content: center;
-                        align-items: center;
-                    }
+                            .promo-slider-pagination-mobile .swiper-pagination-bullet {
+                                width: 35px;
+                                height: 3.5px;
+                                background: #D0D0D0;
+                                opacity: 1;
+                                margin: 0 !important;
+                                border-radius: 8px;
+                                transition: all 0.3s ease;
+                                cursor: pointer;
+                            }
 
-                    .promo-slider-pagination .swiper-pagination-bullet {
-                        width: 50px;
-                        height: 5px;
-                        background: var(--color-violet-5);
-                        opacity: 1;
-                        margin: 0 !important;
-                        border-radius: 8px;
-                        transition: all 0.3s ease;
-                    }
+                            .promo-slider-pagination-mobile .swiper-pagination-bullet-active {
+                                background: #501573;
+                                width: 70px;
+                                border-radius: 4px;
+                            }
+                        }
 
-                    .promo-slider-pagination .swiper-pagination-bullet-active {
-                        background:var(--color-violet-40);
-                        width: 100px;
-                        border-radius: 4px;
-                    }
-                }
-            `}</style>
-        </div>
+                        /* Desktop pagination styles for PromoSlider */
+                        @media (min-width: 1024px) {
+                            .promo-slider-pagination-desktop {
+                                position: relative !important;
+                                bottom: auto !important;
+                                left: auto !important;
+                                transform: none !important;
+                                display: flex;
+                                gap: 8px;
+                                justify-content: center;
+                                align-items: center;
+                            }
+
+                            .promo-slider-pagination-desktop .swiper-pagination-bullet {
+                                width: 50px;
+                                height: 5px;
+                                background: var(--color-violet-5);
+                                opacity: 1;
+                                margin: 0 !important;
+                                border-radius: 8px;
+                                transition: all 0.3s ease;
+                                cursor: pointer;
+                            }
+
+                            .promo-slider-pagination-desktop .swiper-pagination-bullet-active {
+                                background:var(--color-violet-80);
+                                width: 100px;
+                                border-radius: 4px;
+                            }
+                        }
+                    `}</style>
+                </div>
+            </FadeInReveal>
+        </>
+
     );
 };
 

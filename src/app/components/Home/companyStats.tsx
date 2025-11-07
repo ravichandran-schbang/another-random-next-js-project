@@ -1,87 +1,80 @@
 "use client";
 
-import React, { useState, useEffect, useRef, use } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 
-const CompanyStats = () => {
+interface companyStats {
+    id: number;
+    section_cards: Array<{
+        id: number;
+        title: string;
+        description: string;
+    }>
+}
+
+interface statsProps {
+    data: companyStats;
+}
+
+// Helper function to extract numeric value from title string
+const extractNumericValue = (title: string): number => {
+    const numericOnly = title.replace(/[^\d]/g, '');
+    return parseInt(numericOnly, 10) || 0;
+};
+
+// Helper function to parse prefix and suffix from title string
+const parseValueParts = (title: string) => {
+    const prefixMatch = title.match(/^[^\d]*/);
+    const suffixMatch = title.match(/[^\d]*$/);
+
+    return {
+        prefix: prefixMatch ? prefixMatch[0] : '',
+        suffix: suffixMatch ? suffixMatch[0] : '',
+        numericValue: extractNumericValue(title)
+    };
+};
+
+const CompanyStats: React.FC<statsProps> = ({ data }) => {
     const [isVisible, setIsVisible] = useState(false);
-    const [animatedValues, setAnimatedValues] = useState([0, 0, 0, 0]);
+    const [animatedValues, setAnimatedValues] = useState<number[]>([]);
     const sectionRef = useRef<HTMLDivElement>(null);
+    const animationFrameIds = useRef<number[]>([]);
 
-    const stats = [
-        {
-            value: "~50",
-            numericValue: 50,
-            label: "Years In Wholesale",
-            prefix: "~",
-            suffix: "",
-        },
-        {
-            value: "18K+",
-            numericValue: 18,
-            label: "Active Retailer Customers",
-            prefix: "",
-            suffix: "K+",
-        },
-        {
-            value: "15K+",
-            numericValue: 15,
-            label: "Products Across Categories",
-            prefix: "",
-            suffix: "K+",
-        },
-        {
-            value: "13",
-            numericValue: 13,
-            label: "Wholesale Depots Across the UK",
-            prefix: "",
-            suffix: "",
-        },
-    ];
+    const stats = useMemo(() => {
+        if (!data?.section_cards) return [];
 
-    // Intersection Observer to trigger animation when in viewport
+        return data.section_cards.map(card => {
+            const { prefix, suffix, numericValue } = parseValueParts(card.title);
+
+            return {
+                id: card.id,
+                displayValue: card.title,
+                numericValue: numericValue,
+                label: card.description,
+                prefix: prefix,
+                suffix: suffix,
+            };
+        });
+    }, [data]);
+
     useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting && !isVisible) {
-                    setIsVisible(true);
-                }
-            },
-            {
-                threshold: 0.3, // Trigger when 30% of the component is visible
-            }
-        );
+        setAnimatedValues(new Array(stats.length).fill(0));
+        animationFrameIds.current = new Array(stats.length).fill(0);
+    }, [stats.length]);
 
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
-        }
-
-        return () => {
-            if (sectionRef.current) {
-                observer.unobserve(sectionRef.current);
-            }
-        };
-    }, [isVisible]);
-
-    // Animate numbers when component becomes visible
-    useEffect(() => {
-        if (isVisible) {
-            stats.forEach((stat, index) => {
-                animateNumber(stat.numericValue, index);
-            });
-        }
-    }, [isVisible]);
-
-    const animateNumber = (targetValue: number, index: number) => {
-        const duration = 2000; // 2 seconds
+    const animateNumber = useCallback((targetValue: number, index: number) => {
+        const duration = 2000;
         const startTime = Date.now();
         const startValue = 0;
+
+        if (animationFrameIds.current[index]) {
+            cancelAnimationFrame(animationFrameIds.current[index]);
+        }
 
         const updateValue = () => {
             const currentTime = Date.now();
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
 
-            // Easing function (ease-out)
             const easeOut = 1 - Math.pow(1 - progress, 3);
             const currentValue = Math.floor(startValue + (targetValue - startValue) * easeOut);
 
@@ -92,23 +85,80 @@ const CompanyStats = () => {
             });
 
             if (progress < 1) {
-                requestAnimationFrame(updateValue);
+                animationFrameIds.current[index] = requestAnimationFrame(updateValue);
+            } else {
+                animationFrameIds.current[index] = 0;
             }
         };
 
-        requestAnimationFrame(updateValue);
-    };
+        animationFrameIds.current[index] = requestAnimationFrame(updateValue);
+    }, []);
+
+    // Intersection Observer to trigger animation when in viewport
+    useEffect(() => {
+        const currentElement = sectionRef.current;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting && !isVisible) {
+                    setIsVisible(true);
+                }
+            },
+            {
+                threshold: 0.3,
+            }
+        );
+
+        if (currentElement) {
+            observer.observe(currentElement);
+        }
+
+        return () => {
+            if (currentElement) {
+                observer.unobserve(currentElement);
+            }
+        };
+    }, [isVisible]);
+
+    // Animate numbers when component becomes visible
+    useEffect(() => {
+        if (isVisible && stats.length > 0) {
+            stats.forEach((stat, index) => {
+                animateNumber(stat.numericValue, index);
+            });
+        }
+
+        return () => {
+            animationFrameIds.current.forEach(id => {
+                if (id) cancelAnimationFrame(id);
+            });
+            animationFrameIds.current = new Array(stats.length).fill(0);
+        };
+    }, [isVisible, stats, animateNumber]);
+
+    // Return null or loading state if no data
+    if (!data || !data.section_cards || data.section_cards.length === 0) {
+        return (
+            <section className="w-full">
+                <div className="text-center text-gray-500">No stats available</div>
+            </section>
+        );
+    }
 
     return (
         <section ref={sectionRef} className="w-full">
-            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-20">
+            <div className={`grid gap-8 lg:gap-20 ${stats.length === 1 ? 'grid-cols-1' :
+                stats.length === 2 ? 'grid-cols-2' :
+                    stats.length === 3 ? 'grid-cols-1 md:grid-cols-3' :
+                        'grid-cols-2 md:grid-cols-2 lg:grid-cols-4'
+                }`}>
                 {stats.map((stat, index) => (
                     <div
-                        key={index}
+                        key={stat.id}
                         className="text-left space-y-2"
                     >
                         <div className="text-stat-number text-[var(--color-violet-40)] mb-2">
-                            {stat.prefix}{animatedValues[index]}{stat.suffix}
+                            {stat.prefix}{animatedValues[index] || 0}{stat.suffix}
                         </div>
                         <div className="text-[var(--color-grey-60)] text-stat-label md:w-[85%]">
                             {stat.label}

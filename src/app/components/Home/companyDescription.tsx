@@ -1,23 +1,52 @@
-import React from 'react';
+
 import Typography from '@/app/components/typography';
+import { SplitTextReveal, FadeInReveal } from '../ScrollReveal';
+import Button from "../ui/buttonAnimation";
 
-const CompanyDescription = () => {
+interface companyDescription {
+    id: number;
+    title: string | null;
+    section_cta: {
+        id: number;
+        title: string;
+        link: string | null;
+    }
+}
+
+interface companyDescriptionProps {
+    data: companyDescription;
+}
+
+const CompanyDescription: React.FC<companyDescriptionProps> = ({ data }) => {
     return (
-        <div className="flex flex-col items-start justify-center">
-            <div className="w-full text-left">
-                <Typography
-                    variant="h1"
-                    className="text-[var(--color-foreground)] mb-8"
-                    dangerouslySetInnerHTML={{
-                        __html: `<i class="text-[var(--color-violet-40)]">Since 1976</i>, Dhamecha has grown alongside <i class="text-[var(--color-violet-40)]">every retailer</i> it serves. We’re <i class="text-[var(--color-violet-40)]">family-run</i>, growing and always <i class="text-[var(--color-violet-40)]">committed to you</i>.`
-                    }}
-                />
+        <>
+            {
+                data.title ? (
+                    <FadeInReveal>
+                        <div className="flex flex-col items-start justify-center">
+                            <div className="w-full text-left">
+                                <SplitTextReveal splitType="words" stagger={0.05}>
+                                    <Typography
+                                        variant="h2-l"
+                                        className="text-[var(--color-foreground)] mb-8"
+                                        dangerouslySetInnerHTML={{ __html: data.title || '' }}
 
-                <button className="inline-flex items-center px-6 py-3 border border-purple-300 text-purple-600 rounded-full hover:bg-purple-50 transition-colors duration-200 font-medium text-sm uppercase tracking-wider">
-                    WHO WE ARE
-                </button>
-            </div>
-        </div>
+                                    />
+                                </SplitTextReveal>
+                                <FadeInReveal delay={0.3}>
+                                    <Button href={data.section_cta.link}
+                                        title={data.section_cta.title}
+                                        darkBtn={false}
+                                        className=''></Button>
+                                </FadeInReveal>
+                            </div>
+                        </div>
+                    </FadeInReveal>
+                ) : null
+            }
+
+        </>
+
     );
 };
 

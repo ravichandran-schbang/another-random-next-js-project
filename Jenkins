@@ -1,0 +1,130 @@
+pipeline {
+    agent any
+
+    environment {
+        REMOTE_USER       = 'ubuntu'
+        REMOTE_HOST       = '13.204.185.163'
+        GITHUB_TOKEN_ID   = 'cicd-token'
+        REPO_DIR          = '/home/ubuntu/dhamecha-fe'
+        BRANCH            = 'staging'
+
+        SNS_TOPIC_ARN     = 'arn:aws:sns:ap-south-1:713769308151:jenkins-deploy'
+        AWS_REGION        = 'ap-south-1'
+
+        PROJECT_NAME      = 'dhamecha-fe-staging'
+        STAGING_URL       = 'https://dhamecha.letschbang.com/'
+        JENKINS_JOB_URL   = 'https://jenkins.schbang.in/job/dhamech-staging/'
+    }
+
+    triggers {
+        githubPush()
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                script {
+                    currentStage = "Checkout"
+                    withCredentials([string(credentialsId: "${GITHUB_TOKEN_ID}", variable: 'GITHUB_TOKEN')]) {
+                        // Run checkout securely on remote host
+                        sh """
+                            ssh ${REMOTE_USER}@${REMOTE_HOST} '
+                                cd ${REPO_DIR} &&
+                                git log -1 &&
+                                git pull https://'$GITHUB_TOKEN'@github.com/letsSchbang/dhamecha-fe.git ${BRANCH}
+                            '
+                        """
+                    }
+                }
+            }
+        }
+
+        stage('Build') {
+            steps {
+                script {
+                    currentStage = "Build"
+                    def result = sh(
+                        script: """
+                            ssh ${REMOTE_USER}@${REMOTE_HOST} '
+                                cd ${REPO_DIR} &&
+                                source ~/.nvm/nvm.sh &&
+                                npm ci &&
+                                npm run build
+                            '
+                        """,
+                        returnStatus: true
+                    )
+                    if (result != 0) {
+                        error "npm build failed"
+                    }
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                script {
+                    currentStage = "Deploy"
+                    sh """
+                        ssh ${REMOTE_USER}@${REMOTE_HOST} '
+                            source ~/.nvm/nvm.sh &&
+                            pm2 restart 0 &&
+                            pm2 ls
+                        '
+                    """
+                }
+            }
+        }
+
+        stage('Git-Log') {
+            steps {
+                script {
+                    currentStage = "Git-Log"
+                    sh """
+                        ssh ${REMOTE_USER}@${REMOTE_HOST} '
+                            cd ${REPO_DIR} &&
+                            git log -1
+                        '
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+
+        success {
+            echo "✅ ${PROJECT_NAME} deployment succeeded — sending SNS notification"
+            withAWS(credentials: 'sns-user', region: "${AWS_REGION}") {
+                snsPublish(
+                    topicArn: "${SNS_TOPIC_ARN}",
+                    subject: "✅ ${PROJECT_NAME} Deployment Successful",
+                    message: """✅ ${PROJECT_NAME} has been deployed successfully.
+
+Environment URL: ${STAGING_URL}
+Branch: ${BRANCH}
+"""
+                )
+            }
+        }
+
+        failure {
+            echo "❌ ${PROJECT_NAME} deployment failed — sending SNS alert"
+            script {
+                def failedStage = currentStage ?: "Unknown Stage"
+                withAWS(credentials: 'sns-user', region: "${AWS_REGION}") {
+                    snsPublish(
+                        topicArn: "${SNS_TOPIC_ARN}",
+                        subject: "❌ ${PROJECT_NAME} Deployment Failed at ${failedStage}",
+                        message: """❌ ${PROJECT_NAME} pipeline failed at stage '${failedStage}'.
+
+Check Jenkins logs:
+${JENKINS_JOB_URL}
+"""
+                    )
+                }
+            }
+        }
+    }
+}

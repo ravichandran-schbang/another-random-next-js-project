@@ -1,65 +1,123 @@
-import Image from "next/image";
-import VideoBanner from "@/app/components/Home/Banner";
+import VideoBanner from "@/app/components/Banner";
 import CompanyDescription from "@/app/components/Home/companyDescription";
 import CompanyStats from "@/app/components/Home/companyStats";
-import DownloadAppImage from "@/app/components/Home/downloadAppImage";
+import DownloadAppImage from "@/app/components/downloadAppImage";
 import SingleImageSlider from "@/app/components/Home/singleImageSlider/singleImageSlider";
-import SuccesStories from "@/app/components/Home/sucessStories";
+import SuccesStories from "@/app/components/sucessStories";
 import StoreLocator from "@/app/components/Home/storeLocator";
 import LatestDeals from "@/app/components/Home/latestDeals";
-import TradeCorners from "@/app/components/Home/tradeCorners";
-import WholeSalesPartners from "@/app/components/Home/wholeSalePartners"
+import TradeCorners from "@/app/components/tradeCorners";
+import WholeSalesPartners from "@/app/components/wholeSalePartners";
+import { FadeInReveal } from "./components/ScrollReveal";
+import { getDataBySlug } from "@/utils/page.fetch";
+import ImageGallery from "./components/Home/imageGallery";
 
-export default function Home() {
+export default async function Home() {
+  const data = await getDataBySlug('/page/by-slug/home');
+
+  const {
+    section_one,
+    section_two,
+    section_three,
+    section_four,
+    section_five,
+    section_six,
+    section_seven,
+    section_eight,
+    section_nine,
+  } = data;
+
+
+
+  // const singleSliderData = {
+  //   "id": 25,
+  //   'featured_brands': [
+  //     {
+  //       'id': 1,
+  //       'link': '#',
+  //       'image': {
+  //         'url': '/slide1.png'
+  //       }
+  //     },
+  //     {
+  //       'id': 2,
+  //       'link': '#',
+  //       'image': {
+  //         'url': '/slide2.png'
+  //       }
+  //     },
+  //     {
+  //       'id': 3,
+  //       'link': '#',
+  //       'image': {
+  //         'url': '/slide3.png'
+  //       }
+  //     },
+  //     {
+  //       'id': 4,
+  //       'link': '#',
+  //       'image': {
+  //         'url': '/slide4.png'
+  //       }
+  //     },
+  //   ]
+  // }
+
   return (
-    <div className="min-h-screen mt-[105px] lg:mt-[120px]">
-      <div className="w-full px-[20px] md:px-[40px] mx-auto !pt-[20px] !pb-[40px] !lg:pb-[60px]">
-        {/* Video Banner Section */}
-        <VideoBanner />
-      </div>
+    <div className="min-h-screen mt-[105px] lg:mt-[125px]">
+      {/* Video Banner Section */}
+      {
+        section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]"><VideoBanner data={section_one} heroBanner={true} /></div> : null
+      }
 
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-        {/* Company Description Section */}
-        <CompanyDescription />
-      </div>
+      {/* Company Description Section */}
+      {
+        section_two ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><CompanyDescription data={section_two} /></div> : null
+      }
 
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-        {/* Company Statistics Section */}
-        <CompanyStats />
-      </div>
+      {/* Company Stats Section */}
+      {
+        (section_two.section_cards && section_two.section_cards.length > 0) ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><FadeInReveal><CompanyStats data={section_two} /></FadeInReveal></div> : null
+      }
 
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-        {/* Single Image Slider Section */}
-        <SingleImageSlider />
-      </div>
+      {/* Single Image Slider Section */}
+      {
+        (section_two.section_medias_desktop && section_two.section_medias_desktop.length > 0) ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><SingleImageSlider data={section_two} /></div> : null
+      }
 
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-        <WholeSalesPartners />
-      </div>
+      {/* Whole Sales Partners Section */}
+      {
+        section_three ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><FadeInReveal><WholeSalesPartners data={section_three} /></FadeInReveal></div> : null
+      }
 
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-        {/* Success Stories Section */}
-        <SuccesStories />
-      </div>
+      {/* Success Stories Section */}
+      {
+        section_four ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><SuccesStories data={section_four} /></div> : null
+      }
 
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-        <LatestDeals />
-      </div>
+      {/* Latest deals Section  */}
+      {
+        (section_five.latest_deals && section_five.latest_deals.length > 0) ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><LatestDeals data={section_five} /></div> : null
+      }
 
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-        <TradeCorners />
-      </div>
+      {/* Trade Corners Section */}
+      {
+        section_six ? <div className="!pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><TradeCorners data={section_six} /></div> : null
+      }
 
-      <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-        <StoreLocator />
-      </div>
+      {/* Store Locator Section */}
+      {
+        section_seven ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><StoreLocator data={section_seven} /></div> : null
+      }
 
-      <div className=" !pt-[40px] lg:!pt-[60px]">
-        {/* Download App Section */}
-        <DownloadAppImage />
-      </div>
+      {
+        section_eight ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><ImageGallery data={section_eight} /></div> : null
+      }
 
-
+      {/* Download App Section */}
+      {
+        section_nine ? <div className=" !pt-[40px] lg:!pt-[60px]"><DownloadAppImage data={section_nine} /></div> : null
+      }
     </div>
   );
 }

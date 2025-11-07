@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { Work_Sans, PT_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/app/components/Header";
-import Footer from "@/app/components/Footer"
+import Footer from "@/app/components/Footer";
+import { GSAPProvider } from "@/app/contexts/GSAPContext";
+import SmoothScroll from '@/app//components/SmoothScroll';
+// import ToastWrapper from "./components/ToastWrapper";
+import { getHeaderFooterData } from '@/utils/headerFooter.fetch';
+import PageLoader from "./components/PageLoader";
+import { Suspense } from 'react';
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -13,6 +19,7 @@ const ptSerif = PT_Serif({
   variable: "--font-pt-serif",
   subsets: ["latin"],
   weight: ["400", "700"],
+  style: ["normal", "italic"]
 });
 
 const inter = Inter({
@@ -25,19 +32,34 @@ export const metadata: Metadata = {
   description: "",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  const data = await getHeaderFooterData();
+
   return (
     <html lang="en">
       <body
         className={`${workSans.variable} ${ptSerif.variable} ${inter.variable} antialiased min-h-screen`}
       >
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <Suspense fallback={null}>
+          <PageLoader />
+        </Suspense>
+        <GSAPProvider>
+          <SmoothScroll>
+            {/* <ToastWrapper /> */}
+            {
+              data?.header && <Header navbarData={data.header} />
+            }
+            <main>{children}</main>
+            {
+              data?.footer && <Footer footerData={data.footer} />
+            }
+          </SmoothScroll>
+        </GSAPProvider>
       </body>
     </html>
   );
