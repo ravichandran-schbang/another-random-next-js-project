@@ -5,48 +5,15 @@ import SingleImageSlider from "../components/Home/singleImageSlider/singleImageS
 import LatestDeals from "@/app/components/Home/latestDeals";
 import ProductBestseller from "../components/ProductListing/ProductBestseller";
 import { getDataBySlug } from "@/utils/page.fetch";
-
-
-const singleSliderData = {
-  id: 25,
-  featured_brands: [
-    {
-      id: 1,
-      link: "#",
-      image: {
-        url: "/slide1.png",
-      },
-    },
-    {
-      id: 2,
-      link: "#",
-      image: {
-        url: "/slide2.png",
-      },
-    },
-    {
-      id: 3,
-      link: "#",
-      image: {
-        url: "/slide3.png",
-      },
-    },
-    {
-      id: 4,
-      link: "#",
-      image: {
-        url: "/slide4.png",
-      },
-    },
-  ],
-};
+import DownloadAppImage from "../components/downloadAppImage";
 
 export default async function page() {
   const data = await getDataBySlug('/page/by-slug/products');
   const {
     section_one,
     section_two,
-    section_three
+    section_three,
+    section_four
   } = data;
   return (
     <div className="min-h-screen mt-[105px] lg:mt-[125px] overflow-hidden">
@@ -58,8 +25,8 @@ export default async function page() {
         ) : null}
 
       </div>
-      {singleSliderData.featured_brands &&
-        singleSliderData.featured_brands.length > 0 ? (
+      {section_one.section_medias_desktop.length > 0 &&
+        section_one.section_medias_mobile.length > 0 ? (
         <div className="custom-container mx-auto mb-[80px]">
           <SingleImageSlider data={section_one} />
         </div>
@@ -78,6 +45,12 @@ export default async function page() {
       )
         : null
       }
+
+      {section_four ? (
+        <div className="!pt-[40px] lg:!pt-[60px]">
+          <DownloadAppImage data={section_four} />
+        </div>
+      ) : null}
 
     </div>
   );
