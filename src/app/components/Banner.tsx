@@ -1,78 +1,38 @@
 "use client";
 
-import React, { RefObject, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import Image from "next/image";
+import clsx from "clsx";
 
-// Single comprehensive interface
-interface BannerData {
-    id: number;
-    title: string;
-    sub_title: string;
-    description: string;
-    variant: string;
-    background_type: string;
-    section_logo?: {
-        url: string;
-    };
-    section_cta?: {
-        title: string;
-        link: string;
-    };
-    section_media_desktop: {
-        url: string;
-        alternativeText: string | null;
-        mime: string;
-    };
-    section_media_mobile: {
-        url: string;
-        alternativeText: string | null;
-        mime: string;
-    };
-    section_pointers?: Array<{
-        id: number;
-        text: string;
-    }>;
-    list_icon?: {
-        url: string;
-        alternativeText: string | null;
-        mime: string;
-    };
-}
+// Import types
+import type {
+    BannerProps,
+    CenterVariantProps,
+    RightVariantProps,
+    MediaFile,
+} from "@/types/Banner.type";
 
-interface BannerProps {
-    data: BannerData;
-    heroBanner?: boolean;
-    roundedEdge?: boolean;
-    className?: string;
-    mainClassName?: string;
-    centerVariantDesc?: string
-}
-
+// Import components
 import Typography from "@/app/components/typography";
 import { FadeInReveal, LineReveal, WordReveal } from "./ScrollReveal";
 import Button from "./ui/buttonAnimation";
-import clsx from "clsx";
 
-const RenderCenterVariant = ({
+
+const RenderCenterVariant: React.FC<CenterVariantProps> = ({
     data,
     buttonRef,
     heroBanner,
-    centerVariantDesc
-}: {
-    data: BannerData;
-    buttonRef: RefObject<HTMLDivElement | null>;
-    heroBanner?: boolean;
-    centerVariantDesc?: string;
+    centerVariantDesc,
 }) => {
     return (
-        <div className={`relative z-10 flex flex-col items-center justify-center h-full px-10 sm:px-10 lg:px-8`}>
+        <div className="relative z-10 flex flex-col items-center justify-center h-full px-10 sm:px-10 lg:px-8">
             <div className="text-center max-w-4xl mx-auto w-full flex flex-col items-center justify-center">
                 {data?.section_logo?.url && (
                     <Image
                         width={200}
                         height={80}
-                        alt=""
+                        alt="Section Logo"
                         src={data?.section_logo?.url}
                         className="w-auto h-[52px] mb-3"
                     />
@@ -81,7 +41,7 @@ const RenderCenterVariant = ({
                 {data?.sub_title && (
                     <WordReveal stagger={0.05} duration={0.6}>
                         <Typography
-                            variant={"h2-s"}
+                            variant="h2-s"
                             className="text-white mb-4 tracking-[1.96px]"
                             dangerouslySetInnerHTML={{ __html: data?.sub_title || "" }}
                         />
@@ -122,29 +82,24 @@ const RenderCenterVariant = ({
     );
 };
 
-const RenderRightVariant = ({
+const RenderRightVariant: React.FC<RightVariantProps> = ({
     data,
     buttonRef,
     listRef,
-}: {
-    data: BannerData;
-    buttonRef: RefObject<HTMLDivElement | null>;
-    listRef: RefObject<HTMLUListElement | null>;
 }) => {
+    const hasPointers = data?.section_pointers && data.section_pointers.length > 0;
+    const alignmentClass = hasPointers ? "text-left" : "text-center md:text-left";
+
     return (
         <div className="relative z-10 flex items-center h-full px-4 sm:px-6 lg:px-8">
-            <div className="container mx-auto  h-full pt-3">
+            <div className="container mx-auto h-full pt-3">
                 <div className="mx-auto w-full flex h-full gap-5 md:gap-20 items-end md:items-center justify-end">
-                    {/* Right Content */}
-                    <div className="text-white md:max-w-2xl pb-8 md:pb-0  md:text-left">
+                    <div className="text-white md:max-w-2xl pb-8 md:pb-0 md:text-left">
                         <WordReveal stagger={0.15} duration={0.6}>
                             {data?.title && (
                                 <Typography
                                     variant="h2-l"
-                                    className={`text-white mb-3 md:mb-6 ${data?.section_pointers && data.section_pointers?.length > 0
-                                            ? "text-left"
-                                            : "text-center md:text-left"
-                                        }`}
+                                    className={clsx("text-white mb-3 md:mb-6", alignmentClass)}
                                     dangerouslySetInnerHTML={{ __html: data.title }}
                                 />
                             )}
@@ -153,24 +108,23 @@ const RenderRightVariant = ({
                         <LineReveal delay={0.7}>
                             <Typography
                                 variant="body-l"
-                                className={`${data?.description ? "text-white/90 mb-3 md:mb-6" : ""
-                                    } ${data?.section_pointers && data.section_pointers?.length > 0
-                                        ? "text-left"
-                                        : "text-center md:text-left"
-                                    }`}
+                                className={clsx(
+                                    data?.description && "text-white/90 mb-3 md:mb-6",
+                                    alignmentClass
+                                )}
                                 dangerouslySetInnerHTML={{ __html: data?.description || "" }}
                             />
                         </LineReveal>
 
-                        <LineReveal delay={0.7}>
-                            {data?.section_pointers && data.section_pointers?.length > 0 && (
+                        {hasPointers && (
+                            <LineReveal delay={0.7}>
                                 <ul ref={listRef} className="space-y-3 mb-3 md:mb-8">
                                     {data?.section_pointers?.map((item, index) => (
                                         <li
                                             key={item?.id || index}
                                             className=" !flex items-start gap-3"
                                         >
-                                            <div className="list_icon">
+                                            <div className="list_icon ">
                                                 <svg
                                                     xmlns="http://www.w3.org/2000/svg"
                                                     width="32"
@@ -190,16 +144,13 @@ const RenderRightVariant = ({
                                         </li>
                                     ))}
                                 </ul>
-                            )}
-                        </LineReveal>
+                            </LineReveal>
+                        )}
 
                         {data?.section_cta?.link && data?.section_cta?.title && (
                             <div
                                 ref={buttonRef}
-                                className={`opacity-0  !text-center md:!text-left  mt-3 ${data?.section_pointers && data.section_pointers?.length > 0
-                                        ? "text-left"
-                                        : "text-center md:text-left"
-                                    }`}
+                                className={clsx("opacity-0 !text-center md:!text-left mt-3", alignmentClass)}
                             >
                                 <Button
                                     href={data.section_cta.link}
@@ -216,13 +167,31 @@ const RenderRightVariant = ({
     );
 };
 
-const Banner: React.FC<BannerProps> = ({ data, mainClassName, centerVariantDesc, roundedEdge }) => {
+
+const selectBackgroundMedia = (
+    isMobile: boolean,
+    mobileMedia: MediaFile,
+    desktopMedia: MediaFile
+): MediaFile => {
+    return isMobile
+        ? mobileMedia || desktopMedia
+        : desktopMedia || mobileMedia;
+};
+
+
+const Banner: React.FC<BannerProps> = ({
+    data,
+    mainClassName,
+    centerVariantDesc,
+    roundedEdge,
+    heroBanner,
+}) => {
     const buttonRef = useRef<HTMLDivElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const characterRef = useRef<HTMLDivElement>(null);
-    const [isMobile, setIsMobile] = React.useState(false);
+    const [isMobile, setIsMobile] = useState(false);
 
-    // Move all hooks before any early returns
+    // Mobile detection
     useEffect(() => {
         const checkMobile = () => setIsMobile(window.innerWidth < 768);
         checkMobile();
@@ -230,69 +199,68 @@ const Banner: React.FC<BannerProps> = ({ data, mainClassName, centerVariantDesc,
         return () => window.removeEventListener("resize", checkMobile);
     }, []);
 
+    // GSAP Animations
     useEffect(() => {
-        // Only run animations if data exists
         if (!data) return;
 
-        // Animate button
-        if (buttonRef.current) {
-            gsap.set(buttonRef.current, { opacity: 0, y: 30 });
-            gsap.to(buttonRef.current, {
-                opacity: 1,
-                y: 0,
-                duration: 0.6,
-                delay: 0.8,
-                ease: "power1.inOut",
-            });
-        }
+        const ctx = gsap.context(() => {
+            // Animate button
+            if (buttonRef.current) {
+                gsap.fromTo(
+                    buttonRef.current,
+                    { opacity: 0, y: 30 },
+                    { opacity: 1, y: 0, duration: 0.6, delay: 0.8, ease: "power1.inOut" }
+                );
+            }
 
-        // Animate list items
-        if (listRef.current && data.section_pointers) {
-            const items = listRef.current.querySelectorAll(".list-item");
-            gsap.set(items, { opacity: 0, x: -20 });
-            gsap.to(items, {
-                opacity: 1,
-                x: 0,
-                duration: 0.5,
-                stagger: 0.1,
-                delay: 0.9,
-                ease: "power2.out",
-            });
-        }
+            // Animate list items
+            if (listRef.current && data.section_pointers) {
+                const items = listRef.current.querySelectorAll(".list-item");
+                gsap.fromTo(
+                    items,
+                    { opacity: 0, x: -20 },
+                    { opacity: 1, x: 0, duration: 0.5, stagger: 0.1, delay: 0.9, ease: "power2.out" }
+                );
+            }
 
-        // Animate character
-        if (characterRef.current) {
-            gsap.set(characterRef.current, { opacity: 0, scale: 0.9 });
-            gsap.to(characterRef.current, {
-                opacity: 1,
-                scale: 1,
-                duration: 0.8,
-                delay: 0.4,
-                ease: "power2.out",
-            });
-        }
+            // Animate character
+            if (characterRef.current) {
+                gsap.fromTo(
+                    characterRef.current,
+                    { opacity: 0, scale: 0.9 },
+                    { opacity: 1, scale: 1, duration: 0.8, delay: 0.4, ease: "power2.out" }
+                );
+            }
+        });
+
+        return () => ctx.revert();
     }, [data]);
 
-    // Early return AFTER all hooks - don't render anything if no data
+    // Early return if no data
     if (!data) {
         return null;
     }
 
-    // Safe media selection with fallbacks
-    const backgroundMedia = isMobile
-        ? data?.section_media_mobile || data?.section_media_desktop
-        : data?.section_media_desktop || data?.section_media_mobile;
+    // Select appropriate background media
+    const backgroundMedia = selectBackgroundMedia(
+        isMobile,
+        data.section_media_mobile,
+        data.section_media_desktop
+    );
+
+    const isVideoBackground = data.background_type === "video";
 
     return (
         <FadeInReveal delay={0.15}>
             <div
                 className={clsx(
-                    `relative w-full h-[calc(100vh-140px)] md:h-[calc(100vh-180px)] overflow-hidden md:rounded-[24px]`,
-                    mainClassName, roundedEdge ? 'rounded-3xl' : ''
+                    "relative w-full h-[calc(100vh-140px)] md:h-[calc(100vh-180px)] overflow-hidden md:rounded-[24px]",
+                    roundedEdge && "rounded-3xl",
+                    mainClassName
                 )}
             >
                 {/* Background Media */}
-                {data?.background_type === "video" && backgroundMedia?.url ? (
+                {isVideoBackground && backgroundMedia?.url ? (
                     <video
                         autoPlay
                         loop
@@ -310,20 +278,24 @@ const Banner: React.FC<BannerProps> = ({ data, mainClassName, centerVariantDesc,
                     <Image
                         height={400}
                         width={300}
-                        src={backgroundMedia?.url || "DefaultImage.png"}
-                        alt={backgroundMedia?.alternativeText || ""}
+                        src={backgroundMedia?.url || "/DefaultImage.png"}
+                        alt={backgroundMedia?.alternativeText || "Banner background"}
                         className="absolute inset-0 w-full h-full object-cover"
                         priority
                     />
                 )}
 
-                {/* Overlay for better text readability */}
+                {/* Overlay for mobile readability */}
                 <div className="lg:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(19,0,30,0)_15.21%,rgba(19,0,30,0.4)_37.02%)]" />
 
-
-                {/* Render content based on variant */}
-                {data?.variant === "center" ? (
-                    <RenderCenterVariant data={data} buttonRef={buttonRef} centerVariantDesc={centerVariantDesc} />
+                {/* Render variant-specific content */}
+                {data.variant === "center" ? (
+                    <RenderCenterVariant
+                        data={data}
+                        buttonRef={buttonRef}
+                        heroBanner={heroBanner}
+                        centerVariantDesc={centerVariantDesc}
+                    />
                 ) : (
                     <RenderRightVariant
                         data={data}
