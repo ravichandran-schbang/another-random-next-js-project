@@ -3,7 +3,7 @@
 export const getHeaderFooterData = async () => {
 
     try {
-        const response = await fetch(process.env.BASE_API_URL + '/header-and-footer', {
+        const response = await fetch(process.env.NEXT_PUBLIC_BASE_API_URL + '/header-and-footer', {
             next: { revalidate: 30 },
             // cache: 'no-store',
             headers: {

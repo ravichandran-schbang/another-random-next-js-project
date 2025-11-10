@@ -54,6 +54,7 @@ export default function Form() {
   });
   const [prodCatalogue, setprodCatalogue] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useRouter();
 
   const productOptions: OptionType[] = [
@@ -95,7 +96,7 @@ export default function Form() {
       "application/msword",
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     ];
-    const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20MB in bytes
+    const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
     const oversizedFiles = files.filter((file) => file.size > MAX_FILE_SIZE);
 
@@ -161,47 +162,49 @@ export default function Form() {
   };
 
   const onSubmit = async (data: FormData) => {
-    console.log(data?.phone);
-    // Convert productCategories to array of strings
-    const productCategoryValues =
-      data.productCategories?.map((category) => category.value) || [];
-
-    const formData = new FormData();
-
-    formData.append("company_name", data?.company_name);
-    formData.append("contact_person", data?.contact_person);
-    formData.append("phone_number", data?.phone?.value);
-    formData.append("email_address", data?.email);
-    formData.append("distribution_coverage", data?.distCoverage?.value || "");
-    formData.append(
-      "product_categories",
-      JSON.stringify(productCategoryValues)
-    );
-
-    // Append files
-    prodCatalogue.forEach((file) => {
-      formData.append("product_catalogue", file);
-    });
+    setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/supplierForm", {
+      const productCategoryValues =
+        data.productCategories?.map((category) => category.value) || [];
+
+      const formData = new FormData();
+
+      formData.append("company_name", data?.company_name);
+      formData.append("contact_person", data?.contact_person);
+      formData.append("phone_number", data?.phone?.value);
+      formData.append("email_address", data?.email);
+      formData.append("distribution_coverage", data?.distCoverage?.value || "");
+      formData.append(
+        "product_categories",
+        JSON.stringify(productCategoryValues)
+      );
+
+      // Append files
+      prodCatalogue.forEach((file) => {
+        formData.append("product_catalogue", file);
+      });
+
+      const response = await fetch("/api/SupplierForm", {
         method: "POST",
         body: formData,
       });
 
       const result = await response.json();
 
-      if (response.ok) {
+      if (result.success) {
         toast.success("Form submitted successfully!");
         reset();
         setprodCatalogue([]);
         navigate.push("/thank-you");
       } else {
-        toast.error(result.message || "Submission failed");
+        toast.error(result.message || "Submission failed. Please try again.");
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      toast.error("Error submitting form");
+      toast.error("Error submitting form. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -218,10 +221,11 @@ export default function Form() {
           type="text"
           placeholder="Enter your registered business name"
           {...register("company_name", {
-            required: "Company Name is required",
+            required: "Company Name is required.Please fill in this field to continue.",
           })}
           className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${errors.company_name ? "border-red-500" : "border-[#CCCCCC]"
             }`}
+          disabled={isSubmitting}
         />
         {errors.company_name && (
           <p className="text-red-500 text-sm">{errors.company_name.message}</p>
@@ -237,10 +241,11 @@ export default function Form() {
           type="text"
           placeholder="Full Name"
           {...register("contact_person", {
-            required: "Contact Person is required",
+            required: "Contact Person is required.Please fill in this field to continue.",
           })}
           className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${errors.contact_person ? "border-red-500" : "border-[#CCCCCC]"
             }`}
+          disabled={isSubmitting}
         />
         {errors.contact_person && (
           <p className="text-red-500 text-sm">
@@ -255,19 +260,21 @@ export default function Form() {
         <Controller
           control={control}
           name="phone"
-          rules={{ required: "Phone Number is required" }}
+          rules={{ required: "Please enter a valid phone number." }}
           render={({ field }) => (
-            <PhoneInput
-              {...field}
-              country="US"
-              placeholder="Add your phone"
-              value={field.value?.value || ""}
-              onChange={(phoneObj) => field.onChange(phoneObj)}
-              containerClass={`z-[1] !rounded-2xl ${errors.phone ? "border-red-500 border-[1px]" : ""
-                }`}
-              inputClass="!py-4 !pl-4 placeholder:font-inter"
-              iconComponent={<ChevronUp size={18} className="mr-2 mt-1" />}
-            />
+            <div className={isSubmitting ? "pointer-events-none opacity-50" : ""}>
+              <PhoneInput
+                {...field}
+                country="US"
+                placeholder="Add your phone"
+                value={field.value?.value || ""}
+                onChange={(phoneObj) => field.onChange(phoneObj)}
+                containerClass={`z-[1] !rounded-2xl ${errors.phone ? "border-red-500 border-[1px]" : ""
+                  }`}
+                inputClass="!py-4 !pl-4 placeholder:font-inter"
+                iconComponent={<ChevronUp size={18} className="mr-2 mt-1" />}
+              />
+            </div>
           )}
         />
         {errors.phone && (
@@ -284,7 +291,7 @@ export default function Form() {
           type="text"
           placeholder="For all supplier correspondence"
           {...register("email", {
-            required: "Email is required",
+            required: "Please enter a valid email address.",
             pattern: {
               value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
               message: "Invalid email address",
@@ -292,6 +299,7 @@ export default function Form() {
           })}
           className={`border-[1px] rounded-lg p-4 outline-none placeholder:font-inter ${errors.email ? "border-red-500" : "border-[#CCCCCC]"
             }`}
+          disabled={isSubmitting}
         />
         {errors.email && (
           <p className="text-red-500 text-sm">{errors.email.message}</p>
@@ -308,14 +316,16 @@ export default function Form() {
           name="productCategories"
           rules={{ required: "Select at least one category" }}
           render={({ field }) => (
-            <Dropdown
-              {...field}
-              value={field.value}
-              onChange={field.onChange}
-              options={productOptions}
-              isMulti
-              placeholder="Select all that apply"
-            />
+            <div className={isSubmitting ? "pointer-events-none opacity-50" : ""}>
+              <Dropdown
+                {...field}
+                value={field.value}
+                onChange={field.onChange}
+                options={productOptions}
+                isMulti
+                placeholder="Select all that apply"
+              />
+            </div>
           )}
         />
         {errors.productCategories && (
@@ -335,13 +345,15 @@ export default function Form() {
           name="distCoverage"
           rules={{ required: "Distribution coverage is required" }}
           render={({ field }) => (
-            <Dropdown
-              {...field}
-              value={field.value}
-              onChange={field.onChange}
-              options={distCoverageOptions}
-              placeholder="Select"
-            />
+            <div className={isSubmitting ? "pointer-events-none opacity-50" : ""}>
+              <Dropdown
+                {...field}
+                value={field.value}
+                onChange={field.onChange}
+                options={distCoverageOptions}
+                placeholder="Select"
+              />
+            </div>
           )}
         />
         {errors.distCoverage && (
@@ -356,9 +368,9 @@ export default function Form() {
         </label>
         <div
           className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center mt-2 cursor-pointer relative transition-colors ${isDragging
-              ? "border-violet-500 bg-violet-50"
-              : "border-violet-10 bg-white"
-            }`}
+            ? "border-violet-500 bg-violet-50"
+            : "border-violet-10 bg-white"
+            } ${isSubmitting ? "opacity-50 pointer-events-none" : ""}`}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
@@ -385,6 +397,7 @@ export default function Form() {
             className="absolute top-0 left-0 w-full h-full cursor-pointer opacity-0"
             title=""
             onChange={(e) => handleFiles(e)}
+            disabled={isSubmitting}
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -399,10 +412,8 @@ export default function Form() {
                     {item?.name?.split(".").pop()}
                   </div>
                   <div>
-                    <Typography variant="body-s">
-                      <p className="text-[14px] font-semibold line-clamp-1 overflow-hidden h-[80%]">
-                        {item?.name}
-                      </p>
+                    <Typography variant="body-s" className="text-[14px] font-semibold line-clamp-1 overflow-hidden h-[80%]">
+                      {item?.name}
                     </Typography>
                     <p className="text-[10px] text-grey-60 uppercase">
                       {formatFileSize(item?.size)}
@@ -411,7 +422,7 @@ export default function Form() {
                 </div>
 
                 <div
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${isSubmitting ? "pointer-events-none opacity-50" : ""}`}
                   onClick={() => removeProdCatalogue(item)}
                 >
                   <Trash2 size={20} />
@@ -422,10 +433,11 @@ export default function Form() {
       </div>
 
       <Button
-        title="Submit Application"
+        title={isSubmitting ? "Submitting..." : "Submit Application"}
         className="w-full"
         darkBtn
         normalButton
+        type="submit"
       />
     </form>
   );

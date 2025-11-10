@@ -4,7 +4,7 @@ export const getCaseStudyInnerData = async (slug: string | null) => {
   try {
     if (!slug) throw new Error();
 
-    const response = await fetch(process.env.BASE_API_URL + slug, {
+    const response = await fetch(process.env.NEXT_PUBLIC_BASE_API_URL + slug, {
       next: { revalidate: 30 },
       // cache: "no-store",
       headers: {
