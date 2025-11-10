@@ -2,8 +2,8 @@ export async function POST(req: Request) {
     try {
         // console.log("ssss", await req.body)
         const formData = await req.formData();
-        const BACKEND_API_URL = process.env.BASE_API_URL + "/supplier-form-submissions";
-        const token = process.env.FORM_TOKEN;
+        const BACKEND_API_URL = process.env.NEXT_PUBLIC_BASE_API_URL + "/supplier-form-submissions";
+        const token = process.env.NEXT_PUBLIC_FORM_TOKEN;
 
         const response = await fetch(BACKEND_API_URL, {
             method: "POST",
