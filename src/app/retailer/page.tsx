@@ -2,7 +2,6 @@ import Banner from "@/app/components/Banner";
 import DownloadAppImage from "@/app/components/downloadAppImage";
 import SuccesStories from "@/app/components/sucessStories";
 import WholeSalesPartners from "@/app/components/wholeSalePartners";
-// import { FadeInReveal } from "../components/ScrollReveal";
 import Testimonial from "../components/Testimonial";
 import FAQ from "../components/FAQ";
 import { getDataBySlug } from "@/utils/page.fetch";
@@ -23,7 +22,7 @@ export default async function Home() {
     } = data;
 
     return (
-        <div className="min-h-screen mt-[105px] lg:mt-[125px]">
+        <div className=" mt-[105px] lg:mt-[125px]">
             {/* Video Banner Section */}
             {
                 section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_one} heroBanner={false} /></div> : null
