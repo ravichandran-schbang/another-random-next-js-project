@@ -3,14 +3,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Typography from './typography';
 
+interface FAQItem {
+    id: number;
+    title: string;
+    description: string;
+    category?: string;
+}
+
 interface FAQData {
     id: number;
     title: string;
-    section_accordions?: Array<{
-        id: number;
-        title: string;
-        description: string;
-    }>;
+    section_accordions?: FAQItem[];
 }
 
 interface FAQProps {
@@ -20,14 +23,28 @@ interface FAQProps {
 const FAQ: React.FC<FAQProps> = ({ data }) => {
     const faqs = data.section_accordions || [];
     const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const [selectedCategory, setSelectedCategory] = useState<string>('All');
     const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+    const hasCategories = faqs.some(faq => faq.category);
+
+    const categories = hasCategories
+        ? ['All', ...Array.from(new Set(faqs.map(faq => faq.category).filter((cat): cat is string => Boolean(cat))))]
+        : [];
+
+    const filteredFaqs = selectedCategory === 'All'
+        ? faqs
+        : faqs.filter(faq => faq.category === selectedCategory);
+
     useEffect(() => {
-        // Open first accordion by default
-        if (contentRefs.current[0]) {
+        setOpenIndex(0);
+    }, [selectedCategory]);
+
+    useEffect(() => {
+        if (filteredFaqs.length > 0 && contentRefs.current[0]) {
             contentRefs.current[0].style.maxHeight = contentRefs.current[0].scrollHeight + 'px';
         }
-    }, []);
+    }, [filteredFaqs]);
 
     const toggleAccordion = (index: number): void => {
         if (openIndex === index) {
@@ -50,139 +67,55 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
         }
     };
 
+    const renderAccordionItem = (faq: FAQItem, actualIndex: number, typographyVariant: 'body-s' | 'body-m' = 'body-s') => (
+        <div key={faq.id} className={`
+            accordion flex flex-col justify-between border-b border-gray-200 items-start cursor-pointer select-none transition-all overflow-hidden 
+            ${openIndex === actualIndex ? 'open' : ''}
+        `}>
+            <div
+                className={`accordion-header w-full flex justify-between items-center gap-2 transition-all 
+                    ${openIndex === actualIndex ? 'open py-2' : 'py-4'}`}
+                onClick={() => toggleAccordion(actualIndex)}
+            >
+                <div className="accordion-title flex items-center gap-5">
+                    <Typography variant='stat-label'>
+                        {faq.title}
+                    </Typography>
+                </div>
+                <div className={`accordion-icon w-[24px] h-[24px] flex items-center justify-center transition-transform duration-300 ease-in-out flex-shrink-0  ${openIndex === actualIndex ? 'open' : ''}`}>
+                    <span
+                        className="plus-minus-icon relative w-[16px] h-[16px] block 
+                        before:content-[''] before:absolute before:bg-[var(--color-violet-40)] before:transition-all before:duration-300 before:ease-in-out before:rounded-[1px]
+                        after:content-[''] after:absolute after:bg-[var(--color-violet-40)] after:transition-all after:duration-300 after:ease-in-out after:rounded-[1px]"
+                    ></span>
+                </div>
+            </div>
+
+            <div
+                ref={(el) => {
+                    contentRefs.current[actualIndex] = el;
+                }}
+                className={`accordion-content overflow-hidden ${openIndex === actualIndex ? 'open mt-2 mb-4 pr-5' : 'my-0'}`}
+                style={{
+                    maxHeight: openIndex === actualIndex ? contentRefs.current[actualIndex]?.scrollHeight : 0,
+                    opacity: openIndex === actualIndex ? 1 : 0,
+                    transition: 'max-height 0.5s ease, opacity 0.3s linear, margin-top 0.2s ease, margin-bottom 0.2s ease'
+                }}
+            >
+                <div className="flex flex-col gap-4">
+                    <Typography variant={typographyVariant} dangerouslySetInnerHTML={{ __html: faq.description }}></Typography>
+                </div>
+            </div>
+        </div>
+    );
+
+    const currentFaqs = hasCategories ? filteredFaqs : faqs;
+    const leftColumnItems = currentFaqs.filter((_, index) => index % 2 === 0);
+    const rightColumnItems = currentFaqs.filter((_, index) => index % 2 === 1);
+
     return (
         <>
-
-            <div className='mb-10'>
-                <Typography variant='h2-m'>{data.title}</Typography>
-            </div>
-            <div className="accordion-grid">
-                {/* Left Column */}
-                <div className="accordion-container w-full">
-                    {faqs.filter((_, index) => index % 2 === 0).map((faq, idx) => {
-                        const actualIndex = idx * 2;
-                        return (
-                            <div key={faq.id} className={`
-                                accordion flex flex-col justify-between border-b border-[var(--color-violet-10)] items-start cursor-pointer select-none transition-all overflow-hidden 
-                                ${openIndex === actualIndex ? 'open' : ''}
-                            `}>
-                                <div
-                                    className={`accordion-header w-full flex justify-between items-center gap-2 transition-all 
-                                        ${openIndex === actualIndex ? 'open py-2' : 'py-4'}`}
-                                    onClick={() => toggleAccordion(actualIndex)}
-                                >
-                                    <div className="accordion-title flex items-center gap-5">
-                                        <Typography variant='stat-label'>
-                                            {faq.title}
-                                        </Typography>
-                                    </div>
-                                    <div className={`accordion-icon ${openIndex === actualIndex ? 'open' : ''}`}>
-                                        <span className="plus-minus-icon"></span>
-                                    </div>
-                                </div>
-
-                                <div
-                                    ref={(el) => {
-                                        contentRefs.current[actualIndex] = el;
-                                    }}
-                                    className={`accordion-content ${openIndex === actualIndex ? 'open mt-2 mb-4 pr-5' : 'my-0'}`}
-                                >
-                                    <div className="flex flex-col gap-4">
-                                        <Typography variant='body-s' dangerouslySetInnerHTML={{ __html: faq.description }}></Typography>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-
-                {/* Right Column */}
-                <div className="accordion-container w-full">
-                    {faqs.filter((_, index) => index % 2 === 1).map((faq, idx) => {
-                        const actualIndex = idx * 2 + 1;
-                        return (
-                            <div key={faq.id} className={`
-                                accordion  flex flex-col justify-between border-b border-[var(--color-violet-10)] items-start cursor-pointer select-none transition-colors overflow-hidden 
-                                ${openIndex === actualIndex ? 'open' : ''}
-                            `}>
-                                <div
-                                    className={`accordion-header w-full flex justify-between items-center gap-2 transition-all 
-                                        ${openIndex === actualIndex ? 'open py-2' : 'py-4'}`}
-                                    onClick={() => toggleAccordion(actualIndex)}
-                                >
-                                    <div className="accordion-title flex items-center gap-5">
-                                        <Typography variant='stat-label'>
-                                            {faq.title}
-                                        </Typography>
-                                    </div>
-                                    <div className={`accordion-icon ${openIndex === actualIndex ? 'open' : ''}`}>
-                                        <span className="plus-minus-icon"></span>
-                                    </div>
-                                </div>
-
-                                <div
-                                    ref={(el) => {
-                                        contentRefs.current[actualIndex] = el;
-                                    }}
-                                    className={`accordion-content ${openIndex === actualIndex ? 'open mt-2 mb-4 pr-5' : 'my-0'}`}
-                                >
-                                    <div className="flex flex-col gap-4">
-                                        <Typography variant='body-m' dangerouslySetInnerHTML={{ __html: faq?.description }}></Typography>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
-
-            <style jsx>{`
-                .accordion-container {
-                    width: 100%;
-                    height: auto;
-                    display: flex;
-                    flex-direction: column;
-                }
-
-                .accordion-content {
-                    max-height: 0;
-                    overflow: hidden;
-                    opacity: 0;
-                    transition: max-height 0.5s ease, opacity 0.3s linear, margin-top 0.2s ease, margin-bottom 0.2s ease;
-                }
-                
-                .accordion-content.open {
-                    opacity: 1;
-                    transition: max-height 0.5s ease, opacity 0.3s linear, margin-top 0.2s ease, margin-bottom 0.2s ease;
-                }
-                
-                .accordion-icon {
-                    width: 24px;
-                    height: 24px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: transform 0.3s ease;
-                    flex-shrink: 0;
-                }
-                
-                .plus-minus-icon {
-                    position: relative;
-                    width: 16px;
-                    height: 16px;
-                    display: block;
-                }
-                
-                .plus-minus-icon::before,
-                .plus-minus-icon::after {
-                    content: '';
-                    position: absolute;
-                    background-color: var(--color-violet-60, #7c3aed);
-                    transition: all 0.3s ease;
-                    border-radius: 1px;
-                }
-                
-                /* Horizontal line (always visible) */
+            <style>{`
                 .plus-minus-icon::before {
                     top: 50%;
                     left: 0;
@@ -191,7 +124,6 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                     transform: translateY(-50%);
                 }
                 
-                /* Vertical line (hidden when open) */
                 .plus-minus-icon::after {
                     left: 50%;
                     top: 0;
@@ -201,24 +133,121 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                     transform-origin: center;
                 }
                 
-                /* When accordion is open, hide vertical line */
                 .accordion-icon.open .plus-minus-icon::after {
                     transform: translateX(-50%) scaleY(0);
                 }
                 
-                /* Optional: Rotate the entire icon for more dynamic effect */
                 .accordion-icon.open {
                     transform: rotate(180deg);
                 }
 
-                @media (min-width: 768px) {
-                    .accordion-grid {
-                        display: grid;
-                        grid-template-columns: 1fr 1fr;
-                        gap: 50px;
-                    }
-                }
+                
             `}</style>
+
+            <div className='mb-10'>
+                <Typography variant='h2-m' className='capitalize'>{data.title}</Typography>
+            </div>
+
+            {hasCategories && (
+                <>
+                    {/* Category Filter Tabs */}
+                    <div className="category-filters flex gap-[12px] flex-wrap mb-10">
+                        {categories.map((category) => (
+                            <button
+                                key={category}
+                                onClick={() => setSelectedCategory(category)}
+                                className={`category-tab bg-[var(--color-violet-5)] px-6 py-2 rounded-[20px] border-none text-[var(--color-grey-60)] text-body-m cursor-pointer capitalize transition duration-200 ease-in-out hover:bg-[var(--color-violet-10)]  ${selectedCategory === category ? 'active !font-semibold text-white hover:bg-[var(--color-violet-80)] bg-[var(--color-violet-80)]' : ''}`}
+                            >
+                                {category}
+                            </button>
+                        ))}
+                    </div>
+                </>
+            )}
+
+            {/* Render by Category */}
+            {hasCategories && selectedCategory === 'All' ? (
+                // Show all categories separately when "All" is selected
+                categories.filter(cat => cat !== 'All').map((category) => {
+                    const categoryFaqs = faqs.filter(faq => faq.category === category);
+                    const leftItems = categoryFaqs.filter((_, index) => index % 2 === 0);
+                    const rightItems = categoryFaqs.filter((_, index) => index % 2 === 1);
+
+                    return (
+                        <div key={category} className="mb-10 lg:mb-14 last:mb-0">
+                            {/* Category Label */}
+                            <div className="category-label mb-3">
+                                <Typography variant='h2-s' className='text-[var(--color-violet-80)] font-medium'>{category.toUpperCase()}</Typography>
+                            </div>
+
+                            {/* Two Column Accordion Grid */}
+                            <div className="accordion-grid :block lg:grid lg:grid-cols-2 lg:gap-[50px]">
+                                {/* Left Column */}
+                                <div className="accordion-container w-full h-auto flex flex-col">
+                                    {leftItems.map((faq) => {
+                                        const originalIndex = faqs.findIndex(item => item.id === faq.id);
+                                        return renderAccordionItem(faq, originalIndex, 'body-s');
+                                    })}
+                                </div>
+
+                                {/* Right Column */}
+                                <div className="accordion-container">
+                                    {rightItems.map((faq) => {
+                                        const originalIndex = faqs.findIndex(item => item.id === faq.id);
+                                        return renderAccordionItem(faq, originalIndex, 'body-m');
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                    );
+                })
+            ) : hasCategories ? (
+                // Show single category when a specific category is selected
+                <>
+                    {/* Category Label */}
+                    <div className="category-label mb-6">
+                        <Typography variant='h2-s' className='text-[var(--color-violet-80)] font-medium'>{selectedCategory.toUpperCase()}</Typography>
+                    </div>
+
+                    {/* Two Column Accordion Grid */}
+                    <div className="accordion-grid">
+                        {/* Left Column */}
+                        <div className="accordion-container">
+                            {leftColumnItems.map((faq, _idx) => {
+                                const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
+                                return renderAccordionItem(faq, originalIndex, 'body-s');
+                            })}
+                        </div>
+
+                        {/* Right Column */}
+                        <div className="accordion-container">
+                            {rightColumnItems.map((faq, _idx) => {
+                                const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
+                                return renderAccordionItem(faq, originalIndex, 'body-m');
+                            })}
+                        </div>
+                    </div>
+                </>
+            ) : (
+                // No categories - show all FAQs
+                <div className="accordion-grid">
+                    {/* Left Column */}
+                    <div className="accordion-container">
+                        {leftColumnItems.map((faq, _idx) => {
+                            const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
+                            return renderAccordionItem(faq, originalIndex, 'body-s');
+                        })}
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="accordion-container">
+                        {rightColumnItems.map((faq, _idx) => {
+                            const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
+                            return renderAccordionItem(faq, originalIndex, 'body-m');
+                        })}
+                    </div>
+                </div>
+            )}
         </>
     );
 };
