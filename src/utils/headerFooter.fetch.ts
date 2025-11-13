@@ -3,11 +3,12 @@
 export const getHeaderFooterData = async () => {
 
     try {
+        const token = process.env.NEXT_PUBLIC_TOKEN;
         const response = await fetch(process.env.NEXT_PUBLIC_BASE_API_URL + '/header-and-footer', {
             next: { revalidate: 30 },
             // cache: 'no-store',
             headers: {
-                Authorization: `Bearer ${process.env.TOKEN}`
+                Authorization: `Bearer ${token}`
             }
         });
         if (!response.ok) {
