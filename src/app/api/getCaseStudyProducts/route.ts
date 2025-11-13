@@ -10,10 +10,11 @@ export async function GET(req: NextRequest) {
   const apiUrl = `${process.env.NEXT_PUBLIC_BASE_API_URL}/case-studies?sort[0]=title:asc&populate[section_one][populate][section_media_desktop][fields][0]=url&populate[section_one][populate][section_media_desktop][fields][1]=alternativeText&populate[section_one][populate][section_media_desktop][fields][2]=mime&populate[section_one][populate][section_media_desktop][fields][3]=ext&populate[section_one][populate][section_media_mobile][fields][0]=url&populate[section_one][populate][section_media_mobile][fields][1]=alternativeText&populate[section_one][populate][section_media_mobile][fields][2]=mime&populate[section_one][populate][section_media_mobile][fields][3]=ext&fields[0]=title&fields[1]=slug&fields[2]=short_description&fields[3]=is_spot_light&pagination[pageSize]=${limit}&pagination[page]=${currentPage}&status=published&fields[4]=cta_title`;
 
   try {
+    const token = process.env.NEXT_PUBLIC_TOKEN;
     const response = await fetch(apiUrl, {
       method: "GET",
       headers: {
-        Authorization: `Bearer ${process.env.TOKEN}`,
+        Authorization: `Bearer ${token}`,
       },
     });
 
