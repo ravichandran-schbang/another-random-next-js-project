@@ -196,7 +196,8 @@ export default function Form() {
         toast.success("Form submitted successfully!");
         reset();
         setprodCatalogue([]);
-        navigate.push("/thank-you");
+        navigate.push("/thank-you?from=supplier-form");
+
       } else {
         toast.error(result.message || "Submission failed. Please try again.");
       }

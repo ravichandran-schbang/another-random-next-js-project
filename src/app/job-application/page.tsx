@@ -57,14 +57,6 @@ export default async function page() {
                         height={820}
                         className="w-full h-full rounded-2xl object-cover hidden md:block"
                     />
-
-                    <Image
-                        src={section_one?.section_media_mobile?.url ? section_one.section_media_mobile.url : '/images/DefaultImage.png'}
-                        alt="Banner"
-                        width={595}
-                        height={820}
-                        className="w-full h-full rounded-2xl object-cover md:hidden"
-                    />
                 </FadeInReveal>
             </div>
         </div>
