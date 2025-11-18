@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import Typography from '../components/typography';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -53,7 +53,7 @@ const LoadingDots = () => (
   </div>
 );
 
-export default function Page() {
+function ThankYouContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [config, setConfig] = React.useState<FormConfig | null>(null);
@@ -142,5 +142,19 @@ export default function Page() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense
+      fallback={
+        <div className="custom-container mx-auto min-h-[100vh] flex flex-col justify-center items-center">
+          <LoadingDots />
+        </div>
+      }
+    >
+      <ThankYouContent />
+    </Suspense>
   );
 }
