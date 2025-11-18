@@ -38,7 +38,7 @@ export default async function page() {
       )}
 
       {/* Input Fields */}
-      <div className="pt-6 lg:pt-[60px] pb-[80px] lg:pb-[180px] flex flex-col-reverse lg:flex-row justify-between">
+      <div className="pt-6 lg:pt-[60px] pb-[80px] lg:pb-[40px] flex flex-col-reverse lg:flex-row justify-between">
         <Form />
 
         <FadeInReveal
@@ -64,12 +64,6 @@ export default async function page() {
       </div>
 
       <div>
-        {section_two?.title && (
-          <SplitTextReveal splitType="words" stagger={0.05}>
-            <Typography variant="h2-m">{section_two?.title}</Typography>
-          </SplitTextReveal>
-        )}
-
         {section_two && (
           <FadeInReveal className="mt-6 lg:mt-14">
             <FAQ data={section_two} />

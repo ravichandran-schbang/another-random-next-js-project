@@ -181,7 +181,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                             </div>
 
                             {/* Two Column Accordion Grid */}
-                            <div className="accordion-grid :block lg:grid lg:grid-cols-2 lg:gap-[50px]">
+                            <div className="accordion-grid block lg:grid lg:grid-cols-2 lg:gap-[50px]">
                                 {/* Left Column */}
                                 <div className="accordion-container w-full h-auto flex flex-col">
                                     {leftItems.map((faq) => {
@@ -191,7 +191,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                                 </div>
 
                                 {/* Right Column */}
-                                <div className="accordion-container">
+                                <div className="accordion-container w-full h-auto flex flex-col">
                                     {rightItems.map((faq) => {
                                         const originalIndex = faqs.findIndex(item => item.id === faq.id);
                                         return renderAccordionItem(faq, originalIndex, 'body-m');
@@ -210,9 +210,9 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                     </div>
 
                     {/* Two Column Accordion Grid */}
-                    <div className="accordion-grid">
+                    <div className="accordion-grid block lg:grid lg:grid-cols-2 lg:gap-[50px]">
                         {/* Left Column */}
-                        <div className="accordion-container">
+                        <div className="accordion-container w-full h-auto flex flex-col">
                             {leftColumnItems.map((faq, _idx) => {
                                 const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
                                 return renderAccordionItem(faq, originalIndex, 'body-s');
@@ -220,7 +220,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                         </div>
 
                         {/* Right Column */}
-                        <div className="accordion-container">
+                        <div className="accordion-container w-full h-auto flex flex-col">
                             {rightColumnItems.map((faq, _idx) => {
                                 const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
                                 return renderAccordionItem(faq, originalIndex, 'body-m');
@@ -230,9 +230,9 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                 </>
             ) : (
                 // No categories - show all FAQs
-                <div className="accordion-grid">
+                <div className="accordion-grid block lg:grid lg:grid-cols-2 lg:gap-[50px]">
                     {/* Left Column */}
-                    <div className="accordion-container">
+                    <div className="accordion-container w-full h-auto flex flex-col">
                         {leftColumnItems.map((faq, _idx) => {
                             const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
                             return renderAccordionItem(faq, originalIndex, 'body-s');
@@ -240,7 +240,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                     </div>
 
                     {/* Right Column */}
-                    <div className="accordion-container">
+                    <div className="accordion-container w-full h-auto flex flex-col">
                         {rightColumnItems.map((faq, _idx) => {
                             const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
                             return renderAccordionItem(faq, originalIndex, 'body-m');
