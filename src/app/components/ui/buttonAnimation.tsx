@@ -14,6 +14,7 @@ type ButtonProps = {
   normalButton?: boolean;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
+  disabled?: boolean;
 };
 
 const Button = ({
