@@ -5,11 +5,10 @@ export interface ProductCatAccordianData {
         data: {
             category: {
                 categoryName: string;
-
-            },
+            };
             subCategory: Array<{
                 subcategoryName: string;
-            }>
-        }
-    }>
+            }>;
+        };
+    }>;
 }

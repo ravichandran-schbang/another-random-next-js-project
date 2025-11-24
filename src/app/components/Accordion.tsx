@@ -12,6 +12,7 @@ type AccordionProps = {
   buttonClassName?: string;
   contentClassName?: string;
   expandIcon?: React.ReactNode;
+  isActive?: boolean;
 };
 
 export default function Accordion({
@@ -23,6 +24,7 @@ export default function Accordion({
   buttonClassName,
   contentClassName,
   expandIcon,
+  isActive
 }: AccordionProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
@@ -39,13 +41,14 @@ export default function Accordion({
         onClick={onToggle}
         className={clsx(
           "w-full px-4 py-3 flex items-center justify-between bg-white hover:bg-gray-100 transition-colors cursor-pointer",
+          isActive,
           buttonClassName
         )}
       >
         <span
           className={clsx(
             "font-medium font-workSans text-left text-sm text-grey-60 uppercase tracking-[1.96px]",
-            titleClassName
+            titleClassName, isActive
           )}
         >
           {title}
