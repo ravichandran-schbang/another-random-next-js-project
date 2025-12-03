@@ -4,11 +4,11 @@ import Typography from "./typography";
 import { SplitTextReveal } from "./ScrollReveal";
 
 interface ProductDetailCardProps {
-  productCode: number;
-  imageUrl: string | null;
-  description: string | null;
-  packageDescription: string;
-  promotionName: string | null;
+  productCode?: number;
+  imageUrl?: string | null;
+  description?: string | null;
+  packageDescription?: string;
+  promotionName?: string | null;
   unitOfSelling?: number;
 }
 
