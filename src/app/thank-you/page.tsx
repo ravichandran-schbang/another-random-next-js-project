@@ -15,7 +15,7 @@ const formConfigs: Record<string, FormConfig> = {
   'job-application': {
     title: 'Thank You For Submitting Your Application.',
     message: `If you're a right fit, we will be in touch with you soon.`,
-    redirectTo: '/',
+    redirectTo: '/careers',
     redirectDelay: 3
   },
   'supplier-form': {
@@ -28,6 +28,12 @@ const formConfigs: Record<string, FormConfig> = {
     title: 'Thank You For Your Request.',
     message: 'We will be in touch with you soon.',
     redirectTo: '/',
+    redirectDelay: 3
+  },
+  'retailer-form': {
+    title: 'Thank you for your interest in Dhamecha.',
+    message: 'Our team will review your details and get in touch within a few working days.',
+    redirectTo: '/retailer',
     redirectDelay: 3
   },
   default: {
