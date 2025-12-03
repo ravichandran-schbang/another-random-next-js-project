@@ -4,7 +4,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ProductDetailCard from "../ProductDetailCard";
 import Typography from '../typography';
-import Button from '@/app/components/ui/buttonAnimation'
 
 interface Product {
     id: number;
@@ -41,8 +40,10 @@ interface SearchResultsProps {
 const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
     const searchParams = useSearchParams();
     const query = searchParams.get('q') || initialQuery;
+    const selectedProductId = searchParams.get('productId');
 
-    const [products, setProducts] = useState<Product[]>([]);
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+    const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [page, setPage] = useState(1);
@@ -52,7 +53,8 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
 
     const fetchSearchResults = useCallback(async (searchQuery: string, pageNum: number) => {
         if (!searchQuery) {
-            setProducts([]);
+            setSelectedProduct(null);
+            setRelatedProducts([]);
             setLoading(false);
             return;
         }
@@ -70,24 +72,42 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
             }
 
             const result: ApiResponse = await response.json();
+            const allProducts = result.data || [];
 
-            // Handle the actual API response structure
-            setProducts(result.data || []);
+            // If there's a selected product ID, separate it from related products
+            if (selectedProductId) {
+                const selected = allProducts.find(p => p.productId === selectedProductId);
+                const related = allProducts.filter(p => p.productId !== selectedProductId);
+
+                setSelectedProduct(selected || null);
+                setRelatedProducts(related);
+            } else {
+                setSelectedProduct(null);
+                setRelatedProducts(allProducts);
+            }
+
             setTotalResults(result.meta?.pagination?.total || 0);
             setTotalPages(result.meta?.pagination?.pageCount || 0);
-        } catch (err) {
+        } catch (_err) {
             setError('Failed to load search results. Please try again.');
-            setProducts([]);
+            setSelectedProduct(null);
+            setRelatedProducts([]);
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [selectedProductId]);
 
+    // Fetch search results
     useEffect(() => {
         if (query) {
             fetchSearchResults(query, page);
         }
     }, [query, page, fetchSearchResults]);
+
+    // Reset page when query changes
+    useEffect(() => {
+        setPage(1);
+    }, [query]);
 
     const handlePageChange = (newPage: number) => {
         setPage(newPage);
@@ -99,7 +119,7 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
 
         const maxVisiblePages = 3;
         let startPage = Math.max(1, page - Math.floor(maxVisiblePages / 2));
-        let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+        const endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
 
         if (endPage - startPage < maxVisiblePages - 1) {
             startPage = Math.max(1, endPage - maxVisiblePages + 1);
@@ -107,11 +127,10 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
 
         return (
             <div className="flex items-center justify-center space-x-2 mt-8">
-                {/* Previous Button */}
                 <button
                     onClick={() => handlePageChange(page - 1)}
                     disabled={page === 1}
-                    className="group  px-3 py-2 flex gap-1 items-center text-body-m text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-5)] rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--color-violet-40)]"
+                    className="group px-3 py-2 flex gap-1 items-center text-body-m text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-5)] rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--color-violet-40)]"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -132,8 +151,6 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
                     <span>Previous</span>
                 </button>
 
-
-                {/* First page + ellipsis */}
                 {startPage > 1 && (
                     <>
                         <button
@@ -148,7 +165,6 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
                     </>
                 )}
 
-                {/* Page Numbers */}
                 {Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i).map((pageNum) => (
                     <button
                         key={pageNum}
@@ -162,7 +178,6 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
                     </button>
                 ))}
 
-                {/* Last page + ellipsis */}
                 {endPage < totalPages && (
                     <>
                         {endPage < totalPages - 1 && (
@@ -177,11 +192,10 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
                     </>
                 )}
 
-                {/* Next Button */}
                 <button
                     onClick={() => handlePageChange(page + 1)}
                     disabled={page === totalPages}
-                    className=" group px-3 py-2 text-body-m flex gap-1 items-center text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-5)] rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--color-violet-40)]"
+                    className="group px-3 py-2 text-body-m flex gap-1 items-center text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-5)] rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--color-violet-40)]"
                 >
                     <span>Next</span>
                     <svg
@@ -201,7 +215,6 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
                         />
                     </svg>
                 </button>
-
             </div>
         );
     };
@@ -232,20 +245,6 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
 
     return (
         <div className="custom-container mx-auto px-4 py-8">
-            {/* Search Header */}
-            <div className="mb-8">
-                <Typography variant='body-m' className='!font-semibold text-[var(--color-violet-80)]'>
-                    {loading ? 'Searching...' : `Results for "${query}" (${totalResults})`}
-                </Typography>
-                {!loading && !error && (
-                    <Typography variant='body-s' className="text-grey-60 opacity-[0.5] w-[80%] mt-2">
-                        {totalResults === 0
-                            ? 'No products found'
-                            : `Our online catalogue showcases the variety of products we carry. Please note availability and pricing vary by depot and change daily. For latest offers, visit your local Dhamecha depot.`}
-                    </Typography>
-                )}
-            </div>
-
             {/* Loading State */}
             {loading && (
                 <div className="flex justify-center items-center py-16">
@@ -283,51 +282,107 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
                 </div>
             )}
 
-            {/* No Results State */}
-            {!loading && !error && products.length === 0 && (
-                <div className="text-center py-16">
-                    <svg
-                        className="w-20 h-20 mx-auto text-grey-20 mb-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                    </svg>
-                    <h3 className="text-xl font-semibold text-grey-80 mb-2">No products found</h3>
-                    <p className="text-grey-60 mb-4">
-                        We couldn't find any products matching "{query}"
-                    </p>
-                    <p className="text-sm text-grey-50">
-                        Try searching with different keywords or browse our categories
-                    </p>
-                </div>
-            )}
-
-            {/* Search Results Grid */}
-            {!loading && !error && products.length > 0 && (
+            {/* Content when not loading and no error */}
+            {!loading && !error && (
                 <>
-                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                        {products.map((product) => (
-                            <ProductDetailCard
-                                key={product.id}
-                                productCode={product.productCode}
-                                imageUrl={product.imageUrl || '/images/DefaultImage.png'}
-                                description={product.description}
-                                packageDescription={product.packageDescription || ''}
-                                promotionName={product.promotionName ?? null}
-                                unitOfSelling={product.unitOfSelling}
-                            />
-                        ))}
-                    </div>
+                    {/* Selected Product Section - Only show when productId exists AND product is found */}
+                    {selectedProductId && selectedProduct && (
+                        <div className="mb-10">
+                            <div className="mb-4">
+                                <Typography variant='body-m' className='!font-semibold text-[var(--color-violet-80)]'>
+                                    Results for &quot;{query}&quot; (1)
+                                </Typography>
+                                <Typography variant='body-s' className="text-grey-60 opacity-[0.5] w-[80%] mt-2">
+                                    Our online catalogue showcases the variety of products we carry. Please note availability and pricing vary by depot and change daily. For latest offers, visit your local Dhamecha depot.
+                                </Typography>
+                            </div>
 
-                    {/* Pagination */}
-                    {renderPagination()}
+                            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                                <ProductDetailCard
+                                    key={selectedProduct.id}
+                                    productCode={selectedProduct.productCode}
+                                    imageUrl={selectedProduct.imageUrl || '/images/DefaultImage.png'}
+                                    description={selectedProduct.description}
+                                    packageDescription={selectedProduct.packageDescription || ''}
+                                    promotionName={selectedProduct.promotionName ?? null}
+                                    unitOfSelling={selectedProduct.unitOfSelling}
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Related/All Products Section */}
+                    <div>
+                        <div className="mb-8">
+                            <Typography variant='body-m' className='!font-semibold text-[var(--color-violet-80)]'>
+                                {selectedProductId && selectedProduct
+                                    ? `Showing related results for "${query}" (${relatedProducts.length})`
+                                    : `Results for "${query}" (${totalResults})`
+                                }
+                            </Typography>
+                            {!selectedProductId && (
+                                <Typography variant='body-s' className="text-grey-60 opacity-[0.5] w-[80%] mt-2">
+                                    {totalResults === 0
+                                        ? 'No products found'
+                                        : `Our online catalogue showcases the variety of products we carry. Please note availability and pricing vary by depot and change daily. For latest offers, visit your local Dhamecha depot.`}
+                                </Typography>
+                            )}
+                        </div>
+
+                        {/* No Results State */}
+                        {relatedProducts.length === 0 && !selectedProduct && (
+                            <div className="text-center py-16">
+                                <svg
+                                    className="w-20 h-20 mx-auto text-grey-20 mb-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={1.5}
+                                        d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <h3 className="text-xl font-semibold text-grey-80 mb-2">No products found</h3>
+                                <p className="text-grey-60 mb-4">
+                                    We couldn&apos;t find any products matching &quot;{query}&quot;
+                                </p>
+                                <p className="text-sm text-grey-50">
+                                    Try searching with different keywords or browse our categories
+                                </p>
+                            </div>
+                        )}
+
+                        {/* Search Results Grid */}
+                        {relatedProducts.length > 0 && (
+                            <>
+                                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                                    {relatedProducts.map((product) => (
+                                        <ProductDetailCard
+                                            key={product.id}
+                                            productCode={product.productCode}
+                                            imageUrl={product.imageUrl || '/images/DefaultImage.png'}
+                                            description={product.description}
+                                            packageDescription={product.packageDescription || ''}
+                                            promotionName={product.promotionName ?? null}
+                                            unitOfSelling={product.unitOfSelling}
+                                        />
+                                    ))}
+                                </div>
+
+                                {renderPagination()}
+                            </>
+                        )}
+
+                        {/* No related products message */}
+                        {relatedProducts.length === 0 && selectedProduct && (
+                            <div className="text-center py-8">
+                                <p className="text-grey-60">No related products found</p>
+                            </div>
+                        )}
+                    </div>
                 </>
             )}
         </div>

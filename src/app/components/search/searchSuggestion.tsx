@@ -67,7 +67,7 @@ const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
             } else {
                 setSuggestions([]);
             }
-        } catch (err) {
+        } catch (_err) {
             setError('Failed to load suggestions');
             setSuggestions([]);
         } finally {
@@ -109,8 +109,8 @@ const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
         if (onSelectProduct) {
             onSelectProduct(product);
         }
-        // Navigate to search results page with the product description
-        router.push(`/search?q=${encodeURIComponent(product.description)}`);
+        // Navigate with both query and selected product ID
+        router.push(`/search?q=${encodeURIComponent(product.description)}&productId=${product.productId}`);
         onClose();
     };
 
@@ -210,7 +210,7 @@ const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
                             className="w-full px-4 py-3 text-center text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-10)] transition-colors flex items-center justify-center space-x-2 cursor-pointer"
                         >
                             <span className="text-sm font-medium">
-                                View all results for "{query}"
+                                View all results for &quot;{query}&quot;
                             </span>
                             <svg
                                 className="w-4 h-4"
