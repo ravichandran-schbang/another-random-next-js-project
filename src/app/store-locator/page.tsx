@@ -7,8 +7,8 @@ import Typography from '../components/typography';
 import StoreAccordion from '@/app/components/Store/StoreAccordion';
 
 // Constants
-const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || 'AIzaSyAhfrpm1z0LCo5XttUQ0bYXW8DCm64Z0k8';
-const API_ENDPOINT = 'https://adminportal.dhamecha.cloud/api/Dhamecha/depots-with-timing';
+const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
+const API_ENDPOINT = `${process.env.NEXT_PUBLIC_LOCATION_API_URL}/Dhamecha/depots-with-timing`;
 
 const containerStyle: React.CSSProperties = {
   width: '100%',
@@ -35,7 +35,7 @@ const useDepotsFetch = () => {
         const response = await fetch(API_ENDPOINT, {
           method: 'GET',
           headers: {
-            'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.XYdjslO9kQ5p3n8gQf2zZL5cV7mT2rD9aK4bL8nM6qP9uT1wR2xYvZ6cX9jB3hK7pM1vL4nQ6eU5cW8sD3rA9mK5tB2oN7fP1uJ6cH2qL8eW9yR4mV7dT3pF8nQ6rA9xK5mC2oL7gT1uJ9fD4zM8qP6wR3vN2xH7kT1bJ5mQ9zY4cX8fD2nG6uR1wT9sK3pM7jQ5cV8nZ2rD6`,
+            'Authorization': `Bearer ${process.env.NEXT_PUBLIC_DEPOT_API_TOKEN}`,
             'Content-Type': 'application/json',
           },
         });
