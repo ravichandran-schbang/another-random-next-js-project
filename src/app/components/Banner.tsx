@@ -278,7 +278,7 @@ const Banner: React.FC<BannerProps> = ({
                     <Image
                         height={400}
                         width={300}
-                        src={backgroundMedia?.url || "/DefaultImage.png"}
+                        src={backgroundMedia?.url || "/images/DefaultImage.png"}
                         alt={backgroundMedia?.alternativeText || "Banner background"}
                         className="absolute inset-0 w-full h-full object-cover"
                         priority

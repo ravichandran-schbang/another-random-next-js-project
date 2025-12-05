@@ -1,7 +1,7 @@
 "use client";
 
 import type { BannerData } from "@/types/Banner.type"
-import React, { useRef, useEffect } from "react"
+import React, { useRef, useEffect, useState } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Banner from "../Banner"
@@ -15,12 +15,48 @@ interface WrapperDataProps {
 
 gsap.registerPlugin(ScrollTrigger)
 
+const DESKTOP_BREAKPOINT = 1024;
+
 const WrapperData: React.FC<WrapperDataProps> = (({ BannerData, clubBenefitsData }) => {
     const sectionRef = useRef<HTMLDivElement>(null);
     const dWrapperRef = useRef<HTMLDivElement>(null);
     const clubBenefitsRef = useRef<HTMLDivElement>(null);
+    const [isDesktop, setIsDesktop] = useState(false);
 
+    // Check if viewport is desktop
     useEffect(() => {
+        const checkIsDesktop = () => {
+            setIsDesktop(window.innerWidth >= DESKTOP_BREAKPOINT);
+        };
+
+        // Initial check
+        checkIsDesktop();
+
+        // Listen for resize
+        window.addEventListener("resize", checkIsDesktop);
+
+        return () => {
+            window.removeEventListener("resize", checkIsDesktop);
+        };
+    }, []);
+
+    // GSAP Animation - Desktop only
+    useEffect(() => {
+        // Only run animation on desktop
+        if (!isDesktop) {
+            // Kill any existing ScrollTriggers when switching to mobile
+            ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+
+            // Reset styles for mobile view
+            if (dWrapperRef.current) {
+                gsap.set(dWrapperRef.current, { clearProps: "all" });
+            }
+            if (clubBenefitsRef.current) {
+                gsap.set(clubBenefitsRef.current, { clearProps: "all" });
+            }
+            return;
+        }
+
         const section = sectionRef.current;
         const dWrapper = dWrapperRef.current;
         const clubBenefits = clubBenefitsRef.current;
@@ -29,7 +65,6 @@ const WrapperData: React.FC<WrapperDataProps> = (({ BannerData, clubBenefitsData
 
         gsap.set(clubBenefits, {
             y: 500,
-            // opacity: 0,
         });
 
         const tl = gsap.timeline({
@@ -60,19 +95,17 @@ const WrapperData: React.FC<WrapperDataProps> = (({ BannerData, clubBenefitsData
         tl.fromTo(dWrapper, {
             borderRadius: "16px 300px 300px 16px"
         }, {
-            borderRadius: "0px 0px 0px ppx"
+            borderRadius: "0px 0px 0px 0px"
         },
             0.65
-        )
+        );
 
         tl.fromTo(clubBenefits,
             {
                 y: 500,
-                // opacity: 0,
             },
             {
                 y: 0,
-                // opacity: 1,
                 duration: 0.8,
                 ease: "power2.inOut",
             },
@@ -82,8 +115,27 @@ const WrapperData: React.FC<WrapperDataProps> = (({ BannerData, clubBenefitsData
         return () => {
             ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
         };
-    }, []);
+    }, [isDesktop]);
 
+    // Mobile/Tablet view - static layout without animation
+    if (!isDesktop) {
+        return (
+            <>
+                <div className="pt-[105px] lg:pt-[125px]">
+                    <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]">
+                        <Banner data={BannerData} heroBanner={false} />
+                    </div>
+                </div>
+                {(clubBenefitsData.section_cards && clubBenefitsData.section_cards.length > 0) && (
+                    <div className="custom-container mx-auto !pt-[40px] !pb-[40px]">
+                        <ClubBenefits data={clubBenefitsData} />
+                    </div>
+                )}
+            </>
+        );
+    }
+
+    // Desktop view - with GSAP animation
     return (
         <>
             <div className="gsap_main_wrapper relative h-screen overflow-hidden pt-[105px] lg:pt-[125px]" ref={sectionRef}>
