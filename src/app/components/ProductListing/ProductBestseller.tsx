@@ -171,18 +171,23 @@ const ProductBestseller: React.FC<ProductBestsellerProps> = ({ data }) => {
               )}
             </div>
 
-            <div className="w-full grid grid-cols-3 xl:grid-cols-5 gap-4">
+            <div className="w-full h-full grid grid-cols-3 xl:grid-cols-5 gap-4">
               {category.cache_data?.map((product, productIndex) => (
-                <div key={product.productCode || productIndex}>
-                  <ProductDetailCard
-                    productCode={product.productCode}
-                    imageUrl={product.imageUrl}
-                    description={product.description}
-                    packageDescription={product.packageDescription}
-                    promotionName={product.promotionName}
-                    unitOfSelling={product.unitOfSelling}
-                  />
-                </div>
+                <FadeInReveal
+                  delay={index * 0.05}
+                  key={`product-${product.productCode || index}`}
+                >
+                  <div key={product.productCode || productIndex} className="h-full">
+                    <ProductDetailCard
+                      productCode={product.productCode}
+                      imageUrl={product.imageUrl}
+                      description={product.description}
+                      packageDescription={product.packageDescription}
+                      promotionName={product.promotionName}
+                      unitOfSelling={product.unitOfSelling}
+                    />
+                  </div>
+                </FadeInReveal>
               ))}
             </div>
           </div>

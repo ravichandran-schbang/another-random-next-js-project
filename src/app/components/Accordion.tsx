@@ -40,7 +40,7 @@ export default function Accordion({
       <button
         onClick={onToggle}
         className={clsx(
-          "w-full px-4 py-3 flex items-center justify-between bg-white hover:bg-gray-100 transition-colors cursor-pointer",
+          "w-full px-4 py-3 flex items-center justify-between bg-white hover:bg-[var(--color-violet-5)] transition-colors cursor-pointer",
           isActive,
           buttonClassName
         )}

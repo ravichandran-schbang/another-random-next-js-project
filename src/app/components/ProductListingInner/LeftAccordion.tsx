@@ -1,155 +1,116 @@
+
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Accordion from "../Accordion";
 import clsx from "clsx";
+import { getCategorySlug } from "@/utils/productApi.fetch";
+import type { ProductCategory } from "@/types/products/InnerProductCatAccordian.type";
+import Typography from "../typography";
 
-type LeftAccordionProps = {
-  setactiveProduct: React.Dispatch<React.SetStateAction<string>>;
-  activeProduct: string;
-};
+interface LeftAccordionProps {
+  categories: ProductCategory[];
+  activeMainCategory: string;
+  activeSubCategory: string;
+  initialCategorySlug: string;
+  onMainCategoryChange: (categoryName: string) => void;
+  onSubCategoryChange: (subCategoryName: string) => void;
+}
 
 export default function LeftAccordion({
-  setactiveProduct,
-  activeProduct,
+  categories,
+  activeMainCategory,
+  activeSubCategory,
+  initialCategorySlug,
+  onMainCategoryChange,
+  onSubCategoryChange,
 }: LeftAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const data = [
-    {
-      title: "SOFT DRINKS",
-      count: 170,
-      data: [
-        {
-          title: "All",
-        },
-        {
-          title: "Bestsellers",
-        },
-        {
-          title: "Wines",
-        },
-        {
-          title: "Ciders",
-        },
-        {
-          title: "Beers",
-        },
-      ],
-    },
-    {
-      title: "ALCOHOL",
-      data: [
-        {
-          title: "All",
-        },
-        {
-          title: "Bestsellers",
-        },
-        {
-          title: "Wines",
-        },
-        {
-          title: "Ciders",
-        },
-        {
-          title: "Beers",
-        },
-      ],
-    },
-    {
-      title: "CONFECTIONARY",
-      data: [
-        {
-          title: "All",
-        },
-        {
-          title: "Bestsellers",
-        },
-        {
-          title: "Wines",
-        },
-        {
-          title: "Ciders",
-        },
-        {
-          title: "Beers",
-        },
-      ],
-    },
-    {
-      title: "BAKERY & SNACKS",
-      data: [
-        {
-          title: "All",
-        },
-        {
-          title: "Bestsellers",
-        },
-        {
-          title: "Wines",
-        },
-        {
-          title: "Ciders",
-        },
-        {
-          title: "Beers",
-        },
-      ],
-    },
-    {
-      title: "GROCERY",
-      data: [],
-    },
-    {
-      title: "CHILLED & FROZEN",
-      data: [],
-    },
-    {
-      title: "HOUSEHOLD",
-      data: [],
-    },
-    {
-      title: "HEALTH & BEAUTY",
-      data: [],
-    },
-    {
-      title: "BABY CARE",
-      data: [],
-    },
-    {
-      title: "PET CARE",
-      data: [],
-    },
-    {
-      title: "STATIONARY & MORE",
-      data: [],
-    },
-  ];
+  // Auto-expand the accordion that matches the initial slug on mount
+  useEffect(() => {
+    if (initialCategorySlug && categories.length > 0) {
+      const index = categories.findIndex(
+        (cat) =>
+          cat.slug === initialCategorySlug ||
+          getCategorySlug(cat.data.category.categoryName) === initialCategorySlug
+      );
+      if (index !== -1) {
+        setOpenIndex(index);
+      }
+    }
+  }, [initialCategorySlug, categories]);
+
+  // Handle accordion toggle
+  const handleAccordionToggle = (index: number, categoryName: string) => {
+    if (openIndex === index) {
+      setOpenIndex(null);
+    } else {
+      setOpenIndex(index);
+      onMainCategoryChange(categoryName);
+    }
+  };
+
+  // Handle subcategory click
+  const handleSubCategoryClick = (
+    categoryName: string,
+    subCategoryName: string
+  ) => {
+    // Ensure the main category is set when clicking subcategory
+    if (activeMainCategory !== categoryName) {
+      onMainCategoryChange(categoryName);
+    }
+    onSubCategoryChange(subCategoryName);
+  };
 
   return (
-    <div className="w-[20%] sticky top-[160px] h-full pb-10">
-      {data?.map((item, index) => (
-        <div key={"accordion" + index}>
-          <Accordion
-            title={item?.title}
-            isOpen={openIndex === index}
-            onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
-          >
-            {item?.data?.map((items, index2) => (
-              <p
+    <div className="hidden lg:block w-[22%] min-w-[220px] sticky top-[20px] h-fit pb-10">
+      <Typography variant="body-m" className="!font-semibold mb-3 text-[var(--color-grey-60)]">Product Categories</Typography>
+
+      {categories?.map((category, index) => {
+        const categoryName = category.data.category.categoryName;
+        const isActiveCategory = activeMainCategory === categoryName;
+
+        // Add "All" option at the beginning of subcategories
+        const subCategoriesWithAll = [
+          { subcategoryName: "All", subcategoryId: -1 },
+          ...(category.data.subCategory || []),
+        ];
+
+        return (
+          <div key={`accordion-${category.slug || index}`}>
+            <Accordion
+              title={categoryName}
+              isOpen={openIndex === index}
+              onToggle={() => handleAccordionToggle(index, categoryName)}
+            >
+              <div
                 className={clsx(
-                  `pb-4 cursor-pointer text-[#959595]`,
-                  activeProduct === items?.title && "text-violet-80 font-medium"
+                  "pl-2  transition-colors",
                 )}
-                key={"innertab_" + index2}
-                onClick={() => setactiveProduct(items?.title)}
               >
-                {items?.title}
-              </p>
-            ))}
-          </Accordion>
-        </div>
-      ))}
+                {subCategoriesWithAll.map((subCat, subIndex) => (
+                  <Typography
+                    variant="body-m"
+                    className={clsx(
+                      "pb-3 cursor-pointer text-sm transition-colors duration-200",
+                      activeSubCategory === subCat.subcategoryName &&
+                        isActiveCategory
+                        ? "text-[var(--color-violet-80)] !font-semibold"
+                        : "text-[var(--color-grey-40)] opacity-[0.8] hover:text-[var(--color-violet-80)]"
+                    )}
+                    key={`subcategory-${subCat.subcategoryId ?? subIndex}`}
+                    onClick={() =>
+                      handleSubCategoryClick(categoryName, subCat.subcategoryName)
+                    }
+                  >
+                    {subCat.subcategoryName}
+                  </Typography>
+                ))}
+              </div>
+            </Accordion>
+          </div>
+        );
+      })}
     </div>
   );
 }

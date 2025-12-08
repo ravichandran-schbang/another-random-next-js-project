@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import Typography from "./typography";
-import { SplitTextReveal } from "./ScrollReveal";
+// import { SplitTextReveal } from "./ScrollReveal";
 import type { ProductDetailCardProps } from "@/types/products/productsDetailsCard.type"
 
 export default function ProductDetailCard({
@@ -26,40 +26,31 @@ export default function ProductDetailCard({
 
       <div className="flex flex-col justify-between gap-4">
         <div className="">
-          <SplitTextReveal className="text-center mb-0.5" delay={0.1}>
-            <Typography variant="body-xs" className="text-center text-grey-40">
-              Product Code: {productCode}
+          <Typography variant="body-xs" className="text-center text-grey-40">
+            Product Code: {productCode}
+          </Typography>
+
+
+          <div className="!hidden lg:!block">
+            <Typography variant="body-m" className="text-center">
+              {description || "Product Name"}
             </Typography>
-          </SplitTextReveal>
-
-          <SplitTextReveal className="text-center">
-            <div className="!hidden lg:!block">
-              <Typography variant="body-m" className="text-center">
-                {description || "Product Name"}
-              </Typography>
-            </div>
-            <div className="lg:!hidden">
-              <Typography variant="body-s" className="text-center font-semibold">
-                {description || "Product Name"}
-              </Typography>
-            </div>
-
-          </SplitTextReveal>
+          </div>
+          <div className="lg:!hidden">
+            <Typography variant="body-s" className="text-center font-semibold">
+              {description || "Product Name"}
+            </Typography>
+          </div>
         </div>
 
 
 
         {packageDescription && (
-          <SplitTextReveal
-            splitType="words"
-            className="flex justify-center overflow-hidden"
-          >
-            <div className="flex justify-center mt-4">
-              <div className="bg-violet-5 py-1 px-4 rounded-md inline-block">
-                <Typography variant="body-xs" className="text-[var(--color-violet-80)]">{unitOfSelling} x {packageDescription}</Typography>
-              </div>
+          <div className="flex justify-center mt-4">
+            <div className="bg-violet-5 py-1 px-4 rounded-md inline-block">
+              <Typography variant="body-xs" className="text-[var(--color-violet-80)]">{unitOfSelling} x {packageDescription}</Typography>
             </div>
-          </SplitTextReveal>
+          </div>
         )}
       </div>
     </div>

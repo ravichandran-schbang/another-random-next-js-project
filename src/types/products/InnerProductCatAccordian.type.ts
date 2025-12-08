@@ -1,14 +1,22 @@
+export interface SubCategory {
+    categoryId?: number;
+    subcategoryId?: number;
+    subcategoryName: string;
+}
+
+export interface CategoryData {
+    category: {
+        categoryName: string;
+    };
+    subCategory: SubCategory[];
+}
+
+export interface ProductCategory {
+    name: string;
+    slug: string;
+    data: CategoryData;
+}
+
 export interface ProductCatAccordianData {
-    product_categories: Array<{
-        name: string;
-        slug: string;
-        data: {
-            category: {
-                categoryName: string;
-            };
-            subCategory: Array<{
-                subcategoryName: string;
-            }>;
-        };
-    }>;
+    data: ProductCategory[];
 }
