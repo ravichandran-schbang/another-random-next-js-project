@@ -142,7 +142,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                             .promo-slider-pagination-mobile .swiper-pagination-bullet {
                                 width: 35px;
                                 height: 3.5px;
-                                background: #D0D0D0;
+                                background: var(--color-violet-5);
                                 opacity: 1;
                                 margin: 0 !important;
                                 border-radius: 8px;
@@ -151,7 +151,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                             }
 
                             .promo-slider-pagination-mobile .swiper-pagination-bullet-active {
-                                background: #501573;
+                                background: var(--color-violet-40);
                                 width: 70px;
                                 border-radius: 4px;
                             }
@@ -182,7 +182,7 @@ const SingleImageSlider: React.FC<SwiperSliderProps> = ({
                             }
 
                             .promo-slider-pagination-desktop .swiper-pagination-bullet-active {
-                                background:var(--color-violet-80);
+                                background:var(--color-violet-40);
                                 width: 100px;
                                 border-radius: 4px;
                             }
