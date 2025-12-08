@@ -17,6 +17,24 @@ export interface ProductsResponse {
     };
 }
 
+export interface CategoryImage {
+    alternativeText: string | null;
+    url: string;
+    ext: string;
+    mime: string;
+}
+
+export interface ProductCategoryImageData {
+    product_category: string;
+    slug: string;
+    category_image_mobile: CategoryImage | null;
+    category_image_desktop: CategoryImage | null;
+}
+
+export interface ProductCategoryImagesResponse {
+    data: ProductCategoryImageData[];
+}
+
 // Common headers for all API requests
 const getHeaders = (): HeadersInit => {
     const headers: HeadersInit = {
@@ -29,6 +47,41 @@ const getHeaders = (): HeadersInit => {
 
     return headers;
 };
+
+// Fetch product category images
+export async function getProductCategoryImages(params?: {
+    page?: number;
+    pageSize?: number;
+}): Promise<ProductCategoryImagesResponse> {
+    const { page = 1, pageSize = 10 } = params || {};
+
+    const url = `${BASE_URL}/product-category-images?sort=product_category:asc&pagination[pageSize]=${pageSize}&pagination[page]=${page}&status=published&populate[category_image_mobile][fields][1]=alternativeText&populate[category_image_mobile][fields][2]=url&populate[category_image_mobile][fields][3]=ext&populate[category_image_mobile][fields][4]=mime&populate[category_image_desktop][fields][1]=alternativeText&populate[category_image_desktop][fields][2]=url&populate[category_image_desktop][fields][3]=ext&populate[category_image_desktop][fields][4]=mime`;
+
+    try {
+        if (!BASE_URL) {
+            console.error("BASE_URL is undefined. Check your .env");
+            return { data: [] };
+        }
+
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: getHeaders(),
+            next: { revalidate: 3600 },
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            console.error("API Error:", errorData);
+            throw new Error(`Failed to fetch category images: ${response.status}`);
+        }
+
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error("Error fetching category images:", error);
+        return { data: [] };
+    }
+}
 
 // Fetch all product categories
 export async function getAllProductCategories(): Promise<ProductCategory[]> {
