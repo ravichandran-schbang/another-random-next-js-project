@@ -25,6 +25,7 @@ interface ProductBestsellerData {
       unitOfSelling: number;
       promotionName: string | null;
       categoryName: string | null;
+      mainCategoryName?: string | null;
     }>
   }>
 }
@@ -35,6 +36,15 @@ interface ProductBestsellerProps {
 
 const ProductBestseller: React.FC<ProductBestsellerProps> = ({ data }) => {
   const [activeTab, setActiveTab] = useState(0);
+
+  const getCategorySlug = (categoryName: string | null | undefined): string => {
+    if (!categoryName) return 'category';
+    return categoryName
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/&/g, 'and')
+      .replace(/[^a-z0-9-]/g, '');
+  };
 
   // Return null or a loading state if no data
   if (!data) {
@@ -102,7 +112,7 @@ const ProductBestseller: React.FC<ProductBestsellerProps> = ({ data }) => {
               {data.featured_products[activeTab].listing_page_cta_title && (
                 <Button2
                   title={data.featured_products[activeTab].listing_page_cta_title}
-                  href={data.featured_products[activeTab].listing_page_cta_link || "#"}
+                  href={`/product-listing/${getCategorySlug(data.featured_products[activeTab].title)}`}
                   className="hidden lg:block"
                 />
               )}
@@ -128,8 +138,8 @@ const ProductBestseller: React.FC<ProductBestsellerProps> = ({ data }) => {
             {data.featured_products[activeTab].listing_page_cta_title && (
               <div className="mt-6 flex justify-center">
                 <Button
-                  title="View All Products"
-                  href={data.featured_products[activeTab].listing_page_cta_link || "#"}
+                  title={data.featured_products[activeTab].listing_page_cta_title || "View All Products"}
+                  href={`/product-listing/${getCategorySlug(data.featured_products[activeTab].title)}`}
                 />
               </div>
             )}
@@ -154,25 +164,30 @@ const ProductBestseller: React.FC<ProductBestsellerProps> = ({ data }) => {
                   <FadeInReveal>
                     <Button2
                       title={category.listing_page_cta_title}
-                      href={category.listing_page_cta_link || "#"}
+                      href={`/product-listing/${getCategorySlug(category.title)}`}
                     />
                   </FadeInReveal>
                 </div>
               )}
             </div>
 
-            <div className="w-full grid grid-cols-3 xl:grid-cols-5 gap-4">
+            <div className="w-full h-full grid grid-cols-3 xl:grid-cols-5 gap-4">
               {category.cache_data?.map((product, productIndex) => (
-                <div key={product.productCode || productIndex}>
-                  <ProductDetailCard
-                    productCode={product.productCode}
-                    imageUrl={product.imageUrl}
-                    description={product.description}
-                    packageDescription={product.packageDescription}
-                    promotionName={product.promotionName}
-                    unitOfSelling={product.unitOfSelling}
-                  />
-                </div>
+                <FadeInReveal
+                  delay={index * 0.05}
+                  key={`product-${product.productCode || index}`}
+                >
+                  <div key={product.productCode || productIndex} className="h-full">
+                    <ProductDetailCard
+                      productCode={product.productCode}
+                      imageUrl={product.imageUrl}
+                      description={product.description}
+                      packageDescription={product.packageDescription}
+                      promotionName={product.promotionName}
+                      unitOfSelling={product.unitOfSelling}
+                    />
+                  </div>
+                </FadeInReveal>
               ))}
             </div>
           </div>

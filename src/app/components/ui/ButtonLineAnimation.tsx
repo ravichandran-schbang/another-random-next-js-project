@@ -7,6 +7,7 @@ import Typography from "../typography";
 type ButtonProps = {
     title: string;
     href?: string;
+    onClick?: () => void;
     target?: string;
     className?: string;
     darkBGText?: boolean
@@ -14,24 +15,41 @@ type ButtonProps = {
 
 const Button = ({
     title,
-    href = "#",
+    href,
+    onClick,
     target,
     className,
     darkBGText = false,
 }: ButtonProps) => {
+    const buttonClass = clsx(
+        `cursor-pointer underline-link relative flex uppercase pb-1 items-center text-button-s`,
+        darkBGText ? 'is--alt-light text-[var(--color-violet-5)]' : 'is--alt text-[var(--color-violet-40)]',
+        className
+    );
 
-    return (
-        <Link href={href} target={target}>
+    const buttonContent = (
+        <Typography variant="button-s">
+            {title}
+        </Typography>
+    );
+
+    // If onClick is provided, render as a button
+    if (onClick) {
+        return (
             <button
-                className={clsx(
-                    `cursor-pointer underline-link relative  flex uppercase  pb-1 items-center text-button-s `,
-                    darkBGText ? 'is--alt-light text-[var(--color-violet-5)]' : 'is--alt text-[var(--color-violet-40)]',
-                    className
-                )}
+                onClick={onClick}
+                className={buttonClass}
             >
-                <Typography variant="button-s">
-                    {title}
-                </Typography>
+                {buttonContent}
+            </button>
+        );
+    }
+
+    // If href is provided, render as a link
+    return (
+        <Link href={href || "#"} target={target}>
+            <button className={buttonClass}>
+                {buttonContent}
             </button>
         </Link>
     );

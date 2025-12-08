@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ProductDetailCard from "../ProductDetailCard";
 import Typography from '../typography';
+import { FadeInReveal } from '../ScrollReveal';
 
 interface Product {
     id: number;
@@ -126,96 +127,98 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
         }
 
         return (
-            <div className="flex items-center justify-center space-x-2 mt-8">
-                <button
-                    onClick={() => handlePageChange(page - 1)}
-                    disabled={page === 1}
-                    className="group px-3 py-2 flex gap-1 items-center text-body-m text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-5)] rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--color-violet-40)]"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        className="transition-transform duration-200 group-hover:-translate-x-0.5"
-                    >
-                        <path
-                            d="M15 19.5L7.5 12L15 4.5"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                    <span>Previous</span>
-                </button>
-
-                {startPage > 1 && (
-                    <>
-                        <button
-                            onClick={() => handlePageChange(1)}
-                            className="hidden w-10 h-10 lg:flex items-center justify-center text-sm font-medium text-grey-60 hover:bg-[var(--color-violet-10)] hover:text-[var(--color-violet-80)] rounded-full transition-all duration-200"
-                        >
-                            1
-                        </button>
-                        {startPage > 2 && (
-                            <span className="text-grey-40 px-1">...</span>
-                        )}
-                    </>
-                )}
-
-                {Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i).map((pageNum) => (
+            <FadeInReveal>
+                <div className="flex items-center justify-center space-x-2 mt-8">
                     <button
-                        key={pageNum}
-                        onClick={() => handlePageChange(pageNum)}
-                        className={`hidden w-10 h-10 lg:flex items-center justify-center text-sm font-medium rounded-full transition-all duration-200 ${pageNum === page
-                            ? 'bg-[var(--color-violet-40)] text-white hover:bg-[var(--color-violet-60)] transform scale-110'
-                            : 'text-grey-60 hover:bg-[var(--color-violet-10)] hover:text-[var(--color-violet-80)] hover:scale-105'
-                            }`}
+                        onClick={() => handlePageChange(page - 1)}
+                        disabled={page === 1}
+                        className="group cursor-pointer px-3 py-2 flex gap-1 items-center text-body-m text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-5)] rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--color-violet-40)]"
                     >
-                        {pageNum}
-                    </button>
-                ))}
-
-                {endPage < totalPages && (
-                    <>
-                        {endPage < totalPages - 1 && (
-                            <span className="hidden text-grey-40 px-1">...</span>
-                        )}
-                        <button
-                            onClick={() => handlePageChange(totalPages)}
-                            className="hidden w-10 h-10 lg:flex items-center justify-center text-sm font-medium text-grey-60 hover:bg-[var(--color-violet-10)] hover:text-[var(--color-violet-80)] rounded-full transition-all duration-200"
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            className="transition-transform duration-200 group-hover:-translate-x-0.5"
                         >
-                            {totalPages}
-                        </button>
-                    </>
-                )}
+                            <path
+                                d="M15 19.5L7.5 12L15 4.5"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                        <span>Previous</span>
+                    </button>
 
-                <button
-                    onClick={() => handlePageChange(page + 1)}
-                    disabled={page === totalPages}
-                    className="group px-3 py-2 text-body-m flex gap-1 items-center text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-5)] rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--color-violet-40)]"
-                >
-                    <span>Next</span>
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    {startPage > 1 && (
+                        <>
+                            <button
+                                onClick={() => handlePageChange(1)}
+                                className="hidden w-10 h-10 lg:flex items-center justify-center text-sm font-medium cursor-pointer text-grey-60 hover:bg-[var(--color-violet-10)] hover:text-[var(--color-violet-80)] rounded-full transition-all duration-200"
+                            >
+                                1
+                            </button>
+                            {startPage > 2 && (
+                                <span className="text-grey-40 px-1">...</span>
+                            )}
+                        </>
+                    )}
+
+                    {Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i).map((pageNum) => (
+                        <button
+                            key={pageNum}
+                            onClick={() => handlePageChange(pageNum)}
+                            className={`hidden w-10 h-10 lg:flex items-center justify-center text-sm font-medium rounded-full transition-all duration-200 cursor-pointer ${pageNum === page
+                                ? 'bg-[var(--color-violet-40)] text-white hover:bg-[var(--color-violet-40)] transform scale-110'
+                                : 'text-grey-60 hover:bg-[var(--color-violet-10)] hover:text-[var(--color-violet-80)] hover:scale-105'
+                                }`}
+                        >
+                            {pageNum}
+                        </button>
+                    ))}
+
+                    {endPage < totalPages && (
+                        <>
+                            {endPage < totalPages - 1 && (
+                                <span className="hidden text-grey-40 px-1">...</span>
+                            )}
+                            <button
+                                onClick={() => handlePageChange(totalPages)}
+                                className="hidden w-10 h-10 cursor-pointer lg:flex items-center justify-center text-sm font-medium text-grey-60 hover:bg-[var(--color-violet-10)] hover:text-[var(--color-violet-80)] rounded-full transition-all duration-200"
+                            >
+                                {totalPages}
+                            </button>
+                        </>
+                    )}
+
+                    <button
+                        onClick={() => handlePageChange(page + 1)}
+                        disabled={page === totalPages}
+                        className="group cursor-pointer px-3 py-2 text-body-m flex gap-1 items-center text-[var(--color-violet-40)] hover:text-[var(--color-violet-80)] hover:bg-[var(--color-violet-5)] rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--color-violet-40)]"
                     >
-                        <path
-                            d="M9 4.5L16.5 12L9 19.5"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                </button>
-            </div>
+                        <span>Next</span>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            className="transition-transform duration-200 group-hover:translate-x-0.5"
+                        >
+                            <path
+                                d="M9 4.5L16.5 12L9 19.5"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                    </button>
+                </div>
+            </FadeInReveal>
         );
     };
 
@@ -298,15 +301,17 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
                             </div>
 
                             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                                <ProductDetailCard
-                                    key={selectedProduct.id}
-                                    productCode={selectedProduct.productCode}
-                                    imageUrl={selectedProduct.imageUrl || '/images/DefaultImage.png'}
-                                    description={selectedProduct.description}
-                                    packageDescription={selectedProduct.packageDescription || ''}
-                                    promotionName={selectedProduct.promotionName ?? null}
-                                    unitOfSelling={selectedProduct.unitOfSelling}
-                                />
+                                <FadeInReveal delay={selectedProduct.id * 0.05}>
+                                    <ProductDetailCard
+                                        key={selectedProduct.id}
+                                        productCode={selectedProduct.productCode}
+                                        imageUrl={selectedProduct.imageUrl || '/images/DefaultImage.png'}
+                                        description={selectedProduct.description}
+                                        packageDescription={selectedProduct.packageDescription || ''}
+                                        promotionName={selectedProduct.promotionName ?? null}
+                                        unitOfSelling={selectedProduct.unitOfSelling}
+                                    />
+                                </FadeInReveal>
                             </div>
                         </div>
                     )}
@@ -359,16 +364,21 @@ const SearchResults: React.FC<SearchResultsProps> = ({ initialQuery = '' }) => {
                         {relatedProducts.length > 0 && (
                             <>
                                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                                    {relatedProducts.map((product) => (
-                                        <ProductDetailCard
-                                            key={product.id}
-                                            productCode={product.productCode}
-                                            imageUrl={product.imageUrl || '/images/DefaultImage.png'}
-                                            description={product.description}
-                                            packageDescription={product.packageDescription || ''}
-                                            promotionName={product.promotionName ?? null}
-                                            unitOfSelling={product.unitOfSelling}
-                                        />
+                                    {relatedProducts.map((product, index) => (
+                                        <FadeInReveal
+                                            delay={index * 0.05}
+                                            key={`product-${product.productCode || index}`}
+                                        >
+                                            <ProductDetailCard
+                                                key={product.id}
+                                                productCode={product.productCode}
+                                                imageUrl={product.imageUrl || '/images/DefaultImage.png'}
+                                                description={product.description}
+                                                packageDescription={product.packageDescription || ''}
+                                                promotionName={product.promotionName ?? null}
+                                                unitOfSelling={product.unitOfSelling}
+                                            />
+                                        </FadeInReveal>
                                     ))}
                                 </div>
 
