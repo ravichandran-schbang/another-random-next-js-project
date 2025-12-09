@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Plus, Minus, MapPin } from "lucide-react";
 import Typography from "../typography";
+import Button from "../ui/buttonAnimation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Depot } from "../../../types/storeLocator.type";
@@ -12,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 interface StoreAccordionProps {
   depots: Depot[];
   activeDepotId: string | null;
-  onDepotClick: (depot: Depot | null) => void; // Changed to accept null
+  onDepotClick: (depot: Depot | null) => void;
   loading?: boolean;
 }
 
@@ -107,6 +108,11 @@ const StoreAccordion: React.FC<StoreAccordionProps> = ({
         }, TRANSITION_DURATION);
       }, 50);
     }
+  };
+
+  // Handle button click - prevent accordion toggle
+  const handleButtonClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
   };
 
   if (loading) {
@@ -318,25 +324,18 @@ const StoreAccordion: React.FC<StoreAccordionProps> = ({
                       </div>
 
                       {/* Buttons */}
-                      <div className="flex justify-between flex-wrap">
-                        <a
+                      <div className="flex justify-between flex-wrap gap-4 mt-6" onClick={handleButtonClick}>
+                        <Button
+                          title="GET DIRECTIONS"
                           href={depot.bried}
                           target="_blank"
-                          rel="noopener noreferrer"
-                          className="py-3 px-6 flex items-center cursor-pointer gap-2 border-[1px] border-[#6D52AD] rounded-[32px] text-base text-[#6D52AD] font-medium font-workSans tracking-[1px] mt-6"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <div className="w-2 h-2 bg-[#E3D8FF] rounded-[50%]"></div>
-                          GET DIRECTIONS
-                        </a>
-                        <a
-                          href={`tel:${depot.mobile}`}
-                          className="py-3 px-6 items-center cursor-pointer gap-2 border-[1px] border-[#6D52AD] rounded-[32px] text-base text-[#6D52AD] font-medium font-workSans tracking-[1px] mt-6 flex lg:hidden"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <div className="w-2 h-2 bg-[#E3D8FF] rounded-[50%]"></div>
-                          CALL STORE
-                        </a>
+                        />
+                        <div className="lg:hidden">
+                          <Button
+                            title="CALL STORE"
+                            href={`tel:${depot.mobile}`}
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
