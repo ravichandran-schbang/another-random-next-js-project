@@ -128,37 +128,31 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
         }, 300);
     };
 
-    // Handle suggestion click - open store locator page in new tab with search query only
     const handleSuggestionClick = (depot: Depot) => {
         setShowDropdown(false);
         setSearchValue(depot.name);
 
-        // Open store locator page in new tab with depot name as search query
         const url = `/store-locator?search=${encodeURIComponent(depot.name)}`;
         window.open(url, '_blank', 'noopener,noreferrer');
     };
 
-    // Handle form submit (search button click or enter)
+
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
 
-        // If an item is highlighted, select it
         if (highlightedIndex >= 0 && suggestions[highlightedIndex]) {
             handleSuggestionClick(suggestions[highlightedIndex]);
             return;
         }
 
         if (suggestions.length === 1) {
-            // If only one suggestion, select it
             handleSuggestionClick(suggestions[0]);
         } else if (searchValue.trim()) {
-            // Open store locator page in new tab with search query
             const url = `/store-locator?search=${encodeURIComponent(searchValue)}`;
             window.open(url, '_blank', 'noopener,noreferrer');
         }
     };
 
-    // Keyboard navigation
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (!showDropdown || suggestions.length === 0) return;
 
@@ -188,7 +182,6 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
         }
     };
 
-    // Close dropdown when clicking outside
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (
@@ -208,7 +201,6 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
         };
     }, []);
 
-    // Cleanup debounce on unmount
     useEffect(() => {
         return () => {
             if (debounceRef.current) {
@@ -310,7 +302,7 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
                             </div>
                         )}
 
-                        {/* No results message */}
+
                         {showDropdown && suggestions.length === 0 && !isLoading && searchValue.length >= 2 && (
                             <div
                                 ref={dropdownRef}
@@ -322,7 +314,7 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
                             </div>
                         )}
 
-                        {/* Error message */}
+
                         {error && (
                             <div className="absolute z-50 w-full mt-1 bg-white border border-red-200 rounded-lg shadow-lg">
                                 <div className="px-4 py-3 text-red-500 text-center text-sm">
@@ -333,7 +325,7 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
                     </div>
                 </div>
 
-                {/* Map with custom GSAP animation */}
+
                 <div ref={mapWrapperRef} className='map-wrapper'>
                     <Image
                         src="/map.svg"
