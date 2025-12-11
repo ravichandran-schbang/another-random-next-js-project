@@ -9,6 +9,8 @@ import SmoothScroll from '@/app//components/SmoothScroll';
 import { getHeaderFooterData } from '@/utils/headerFooter.fetch';
 import PageLoader from "./components/PageLoader";
 import { Suspense } from 'react';
+import { getServerSession } from "next-auth";
+import SessionProvider from '@/app/components/SessionProvider';
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -39,6 +41,7 @@ export default async function RootLayout({
 }>) {
 
   const data = await getHeaderFooterData();
+  const session = await getServerSession();
 
   return (
     <html lang="en">
@@ -48,18 +51,21 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <PageLoader />
         </Suspense>
-        <GSAPProvider>
-          <SmoothScroll>
-            {/* <ToastWrapper /> */}
-            {
-              data?.header && <Header navbarData={data.header} />
-            }
-            <main>{children}</main>
-            {
-              data?.footer && <Footer footerData={data.footer} />
-            }
-          </SmoothScroll>
-        </GSAPProvider>
+        <SessionProvider session={session}>
+          <GSAPProvider>
+            <SmoothScroll>
+              {/* <ToastWrapper /> */}
+              {
+                data?.header && <Header navbarData={data.header} />
+              }
+              <main>{children}</main>
+              {
+                data?.footer && <Footer footerData={data.footer} />
+              }
+            </SmoothScroll>
+          </GSAPProvider>
+        </SessionProvider>
+
       </body>
     </html>
   );
