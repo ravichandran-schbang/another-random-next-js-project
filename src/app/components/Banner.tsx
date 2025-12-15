@@ -15,7 +15,7 @@ import type {
 
 // Import components
 import Typography from "@/app/components/typography";
-import { FadeInReveal, LineReveal, WordReveal } from "./ScrollReveal";
+import { LineReveal, WordReveal } from "./ScrollReveal";
 import Button from "./ui/buttonAnimation";
 
 
@@ -39,7 +39,7 @@ const RenderCenterVariant: React.FC<CenterVariantProps> = ({
                 )}
 
                 {data?.sub_title && (
-                    <WordReveal stagger={0.05} duration={0.6}>
+                    <WordReveal stagger={0.05} duration={0.6} start="top bottom" >
                         <Typography
                             variant="h2-s"
                             className="text-white mb-4 tracking-[1.96px]"
@@ -48,7 +48,7 @@ const RenderCenterVariant: React.FC<CenterVariantProps> = ({
                     </WordReveal>
                 )}
 
-                <WordReveal stagger={0.05} duration={0.6}>
+                <WordReveal stagger={0.05} duration={0.6} start="top bottom">
                     <Typography
                         variant={heroBanner ? "h1" : "h2-l"}
                         className="text-white mb-4"
@@ -88,18 +88,18 @@ const RenderRightVariant: React.FC<RightVariantProps> = ({
     listRef,
 }) => {
     const hasPointers = data?.section_pointers && data.section_pointers.length > 0;
-    const alignmentClass = hasPointers ? "text-left" : "text-center md:text-left";
+    const alignmentClass = hasPointers ? "text-left" : "text-center lg:text-left";
 
     return (
         <div className="relative z-10 flex items-center h-full px-4 sm:px-6 lg:px-8">
             <div className="container mx-auto h-full pt-3">
-                <div className="mx-auto w-full flex h-full gap-5 md:gap-20 items-end md:items-center justify-end">
-                    <div className="text-white md:max-w-2xl pb-8 md:pb-0 md:text-left">
+                <div className="mx-auto w-full flex h-full gap-5 lg:gap-20 items-end lg:items-center justify-center lg:justify-end">
+                    <div className="text-white text-center  lg:max-w-2xl pb-8 lg:pb-0 lg:text-left">
                         <WordReveal stagger={0.15} duration={0.6}>
                             {data?.title && (
                                 <Typography
                                     variant="h2-l"
-                                    className={clsx("text-white mb-3 md:mb-6", alignmentClass)}
+                                    className={clsx("text-white  mb-3 lg:mb-6 w-full", alignmentClass)}
                                     dangerouslySetInnerHTML={{ __html: data.title }}
                                 />
                             )}
@@ -109,7 +109,7 @@ const RenderRightVariant: React.FC<RightVariantProps> = ({
                             <Typography
                                 variant="body-l"
                                 className={clsx(
-                                    data?.description && "text-white/90 mb-3 md:mb-6",
+                                    data?.description && "text-white/90 mb-3 lg:mb-6",
                                     alignmentClass
                                 )}
                                 dangerouslySetInnerHTML={{ __html: data?.description || "" }}
@@ -118,7 +118,7 @@ const RenderRightVariant: React.FC<RightVariantProps> = ({
 
                         {hasPointers && (
                             <LineReveal delay={0.7}>
-                                <ul ref={listRef} className="space-y-3 mb-3 md:mb-8">
+                                <ul ref={listRef} className="space-y-3 mb-3 lg:mb-8">
                                     {data?.section_pointers?.map((item, index) => (
                                         <li
                                             key={item?.id || index}
@@ -150,7 +150,7 @@ const RenderRightVariant: React.FC<RightVariantProps> = ({
                         {data?.section_cta?.link && data?.section_cta?.title && (
                             <div
                                 ref={buttonRef}
-                                className={clsx("opacity-0 !text-center md:!text-left mt-3", alignmentClass)}
+                                className={clsx("opacity-0 !text-center lg:!text-left mt-3", alignmentClass)}
                             >
                                 <Button
                                     href={data.section_cta.link}
@@ -193,7 +193,7 @@ const Banner: React.FC<BannerProps> = ({
 
     // Mobile detection
     useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 768);
+        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
         checkMobile();
         window.addEventListener("resize", checkMobile);
         return () => window.removeEventListener("resize", checkMobile);
@@ -251,60 +251,58 @@ const Banner: React.FC<BannerProps> = ({
     const isVideoBackground = data.background_type === "video";
 
     return (
-        <FadeInReveal delay={0.15}>
-            <div
-                className={clsx(
-                    "relative w-full h-[calc(100vh-140px)] md:h-[calc(100vh-180px)] overflow-hidden md:rounded-[24px]",
-                    roundedEdge && "rounded-3xl",
-                    mainClassName
-                )}
-            >
-                {/* Background Media */}
-                {isVideoBackground && backgroundMedia?.url ? (
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="absolute top-0 left-0 w-full h-full object-cover"
-                    >
-                        <source
-                            src={backgroundMedia.url}
-                            type={backgroundMedia?.mime || "video/mp4"}
-                        />
-                        Your browser does not support the video tag.
-                    </video>
-                ) : (
-                    <Image
-                        height={400}
-                        width={300}
-                        src={backgroundMedia?.url || "/images/DefaultImage.png"}
-                        alt={backgroundMedia?.alternativeText || "Banner background"}
-                        className="absolute inset-0 w-full h-full object-cover"
-                        priority
+        <div
+            className={clsx(
+                "relative w-full h-[calc(100vh-140px)] md:h-[calc(100vh-140px)] lg:h-[calc(100vh-160px)] overflow-hidden",
+                roundedEdge ? "lg:rounded-3xl" : "",
+                mainClassName, heroBanner ? 'md:rounded-3xl' : ''
+            )}
+        >
+            {/* Background Media */}
+            {isVideoBackground && backgroundMedia?.url ? (
+                <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="absolute top-0 left-0 w-full h-full object-cover"
+                >
+                    <source
+                        src={backgroundMedia.url}
+                        type={backgroundMedia?.mime || "video/mp4"}
                     />
-                )}
+                    Your browser does not support the video tag.
+                </video>
+            ) : (
+                <Image
+                    height={400}
+                    width={300}
+                    src={backgroundMedia?.url || "/images/DefaultImage.png"}
+                    alt={backgroundMedia?.alternativeText || "Banner background"}
+                    className="absolute inset-0 w-full h-full object-cover object-top"
+                    priority
+                />
+            )}
 
-                {/* Overlay for mobile readability */}
-                <div className="lg:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(19,0,30,0)_15.21%,rgba(19,0,30,0.4)_37.02%)]" />
+            {/* Overlay for mobile readability */}
+            <div className={clsx("lg:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(19,0,30,0)_15.21%,rgba(19,0,30,0.4)_37.02%)]", heroBanner ? 'md:rounded-3xl' : '')} />
 
-                {/* Render variant-specific content */}
-                {data.variant === "center" ? (
-                    <RenderCenterVariant
-                        data={data}
-                        buttonRef={buttonRef}
-                        heroBanner={heroBanner}
-                        centerVariantDesc={centerVariantDesc}
-                    />
-                ) : (
-                    <RenderRightVariant
-                        data={data}
-                        buttonRef={buttonRef}
-                        listRef={listRef}
-                    />
-                )}
-            </div>
-        </FadeInReveal>
+            {/* Render variant-specific content */}
+            {data.variant === "center" ? (
+                <RenderCenterVariant
+                    data={data}
+                    buttonRef={buttonRef}
+                    heroBanner={heroBanner}
+                    centerVariantDesc={centerVariantDesc}
+                />
+            ) : (
+                <RenderRightVariant
+                    data={data}
+                    buttonRef={buttonRef}
+                    listRef={listRef}
+                />
+            )}
+        </div>
     );
 };
 
