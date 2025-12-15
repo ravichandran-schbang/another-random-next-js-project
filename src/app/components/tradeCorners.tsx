@@ -215,11 +215,11 @@ const TradeCorners: React.FC<TradeProps> = ({ data }) => {
                                                                 />
 
                                                             </div>
-                                                            <div className='trade-info-wrapper md:w-[80%] pr-2.5 flex flex-col justify-between h-full gap-3.5'>
+                                                            <div className='trade-info-wrapper xl:w-[75%] pr-2.5 flex flex-col justify-between h-full gap-3.5'>
 
                                                                 <Typography variant='h3' className='mb-2 text-[var(--color-violet-40)]'>{trade.title}</Typography>
                                                                 <Typography variant='body-l' className='mb-5'>{trade.date}</Typography>
-                                                                <Typography variant='body-m' className='text-[var(--color-grey-60)]' dangerouslySetInnerHTML={{ __html: trade.description }}></Typography>
+                                                                <Typography variant='body-m' className='text-[var(--color-grey-60)] xl:w-[85%]' dangerouslySetInnerHTML={{ __html: trade.description }}></Typography>
 
                                                             </div>
                                                         </div>

@@ -23,7 +23,7 @@ export default async function page() {
         <div className=" min-h-screen mt-[105px] lg:mt-[135px]">
             {section_one && (
                 <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[18px] !pb-[40px] lg:!pb-[60px]">
-                    <Banner data={section_one} centerVariantDesc="!hidden" />
+                    <Banner data={section_one} heroBanner={true} centerVariantDesc="!hidden" />
                 </div>
             )}
 
@@ -47,7 +47,7 @@ export default async function page() {
 
             {section_five && (
                 <div className="w-full lg:px-[80px] mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
-                    <SecondaryBanner data={section_five} centerVariantDesc="!hidden" />
+                    <SecondaryBanner data={section_five} heroBanner={false} roundedEdge={true} centerVariantDesc="!hidden" />
                 </div>
             )}
 

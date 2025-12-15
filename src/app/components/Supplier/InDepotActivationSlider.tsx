@@ -617,12 +617,15 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
                                 <div className="progress-sub-foreground"></div>
                             </div>
                         </div>
-                        <div className="arrow arrow-left" onClick={handlePrev}>
-                            <ArrowLeft className="w-[40px] h-[40px]" />
+                        <div className="flex  items-center justify-between">
+                            <div className="arrow arrow-left" onClick={handlePrev}>
+                                <ArrowLeft className="w-[40px] h-[40px]" />
+                            </div>
+                            <div className="arrow arrow-right" onClick={handleNext}>
+                                <ArrowRight className="w-[40px] h-[40px]" />
+                            </div>
                         </div>
-                        <div className="arrow arrow-right" onClick={handleNext}>
-                            <ArrowRight className="w-[40px] h-[40px]" />
-                        </div>
+
 
                     </div>
                 </div>

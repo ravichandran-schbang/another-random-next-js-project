@@ -48,7 +48,7 @@ export default function OurValues({ data }: { data: OurValuesProps }) {
 
       {/* Mobile: Swiper */}
       {section_cards?.length > 0 && (
-        <div className="block md:hidden ml-5">
+        <div className="block lg:hidden ml-5">
           <Swiper
             modules={[Pagination]}
             spaceBetween={10}
@@ -68,14 +68,14 @@ export default function OurValues({ data }: { data: OurValuesProps }) {
                       width={64}
                       height={64}
                       alt={item?.logo?.alternativeText || "icon"}
-                      className="w-[40px] h-[40px] md:w-[64px] md:h-[64px]"
+                      className="w-[40px] h-[40px] lg:w-[64px] lg:h-[64px]"
                     />
                   )}
                   <div>
                     {item?.title && (
                       <Typography
                         variant="body-xl"
-                        className="md:my-2 !font-medium"
+                        className="lg:my-2 !font-medium"
                       >
                         {item.title}
                       </Typography>
@@ -94,7 +94,7 @@ export default function OurValues({ data }: { data: OurValuesProps }) {
       )}
 
       {/* Desktop: Grid */}
-      <div className="hidden md:grid grid-cols-3 gap-[30px] lg:gap-[56px] mt-8 custom-container mx-auto">
+      <div className="hidden lg:grid grid-cols-3 gap-[30px] lg:gap-[56px] mt-8 custom-container mx-auto">
         {section_cards?.map((item, index) => (
           <div key={"second" + index}>
             {item?.logo?.url && (
