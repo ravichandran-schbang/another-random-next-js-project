@@ -1,6 +1,6 @@
 // import { notFound } from "next/navigation";
 
-export const getDataBySlug = async (slug: string | null) => {
+export const getDataBySlug = async (slug: string | null, getMeta: boolean = false) => {
 
     try {
 
@@ -19,7 +19,10 @@ export const getDataBySlug = async (slug: string | null) => {
         }
         const result = await response.json();
 
-        if (result?.data?.[0]?.layouts?.[0]) {
+        if (getMeta && result?.data?.[0]?.seo) {
+            return result?.data?.[0]?.seo;
+        }
+        else if (result?.data?.[0]?.layouts?.[0]) {
             return result.data[0].layouts[0];
         }
         else {
