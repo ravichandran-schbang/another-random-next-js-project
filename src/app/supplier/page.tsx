@@ -27,7 +27,7 @@ export default async function Supplier() {
         <div className='min-h-screen mt-[105px] lg:mt-[135px] overflow-hidden'>
 
             {
-                section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto !pt-[0px] !pb-[40px] !lg:pb-[60px]"><Banner data={section_one} /></div> : null
+                section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto !pt-[0px] !pb-[40px] !lg:pb-[60px]"><Banner data={section_one} heroBanner={true} /></div> : null
             }
 
             {
@@ -52,7 +52,7 @@ export default async function Supplier() {
             }
 
             {
-                section_seven ? <div className="w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_seven} /></div> : null
+                section_seven ? <div className="w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_seven} heroBanner={false} roundedEdge={true} /></div> : null
             }
 
             {

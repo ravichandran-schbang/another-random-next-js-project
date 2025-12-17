@@ -24,7 +24,7 @@ const CompanyDescription: React.FC<companyDescriptionProps> = ({ data }) => {
                 data.title ? (
                     <FadeInReveal>
                         <div className="flex flex-col items-start justify-center">
-                            <div className="w-full text-left">
+                            <div className="w-full text-left lg:w-[100%] xl:[80%] 2xl:w-[75%] ">
                                 <SplitTextReveal splitType="words" stagger={0.05}>
                                     <Typography
                                         variant="h2-l"

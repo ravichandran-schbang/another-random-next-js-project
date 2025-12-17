@@ -131,7 +131,7 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                 <div className='w-full'>
                     <div className='custom-container mx-auto'>
                         {/* Header */}
-                        <div className='mb-12 md:mb-16'>
+                        <div className='mb-12 lg:mb-16'>
                             <SplitTextReveal splitType="words" stagger={0.05}>
                                 <Typography variant='h2-s' className={clsx(`mb-2 uppercase text-gray-500 text-sm font-semibold tracking-wider`)}>
                                     {data?.title || 'TESTIMONIALS'}
@@ -145,7 +145,7 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                             </WordReveal>
                         </div>
 
-                        <div className="w-full md:w-[95%] lg:w-[90%] mx-auto">
+                        <div className="w-full md:w-[95%] lg:w-[100%] xl:w-[90%] mx-auto">
                             <div className='flex gap-6 lg:gap-10 items-center'>
                                 <Swiper
                                     modules={[Autoplay, Thumbs, FreeMode]}
@@ -179,15 +179,15 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                                 >
                                     {testimonials.map((testimonial, index) => (
                                         <SwiperSlide key={testimonial.id || index}>
-                                            <div className={clsx('w-full mx-auto flex flex-col md:flex-row items-start justify-center gap-7', activeIndex === index ? 'opacity-100' : 'opacity-50')}>
-                                                <div className='main_image_wrapper w-full h-full md:w-[80%] '>
+                                            <div className={clsx('w-full mx-auto flex flex-col lg:flex-row items-start justify-center gap-7', activeIndex === index ? 'opacity-100' : 'opacity-50')}>
+                                                <div className='main_image_wrapper w-full h-full lg:w-[300px] lg:h-[300px] xl:h-full xl:w-[80%]'>
                                                     {testimonial?.media_desktop?.url ? (
                                                         <Image
                                                             src={testimonial.media_desktop.url}
                                                             alt={testimonial.media_desktop.alternativeText || testimonial.owner_name || 'Testimonial'}
                                                             width={300}
                                                             height={300}
-                                                            className='md:max-w-none w-full h-full object-cover rounded-3xl '
+                                                            className='xl:max-w-none w-full h-full object-cover rounded-3xl '
                                                         />
                                                     ) : (
                                                         <Image
@@ -195,11 +195,11 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                                                             alt={'Testimonial'}
                                                             width={300}
                                                             height={300}
-                                                            className='md:max-w-none w-full h-full object-cover rounded-3xl '
+                                                            className='xl:max-w-none w-full h-full object-cover rounded-3xl object-center'
                                                         />
                                                     )}
                                                 </div>
-                                                <div className='content_wrapper'>
+                                                <div className='content_wrapper lg:w-[80%] xl:w-full'>
                                                     <div className="description">
                                                         <Typography variant='body-xl' className='mb-5 text-[var(--color-grey-60)]' dangerouslySetInnerHTML={{ __html: testimonial.description ?? "" }}></Typography>
                                                     </div>
@@ -215,7 +215,7 @@ const TestimonialSlider: React.FC<TestimonialProps> = ({ data }) => {
                         </div>
                     </div>
 
-                    <div className='hidden md:block'>
+                    <div className='hidden lg:block'>
                         <div className='mt-16 relative after:content-empty after:block after:w-full after:h-[1px] after:border-t-[var(--color-violet-10)] after:border-b-[var(--color-violet-10)] after:border-b-[1px] after:absolute after:top-[16px]'>
                             {isMounted && (
                                 <Swiper

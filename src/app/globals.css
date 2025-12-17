@@ -216,7 +216,7 @@ body {
   font-size: var(--text-h1-size);
   font-weight: 400;
   line-height: 110%;
-  letter-spacing: -2%;
+  letter-spacing: -1.24px;
 }
 
 .text-h1 i {
@@ -225,7 +225,7 @@ body {
   font-weight: 400;
   font-style: italic;
   line-height: 110%;
-  letter-spacing: 0%;
+  letter-spacing: -1.24px;
 }
 
 .text-h1-italic {
@@ -234,7 +234,7 @@ body {
   font-weight: 400;
   font-style: italic;
   line-height: 110%;
-  letter-spacing: 0%;
+  letter-spacing: -1.24px;
 }
 
 .text-h2-l {
@@ -242,7 +242,7 @@ body {
   font-size: var(--text-h2-l-size);
   font-weight: 400;
   line-height: 140%;
-  letter-spacing: -2%;
+  letter-spacing: -0.96px;
 }
 
 .text-h2-l i {
@@ -250,7 +250,7 @@ body {
   font-size: var(--text-h2-l-size);
   font-weight: 400;
   line-height: 140%;
-  letter-spacing: -2%;
+  letter-spacing: -0.96px;
   /* color: var(--color-violet-40); */
 }
 
@@ -261,7 +261,7 @@ body {
   /* Regular */
   font-style: italic;
   line-height: 140%;
-  letter-spacing: -2%;
+  letter-spacing: -0.96px;
 }
 
 .text-h2-m {
@@ -270,7 +270,7 @@ body {
   font-weight: 400;
   /* Regular */
   line-height: 140%;
-  letter-spacing: -1%;
+  letter-spacing: -0.4px;
 }
 
 .text-h2-s {
@@ -278,7 +278,7 @@ body {
   font-size: var(--text-h2-s-size);
   font-weight: 500;
   line-height: 140%;
-  letter-spacing: 14%;
+  letter-spacing: 1.96px;
   text-transform: uppercase;
 }
 
@@ -287,7 +287,7 @@ body {
   font-size: var(--text-h3-size);
   font-weight: 400;
   line-height: 160%;
-  letter-spacing: -2%;
+  letter-spacing: -0.64px;
 }
 
 /* Body Text */
@@ -296,7 +296,7 @@ body {
   font-size: var(--text-body-xl-size);
   font-weight: 400;
   line-height: 170%;
-  letter-spacing: -2%;
+  letter-spacing: -0.48px;
 }
 
 .text-body-l {
@@ -312,7 +312,6 @@ body {
   font-size: var(--text-body-l-size);
   font-weight: 500;
   line-height: 160%;
-  /* letter-spacing: 0%; */
 }
 
 .text-body-m {
@@ -320,7 +319,6 @@ body {
   font-size: var(--text-body-m-size);
   font-weight: 400;
   line-height: 160%;
-  letter-spacing: 0%;
 }
 
 .text-body-s {
@@ -344,7 +342,7 @@ body {
   font-size: var(--text-button-m-size);
   font-weight: 500;
   line-height: 120%;
-  letter-spacing: 0%;
+  letter-spacing: 1px;
 }
 
 .text-button-s {
@@ -352,7 +350,7 @@ body {
   font-size: var(--text-button-s-size);
   font-weight: 500;
   line-height: 140%;
-  letter-spacing: 14%;
+  letter-spacing: 1.96px;
 }
 
 .text-nav-item {
@@ -369,7 +367,7 @@ body {
   font-size: var(--text-stat-number-size);
   font-weight: 400;
   line-height: 120%;
-  letter-spacing: -5%;
+  letter-spacing: -3.8px;
 }
 
 .text-stat-label {
@@ -377,7 +375,6 @@ body {
   font-size: var(--text-stat-label-size);
   font-weight: 500;
   line-height: 160%;
-  letter-spacing: 0%;
 }
 
 /* Custom Container */

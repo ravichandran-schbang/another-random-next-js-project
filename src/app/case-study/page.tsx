@@ -20,7 +20,7 @@ export default async function page() {
 
         {section_two && (
           <div className="pb-[80px] md:pb-[100px]">
-            <FadeInReveal>
+            <FadeInReveal once={true} start="top bottom">
               <Banner data={section_two} heroBanner={false} roundedEdge={true} />
             </FadeInReveal>
           </div>
@@ -29,7 +29,7 @@ export default async function page() {
 
       {section_three && (
         <div >
-          <FadeInReveal>
+          <FadeInReveal once={true} start="top bottom">
             <DownloadAppImage data={section_three} />
           </FadeInReveal>
         </div>
