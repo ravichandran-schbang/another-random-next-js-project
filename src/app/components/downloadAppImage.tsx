@@ -46,7 +46,7 @@ const DownloadAppImage: React.FC<AppInfoProps> = ({ data }) => {
         <>
 
             <div
-                className='relative w-full min-h-[500px] h-full overflow-hidden py-[40px] lg:py-[60px]'>
+                className='relative w-full min-h-[550px] lg:min-h-[500px] h-full overflow-hidden py-[40px] lg:py-[60px]'>
                 <div className='absolute top-0 left-0 w-full h-full z-0'>
                     <Image
                         src={data?.section_bg_media_desktop?.url || '/images/downloadBg.png'}
@@ -74,7 +74,7 @@ const DownloadAppImage: React.FC<AppInfoProps> = ({ data }) => {
                             {data?.title}
                         </Typography>
 
-                        <div className='max-w-[310px] w-full h-auto flex justify-between items-center mt-6 lg:mt-12'>
+                        <div className='max-w-[350px] w-full h-auto flex justify-between items-center gap-2 mt-6 lg:mt-12'>
                             {/* Android + Apple Button  */}
                             {
                                 data?.section_cta?.length > 0 && (
@@ -129,27 +129,27 @@ const DownloadAppImage: React.FC<AppInfoProps> = ({ data }) => {
                                 width={118}
                                 height={118}
                                 alt='QrCode Image'
-                                className='hidden md:block w-[120px] h-[120px] object-cover'
+                                className='hidden lg:block w-[120px] h-[120px] object-cover'
                             />
                         </div>
                     </div>
 
                 </div>
                 {/* Right Side  */}
-                <div className='absolute bottom-0 -right-[16%] lg:right-[15%] w-[310px] lg:w-auto h-auto'>
+                <div className='absolute bottom-0 -right-[16%] md:right-0 xl:right-[8%] w-[310px] md:w-[510px] lg:w-[630px] xl:w-auto h-auto'>
                     <Image
                         src={data.container_media_mobile.url}
                         width={330}
                         height={500}
                         alt='Hand Image'
-                        className='block lg:hidden w-full h-full object-cover'
+                        className='block md:hidden w-full h-full object-cover'
                     />
                     <Image
                         src={data.container_media_desktop.url}
                         width={770}
                         height={500}
                         alt='Hand Image'
-                        className='hidden lg:block w-full h-full lg:w-[770px] lg:h-[500px] object-cover'
+                        className='hidden md:block w-full h-full lg:w-[770px] lg:h-[500px] object-cover'
                     />
                 </div>
             </div>

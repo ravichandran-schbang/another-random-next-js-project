@@ -88,11 +88,11 @@ const Header = ({ navbarData }: HeaderComponentProps) => {
 
         {/* Main Header */}
         <header className="bg-background border-b border-grey-10">
-          <div className="custom-container mx-auto">
+          <div className="w-full px-[20px] lg:px-[40px] mx-auto">
             <div className="flex items-center justify-between h-16 lg:h-20">
               {/* Mobile/Tablet Menu Button - Visible on tablets and below */}
               <button
-                className="lg:hidden relative w-10 h-10 flex items-center justify-center focus:outline-none"
+                className="xl:hidden relative w-10 h-10 flex items-center justify-center focus:outline-none"
                 onClick={toggleMenu}
                 aria-label="Toggle menu"
                 aria-expanded={isMenuOpen}
@@ -101,39 +101,65 @@ const Header = ({ navbarData }: HeaderComponentProps) => {
                   {/* Animated Hamburger Lines */}
                   <span
                     className={`block h-0.5 w-full bg-current transform transition-all duration-300 ease-in-out origin-center ${isMenuOpen
-                        ? 'rotate-45 translate-y-[10px] bg-violet-80 rounded-2xl'
-                        : 'translate-y-0 rounded-2xl'
+                      ? 'rotate-45 translate-y-[10px] bg-violet-80 rounded-2xl'
+                      : 'translate-y-0 rounded-2xl'
                       }`}
                   />
                   <span
                     className={`block h-0.5 w-full bg-current transition-all duration-200 ease-in-out ${isMenuOpen
-                        ? 'opacity-0 bg-violet-80'
-                        : 'opacity-100 rounded-2xl'
+                      ? 'opacity-0 bg-violet-80'
+                      : 'opacity-100 rounded-2xl'
                       }`}
                   />
                   <span
                     className={`block h-0.5 w-full bg-current transform transition-all duration-300 ease-in-out origin-center ${isMenuOpen
-                        ? '-rotate-45 -translate-y-[6px] bg-violet-80 rounded-2xl'
-                        : 'translate-y-0 rounded-2xl'
+                      ? '-rotate-45 -translate-y-[6px] bg-violet-80 rounded-2xl'
+                      : 'translate-y-0 rounded-2xl'
                       }`}
                   />
                 </div>
               </button>
 
-              {/* Logo */}
-              <Link href="/" className="flex items-center space-x-2">
-                <Image
-                  src={navbarData.header_logo.image.url ? navbarData.header_logo.image.url : "/Dhamechalogo.png"}
-                  alt="logo"
-                  width={173}
-                  height={34}
-                  className="w-35 sm:w-40 lg:w-44"
-                  objectPosition="center"
-                />
-              </Link>
+
+              <div className='flex gap-8.5 items-center  h-full'>
+                {/* Logo */}
+                <Link href="/" className="flex items-center space-x-2">
+                  <Image
+                    src={navbarData.header_logo.image.url ? navbarData.header_logo.image.url : "/Dhamechalogo.png"}
+                    alt="logo"
+                    width={173}
+                    height={34}
+                    className="w-35 sm:w-40 lg:w-44"
+                    objectPosition="center"
+                  />
+                </Link>
+
+                {/* Desktop Navigation - Hidden on tablets and below */}
+                <nav className="hidden xl:flex items-center space-x-6 xl:space-x-8">
+                  {navbarData.nav_menus.map((item) => (
+                    <Link
+                      key={item.title}
+                      href={item.link ? item.link : '/'}
+                      className={`transition-colors hover:text-violet-80 ${isActive(item.link ? item.link : '/')
+                        ? 'text-violet-80 font-medium'
+                        : 'text-foreground'
+                        }`}
+                    >
+                      <AnimateTextOnHover
+                        staggered
+                        activeHover={isActive(item.link ? item.link : '/')}
+                        className="nav text-nav-item"
+                      >
+                        {item.title}
+                      </AnimateTextOnHover>
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+
 
               {/* Mobile Search and Login Icons */}
-              <div className='md:hidden flex gap-4'>
+              <div className='xl:hidden flex gap-4'>
                 {/* Search Icon Button */}
                 <button
                   ref={searchButtonRef}
@@ -192,30 +218,10 @@ const Header = ({ navbarData }: HeaderComponentProps) => {
                 </Link>
               </div>
 
-              {/* Desktop Navigation - Hidden on tablets and below */}
-              <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-                {navbarData.nav_menus.map((item) => (
-                  <Link
-                    key={item.title}
-                    href={item.link ? item.link : '/'}
-                    className={`transition-colors hover:text-violet-80 ${isActive(item.link ? item.link : '/')
-                        ? 'text-violet-80 font-medium'
-                        : 'text-foreground'
-                      }`}
-                  >
-                    <AnimateTextOnHover
-                      staggered
-                      activeHover={isActive(item.link ? item.link : '/')}
-                      className="nav text-nav-item"
-                    >
-                      {item.title}
-                    </AnimateTextOnHover>
-                  </Link>
-                ))}
-              </nav>
+
 
               {/* Desktop Search and Login - Hidden on tablets and below */}
-              <div className="hidden lg:flex items-center space-x-4">
+              <div className="hidden xl:flex items-center space-x-4">
                 {/* Desktop Search Bar */}
                 <SearchInput containerClassName="w-48 xl:w-64" />
 
@@ -261,8 +267,8 @@ const Header = ({ navbarData }: HeaderComponentProps) => {
         <div
           ref={mobileSearchRef}
           className={`md:hidden bg-white border-b border-grey-10 transition-all duration-300 ease-in-out relative z-[60] ${isMobileSearchOpen
-              ? 'max-h-20 opacity-100 overflow-visible'
-              : 'max-h-0 opacity-0 overflow-hidden'
+            ? 'max-h-20 opacity-100 overflow-visible'
+            : 'max-h-0 opacity-0 overflow-hidden'
             }`}
         >
           <div className="px-4 py-3">
@@ -279,8 +285,8 @@ const Header = ({ navbarData }: HeaderComponentProps) => {
       {/* Mobile/Tablet Navigation Menu - Fixed positioning - z-40 below search */}
       <div
         className={`lg:hidden fixed inset-x-0 bg-white border-t border-grey-10 h-full shadow-lg transition-all duration-300 ease-in-out z-40 ${isMenuOpen
-            ? 'max-h-screen opacity-100 visible'
-            : 'max-h-0 opacity-0 invisible overflow-hidden'
+          ? 'max-h-screen opacity-100 visible'
+          : 'max-h-0 opacity-0 invisible overflow-hidden'
           }`}
         style={{
           top: isMobileSearchOpen

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Typography from '@/app/components/typography';
-import { ChevronDown } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import Image from 'next/image';
 import { DataProps } from "@/types/headerFooter.type";
 
@@ -21,20 +21,34 @@ interface AccordionSectionProps {
 
 const AccordionSection = ({ title, children, isOpen, onClick }: AccordionSectionProps) => {
     return (
-        <div className="border-b border-[var(--color-violet-40)] md:border-0">
+        <div className="">
             <button
-                className="flex justify-between items-center w-full py-4 md:py-0 md:cursor-default"
+                className="flex justify-between items-center w-full py-4 lg:py-0 lg:cursor-default"
                 onClick={onClick}
             >
                 <Typography variant="h2-s" className="text-[var(--color-violet-5)] uppercase tracking-wider">
                     {title}
                 </Typography>
-                <ChevronDown
-                    className={`w-5 h-5 text-[var(--color-violet-5)] transition-transform md:hidden ${isOpen ? 'rotate-180' : ''}`}
-                />
+                <div className="lg:hidden relative w-5 h-5 flex items-center justify-center">
+                    <Plus
+                        className={`w-5 h-5 text-[var(--color-violet-5)] absolute transition-all duration-300 ease-in-out ${isOpen ? 'opacity-0 rotate-90 scale-0' : 'opacity-100 rotate-0 scale-100'
+                            }`}
+                    />
+                    <Minus
+                        className={`w-5 h-5 text-[var(--color-violet-5)] absolute transition-all duration-300 ease-in-out ${isOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-0'
+                            }`}
+                    />
+                </div>
             </button>
-            <div className={`overflow-hidden transition-all duration-300 md:block ${isOpen ? 'max-h-96 pb-4' : 'max-h-0 md:max-h-none'}`}>
-                {children}
+            <div
+                className={`grid transition-all duration-300 ease-in-out lg:block ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 lg:opacity-100'
+                    }`}
+            >
+                <div className="overflow-hidden">
+                    <div className={`pb-4 ${isOpen ? 'pt-0' : ''}`}>
+                        {children}
+                    </div>
+                </div>
             </div>
         </div>
     );
@@ -42,7 +56,7 @@ const AccordionSection = ({ title, children, isOpen, onClick }: AccordionSection
 
 export default function Footer({ footerData }: FooterProps) {
     // const [email, setEmail] = useState('');
-    const [openSections, setOpenSections] = useState<Record<string | number, boolean>>({});
+    const [openSection, setOpenSection] = useState<string | number | null>(null);
 
     // const handleSubscribe = (e: React.FormEvent) => {
     //     e.preventDefault();
@@ -50,19 +64,16 @@ export default function Footer({ footerData }: FooterProps) {
     // };
 
     const toggleSection = (index: string | number) => {
-        setOpenSections(prev => ({
-            ...prev,
-            [index]: !prev[index]
-        }));
+        setOpenSection(prev => prev === index ? null : index);
     };
 
     return (
-        <footer className="bg-gradient-to-r from-[#351646] via-[#5a367a] to-[#743795]">
+        <footer className="" style={{ background: 'linear-gradient(299deg, #351646 -5.65%, #743795 103.85%)' }}>
 
-            <div className="w-full px-5 md:px-10 pt-12 pb-[25px]">
+            <div className="w-full px-5 lg:px-10 pt-12 pb-[25px]">
                 <div className="grid grid-cols-1 lg:gap-5 lg:grid-cols-12">
                     {/* Company Info Column */}
-                    <div className="lg:col-span-3 md:pr-[2rem] mb-0 lg:mb-0">
+                    <div className="lg:col-span-3 lg:pr-[2rem] mb-0 lg:mb-0">
                         <Image
                             alt="Dhamecha"
                             src={footerData?.footer_logo_section?.footer_logo?.url ? footerData.footer_logo_section.footer_logo.url : "/dhamecha-footer-logo.svg"}
@@ -134,14 +145,14 @@ export default function Footer({ footerData }: FooterProps) {
                     </div>
 
                     {/* Navigation Columns - Accordion on Mobile, Grid on Desktop */}
-                    <div className="lg:col-span-9 lg:pl-[1rem] border-t border-[var(--color-violet-40)] md:border-none pt-5 md:pb-0">
+                    <div className="lg:col-span-9 lg:pl-[1rem] border-t border-[var(--color-violet-40)] lg:border-none pt-5 pb-5 lg:pb-0">
                         {/* Mobile Accordion View */}
                         <div className="lg:hidden">
                             {footerData?.footer_menus?.map((menu, index) => (
                                 <AccordionSection
                                     key={index}
                                     title={menu.title || ''}
-                                    isOpen={openSections[index] || false}
+                                    isOpen={openSection === index}
                                     onClick={() => toggleSection(index)}
                                 >
                                     <ul className="space-y-3 pl-0">
@@ -162,8 +173,8 @@ export default function Footer({ footerData }: FooterProps) {
                             {footerData?.hygiene_menus && footerData.hygiene_menus.length > 0 && (
                                 <AccordionSection
                                     title="Legals"
-                                    isOpen={openSections['legals'] || false}
-                                    onClick={() => toggleSection('legals' as string | number)}
+                                    isOpen={openSection === 'legals'}
+                                    onClick={() => toggleSection('legals')}
                                 >
                                     <ul className="space-y-3 pl-0">
                                         {footerData.hygiene_menus.map((item, index) => (
@@ -182,7 +193,7 @@ export default function Footer({ footerData }: FooterProps) {
                         </div>
 
                         {/* Desktop Grid View */}
-                        <div className="hidden lg:grid md:grid-cols-3 lg:grid-cols-6 gap-5">
+                        <div className="hidden lg:grid lg:grid-cols-3 xl:grid-cols-6 gap-5">
                             {footerData?.footer_menus?.map((menu, index) => (
                                 <div key={index}>
                                     <Typography variant="body-m" className="text-white mb-4 uppercase tracking-wider">
@@ -233,9 +244,9 @@ export default function Footer({ footerData }: FooterProps) {
                 </div> */}
 
                 {/* Bottom Bar */}
-                <div className="md:mt-12 pt-5 border-t border-[var(--color-violet-40)]">
-                    <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
-                        <div className='md:hidden'>
+                <div className="lg:mt-12 pt-5 border-t border-[var(--color-violet-40)]">
+                    <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
+                        <div className='lg:hidden'>
                             <Typography variant='h2-s' className='text-uppercase text-[var(--color-violet-5)]'>Follow Us On</Typography>
                         </div>
                         {/* Social Icons */}
@@ -253,8 +264,8 @@ export default function Footer({ footerData }: FooterProps) {
                                 ))
                             }
                         </div>
-                        <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-[32px]">
-                            <div className="hidden lg:flex flex-wrap justify-center md:justify-start gap-4 md:gap-[32px] text-white/80">
+                        <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-[32px]">
+                            <div className="hidden lg:flex flex-wrap justify-center lg:justify-start gap-4 xl:gap-[32px] text-white/80">
                                 {
                                     footerData?.hygiene_menus?.map((item, index) => (
                                         <Link href={item.link || '#'} key={index} className="hover:text-white transition-colors">
@@ -266,7 +277,7 @@ export default function Footer({ footerData }: FooterProps) {
                             </div>
                             <Typography
                                 variant="body-s"
-                                className="text-white/80 md:text-center text-left"
+                                className="text-white/80 text-center "
                                 dangerouslySetInnerHTML={{
                                     __html: footerData?.copy_rights || '© 2024 Dhamecha. All rights reserved.'
                                 }}

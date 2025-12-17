@@ -147,10 +147,10 @@ const CompanyStats: React.FC<statsProps> = ({ data }) => {
 
     return (
         <section ref={sectionRef} className="w-full">
-            <div className={`grid gap-8 lg:gap-20 ${stats.length === 1 ? 'grid-cols-1' :
+            <div className={`grid gap-8 lg:gap-20 xl:gap-10 ${stats.length === 1 ? 'grid-cols-1' :
                 stats.length === 2 ? 'grid-cols-2' :
                     stats.length === 3 ? 'grid-cols-1 md:grid-cols-3' :
-                        'grid-cols-2 md:grid-cols-2 lg:grid-cols-4'
+                        'grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4'
                 }`}>
                 {stats.map((stat, index) => (
                     <div
@@ -160,7 +160,7 @@ const CompanyStats: React.FC<statsProps> = ({ data }) => {
                         <div className="text-stat-number text-[var(--color-violet-40)] mb-2">
                             {stat.prefix}{animatedValues[index] || 0}{stat.suffix}
                         </div>
-                        <div className="text-[var(--color-grey-60)] text-stat-label md:w-[85%]">
+                        <div className="text-[var(--color-grey-60)] text-stat-label xl:w-[63%]">
                             {stat.label}
                         </div>
                     </div>

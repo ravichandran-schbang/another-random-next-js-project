@@ -32,7 +32,7 @@ export default async function page() {
     <div className=" min-h-screen mt-[105px] lg:mt-[125px]">
       {section_one && (
         <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]">
-          <Banner data={section_one} centerVariantDesc="!hidden" />
+          <Banner data={section_one} heroBanner={true} centerVariantDesc="!hidden" />
         </div>
       )}
 
@@ -46,7 +46,7 @@ export default async function page() {
         <div className="!py-[40px] lg:!py-[60px]">
           <TimelineSlider data={section_two} />
 
-          <div className="block md:hidden custom-container mx-auto">
+          <div className="block lg:hidden custom-container mx-auto">
             <TimelineSwiperWithProgress data={section_two} />
           </div>
         </div>

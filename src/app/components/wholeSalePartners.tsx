@@ -215,7 +215,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                             <Typography variant='h2-s' className='text-[var(--color-grey-60)]'>{data?.title}</Typography>
                         </SplitTextReveal>
                         <WordReveal stagger={0.1} duration={0.6}>
-                            <Typography variant='h2-m' className='tracking-[-0.24px] md:tracking-[-0.4px] md:w-[50%]'>
+                            <Typography variant='h2-m' className='tracking-[-0.24px] md:tracking-[-0.4px] md:w-[70%] lg:w-[90%] xl:w-[55%]'>
                                 {data?.sub_title_one}
                             </Typography>
                         </WordReveal>
@@ -236,10 +236,10 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                         <div
                                             key={item.id}
                                             className={`absolute inset-0 transition-all ease-in-out ${index === activeIndex
-                                                ? 'opacity-100 translate-x-0 scale-100 z-10'
+                                                ? 'opacity-100 scale-100 z-10'
                                                 : index < activeIndex
-                                                    ? 'opacity-0 -translate-x-full scale-95 z-0'
-                                                    : 'opacity-0 translate-x-full scale-95 z-0'
+                                                    ? 'opacity-0  scale-95 z-0'
+                                                    : 'opacity-0  scale-95 z-0'
                                                 }`}
                                             style={{
                                                 transitionDuration: `${TRANSITION_DURATION * 2}ms`,
@@ -353,13 +353,13 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                                                 >
                                                                     {/* Mobile Image - Only shown on mobile when accordion is active */}
                                                                     <div className="lg:hidden mb-4">
-                                                                        <div className="relative h-48 overflow-hidden rounded-lg bg-gray-100">
+                                                                        <div className="relative h-[390px] md:h-[450px]  overflow-hidden rounded-lg bg-gray-100">
                                                                             <Image
                                                                                 width={320}
-                                                                                height={300}
+                                                                                height={390}
                                                                                 src={mobileImageUrl}
                                                                                 alt=""
-                                                                                className="w-full h-full object-cover"
+                                                                                className="w-full h-full object-cover md:object-top"
                                                                             />
                                                                             {/* Gradient overlay for better text visibility */}
                                                                             <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />

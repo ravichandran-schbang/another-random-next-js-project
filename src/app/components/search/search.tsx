@@ -13,7 +13,7 @@ interface SearchInputProps {
 }
 
 const SearchInput: React.FC<SearchInputProps> = ({
-    placeholderTexts = ["'Beers'", "'Ice Cream'", "'Choclates'", "'Snacks'", "'Picles'", "'Soft Drinks'"],
+    placeholderTexts = ["'Soft Drinks'", "'Snacks'", "'Grocery'", "'Beers'", "'TOILETRIES'"],
     className = '',
     containerClassName = '',
     animationDuration = 15,

@@ -211,8 +211,8 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
 
     return (
         <div className="w-full">
-            <div className="flex flex-col md:flex-row items-center gap-5 justify-between">
-                <div className="content-wrapper md:w-[40%]">
+            <div className="flex flex-col xl:flex-row items-center gap-5 justify-between">
+                <div className="content-wrapper xl:w-[40%]">
                     <SplitTextReveal splitType="words" stagger={0.05}>
                         <Typography variant='h2-s' className='mb-[10px] text-[var(--color-grey-60)]'>
                             {data.title}
@@ -223,11 +223,24 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
                             {data.sub_title_one}
                         </Typography>
                     </WordReveal>
+
+                    <div ref={mapWrapperRef} className='map-wrapper mt-8 mb-8 xl:hidden'>
+                        <Image
+                            src="/map.svg"
+                            alt="UK Map with Dhamecha Depot Locations"
+                            width={500}
+                            height={500}
+                            className="object-contain md:w-full md:h-[400px]"
+                            priority
+                        />
+                    </div>
+
                     <WordReveal stagger={0.02} duration={0.9} delay={0.2}>
-                        <Typography variant='body-m' className='mb-[20px]'>
+                        <Typography variant='body-m' className='mb-[20px] text-[var(--color-grey-40)]'>
                             {data.description}
                         </Typography>
                     </WordReveal>
+
 
                     {/* Search input */}
                     <div className='w-full relative'>
@@ -326,7 +339,7 @@ const StoreLocator: React.FC<storeProps> = ({ data }) => {
                 </div>
 
 
-                <div ref={mapWrapperRef} className='map-wrapper'>
+                <div ref={mapWrapperRef} className='map-wrapper hidden xl:block'>
                     <Image
                         src="/map.svg"
                         alt="UK Map with Dhamecha Depot Locations"

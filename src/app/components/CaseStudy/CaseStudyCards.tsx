@@ -104,7 +104,7 @@ export default function CaseStudyCards({ data }: CaseStudyCardsProps) {
                       }
                       width={600}
                       height={400}
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-cover  object-top"
                     />
                   </FadeInReveal>
                 )}

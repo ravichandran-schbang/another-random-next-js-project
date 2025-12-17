@@ -25,7 +25,7 @@ export default async function Home() {
         <div className=" mt-[105px] lg:mt-[125px]">
             {/* Video Banner Section */}
             {
-                section_one ? <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_one} heroBanner={false} /></div> : null
+                section_one ? <div className="w-full px-[0px] md:px-[20px] mx-auto md:pt-[20px] lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_one} heroBanner={true} /></div> : null
             }
 
             {/* Whole Sales Partners Section */}
@@ -39,7 +39,7 @@ export default async function Home() {
             }
 
             {
-                section_four ? <div className="w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[0px] lg:!pb-[60px] bg-[var(--color-violet-100)]"> <Banner data={section_four} heroBanner={false} /> </div> : null
+                section_four ? <div className="w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[0px] lg:!pb-[60px] bg-[var(--color-violet-100)]"> <Banner data={section_four} heroBanner={false} roundedEdge={true} /> </div> : null
             }
 
             {
@@ -47,7 +47,7 @@ export default async function Home() {
             }
 
             {
-                section_six ? <div className=" w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_six} heroBanner={false} /></div> : null
+                section_six ? <div className=" w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><Banner data={section_six} heroBanner={false} roundedEdge={true} /></div> : null
             }
 
             {
