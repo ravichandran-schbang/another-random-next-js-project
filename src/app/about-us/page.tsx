@@ -13,6 +13,39 @@ import TimelineSwiperWithProgress from "../components/AboutUs/TimelineMobile";
 import Messager from "../components/AboutUs/Messager";
 import CustomerFirstMobile from "../components/AboutUs/CustomerFirstMobile";
 
+export async function generateMetadata() {
+  const data = await getDataBySlug('/page/by-slug/about-us', true);
+  const siteURL = 'https://dhamecha-api.letschbang.com';
+  const metaTitle = data?.metaTitle;
+  const metaDescription = data?.metaDescription;
+
+  const seoStructuredObject = {
+    title: metaTitle,
+    description: metaDescription,
+    alternates: {
+      canonical: data?.canonicalURL || `${siteURL}/about-us`
+    },
+    keywords: data?.keywords ? [data.keywords] : '',
+    openGraph: {
+      title: metaTitle,
+      description: metaDescription,
+      url: `${siteURL}/about-us`,
+      siteName: 'Dhamecha',
+      images: [
+        {
+          url: data?.metaImage?.data?.attributes?.url || `${siteURL}/Dhamechalogo.png`,
+          width: 500,
+          height: 300
+        }
+      ],
+      locale: 'en_US',
+      type: 'website'
+    }
+  }
+  return seoStructuredObject;
+
+}
+
 export default async function page() {
   const data = await getDataBySlug("/page/by-slug/about-us");
 

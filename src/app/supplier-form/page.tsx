@@ -10,6 +10,39 @@ import Form from "../components/SupplierForm/Form";
 import FAQ from "../components/FAQ";
 import { getDataBySlug } from "@/utils/page.fetch";
 
+export async function generateMetadata() {
+  const data = await getDataBySlug('/page/by-slug/supplier-form', true);
+  const siteURL = 'https://dhamecha-api.letschbang.com';
+  const metaTitle = data?.metaTitle;
+  const metaDescription = data?.metaDescription;
+
+  const seoStructuredObject = {
+    title: metaTitle,
+    description: metaDescription,
+    alternates: {
+      canonical: data?.canonicalURL || `${siteURL}/supplier-form`
+    },
+    keywords: data?.keywords ? [data.keywords] : '',
+    openGraph: {
+      title: metaTitle,
+      description: metaDescription,
+      url: `${siteURL}/supplier-form`,
+      siteName: 'Dhamecha',
+      images: [
+        {
+          url: data?.metaImage?.data?.attributes?.url || `${siteURL}/Dhamechalogo.png`,
+          width: 500,
+          height: 300
+        }
+      ],
+      locale: 'en_US',
+      type: 'website'
+    }
+  }
+  return seoStructuredObject;
+
+}
+
 export default async function page() {
   const data = await getDataBySlug("/page/by-slug/supplier-form");
   // console.log(data);
