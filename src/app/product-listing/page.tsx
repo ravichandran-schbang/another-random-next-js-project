@@ -15,16 +15,17 @@ export async function generateMetadata() {
   const metaTitle = data?.metaTitle;
   const metaDescription = data?.metaDescription;
 
-  let seoStructuredObject = {
+  const seoStructuredObject = {
     title: metaTitle,
     description: metaDescription,
     alternates: {
-      canonical: data?.canonicalURL || `${siteURL}/`
+      canonical: data?.canonicalURL || `${siteURL}/product-listing`
     },
+    keywords: data?.keywords ? [data.keywords] : '',
     openGraph: {
       title: metaTitle,
       description: metaDescription,
-      url: `${siteURL}/`,
+      url: `${siteURL}/product-listing`,
       siteName: 'Dhamecha',
       images: [
         {
