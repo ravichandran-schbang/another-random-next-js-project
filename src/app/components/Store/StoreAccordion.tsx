@@ -182,7 +182,7 @@ const StoreAccordion: React.FC<StoreAccordionProps> = ({
                               />
                               <Typography
                                 variant="stat-label"
-                                className={`transition-colors ${index === activeIndex
+                                className={`transition-colors !text-[20px] lg:!text-[22px] ${index === activeIndex
                                   ? "text-[#501573]"
                                   : "text-[var(--color-foreground)]"
                                   }`}
@@ -266,16 +266,16 @@ const StoreAccordion: React.FC<StoreAccordionProps> = ({
 
                       {/* Opening Hours */}
                       <div className="mt-6">
-                        <Typography variant="body-m">OPENING HOURS</Typography>
+                        <Typography variant="body-m" className="!font-semibold">OPENING HOURS</Typography>
 
-                        <div className="flex gap-10 mt-2">
+                        <div className="flex flex-col lg:flex-row lg:gap-10 mt-2">
                           {/* Even index data */}
-                          <div className="w-1/2">
+                          <div className="w-full lg:w-1/2">
                             {depot.timings.regulars
                               .filter((_, idx) => idx % 2 === 0)
                               .map((timing, idx) => (
-                                <div key={idx} className="flex gap-[32px] mt-2">
-                                  <div className="w-[40%]">
+                                <div key={idx} className="flex justify-between lg:gap-[32px] mt-2">
+                                  <div className="lg:w-[40%]">
                                     <Typography
                                       variant="body-m"
                                       className="text-[var(--color-foreground)] mb-1"
@@ -296,11 +296,11 @@ const StoreAccordion: React.FC<StoreAccordionProps> = ({
                           </div>
 
                           {/* Odd index data */}
-                          <div className="w-1/2">
+                          <div className="w-full lg:w-1/2">
                             {depot.timings.regulars
                               .filter((_, idx) => idx % 2 !== 0)
                               .map((timing, idx) => (
-                                <div key={idx} className="flex gap-[32px] mt-2">
+                                <div key={idx} className="flex justify-between lg:gap-[32px] mt-2">
                                   <div className="w-[40%]">
                                     <Typography
                                       variant="body-m"

@@ -140,8 +140,8 @@ const Header = ({ navbarData }: HeaderComponentProps) => {
                     <Link
                       key={item.title}
                       href={item.link ? item.link : '/'}
-                      className={`transition-colors hover:text-violet-80 ${isActive(item.link ? item.link : '/')
-                        ? 'text-violet-80 font-medium'
+                      className={`transition-colors hover:text-[var(--color-violet-80)] ${isActive(item.link ? item.link : '/')
+                        ? 'text-[var(--color-violet-80)] !font-medium'
                         : 'text-foreground'
                         }`}
                     >

@@ -93,7 +93,7 @@ const RenderRightVariant: React.FC<RightVariantProps> = ({
     return (
         <div className="relative z-10 flex items-center h-full px-4 sm:px-6 lg:px-8">
             <div className="container mx-auto h-full pt-3">
-                <div className="mx-auto w-full flex h-full gap-5 lg:gap-20 items-end lg:items-center justify-center lg:justify-end">
+                <div className="mx-auto w-full flex h-full gap-5 lg:gap-20 items-end lg:items-center justify-center lg:justify-end lg:pr-10">
                     <div className="text-white text-center  lg:max-w-2xl pb-8 lg:pb-0 lg:text-left">
                         <WordReveal stagger={0.15} duration={0.6}>
                             {data?.title && (
@@ -138,7 +138,7 @@ const RenderRightVariant: React.FC<RightVariantProps> = ({
                                                     />
                                                 </svg>
                                             </div>
-                                            <Typography variant="body-l" className="text-white/80">
+                                            <Typography variant="body-l" className="text-white/80 text-left">
                                                 {item?.text || ""}
                                             </Typography>
                                         </li>
@@ -253,7 +253,7 @@ const Banner: React.FC<BannerProps> = ({
     return (
         <div
             className={clsx(
-                "relative w-full h-[calc(100vh-140px)] md:h-[calc(100vh-140px)] lg:h-[calc(100vh-160px)] overflow-hidden",
+                "relative w-full h-[calc(100vh-40px)] md:h-[calc(100vh-140px)] lg:h-[calc(100vh-160px)] overflow-hidden",
                 roundedEdge ? "lg:rounded-3xl" : "",
                 mainClassName, heroBanner ? 'md:rounded-3xl' : ''
             )}

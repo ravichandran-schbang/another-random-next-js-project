@@ -18,7 +18,7 @@ export default async function StoreLocatorPage({ searchParams }: PageProps) {
 
   return (
     <>
-      <div className="min-h-screen mt-[105px] lg:mt-[125px]">
+      <div className="min-h-screen mt-[105px] lg:mt-[120px]">
         {section_one ? (
           <Suspense fallback={<div className="flex items-center justify-center h-96">Loading...</div>}>
             <StoreLocatorContent

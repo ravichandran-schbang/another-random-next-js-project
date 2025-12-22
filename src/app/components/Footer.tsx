@@ -71,15 +71,15 @@ export default function Footer({ footerData }: FooterProps) {
         <footer className="" style={{ background: 'linear-gradient(299deg, #351646 -5.65%, #743795 103.85%)' }}>
 
             <div className="w-full px-5 lg:px-10 pt-12 pb-[25px]">
-                <div className="grid grid-cols-1 lg:gap-5 lg:grid-cols-12">
+                <div className="grid grid-cols-1 lg:gap-6 xl:gap-10 lg:grid-cols-12">
                     {/* Company Info Column */}
-                    <div className="lg:col-span-3 lg:pr-[2rem] mb-0 lg:mb-0">
+                    <div className="lg:col-span-3 lg:pr-[1rem] mb-0 lg:mb-0">
                         <Image
                             alt="Dhamecha"
                             src={footerData?.footer_logo_section?.footer_logo?.url ? footerData.footer_logo_section.footer_logo.url : "/dhamecha-footer-logo.svg"}
                             width={200}
                             height={48}
-                            className="h-12 mb-4"
+                            className="h-[70px] w-[95%] mb-4"
                         />
                         <div className="text-white/70 space-y-2 mb-[30px]">
                             <Typography variant="body-s" className="text-white/70 mb-[15px]">
@@ -145,7 +145,7 @@ export default function Footer({ footerData }: FooterProps) {
                     </div>
 
                     {/* Navigation Columns - Accordion on Mobile, Grid on Desktop */}
-                    <div className="lg:col-span-9 lg:pl-[1rem] border-t border-[var(--color-violet-40)] lg:border-none pt-5 pb-5 lg:pb-0">
+                    <div className="lg:col-span-9 lg:pl-[3rem] border-t border-[var(--color-violet-40)] lg:border-none pt-5 pb-5 lg:pb-0">
                         {/* Mobile Accordion View */}
                         <div className="lg:hidden">
                             {footerData?.footer_menus?.map((menu, index) => (
@@ -196,10 +196,10 @@ export default function Footer({ footerData }: FooterProps) {
                         <div className="hidden lg:grid lg:grid-cols-3 xl:grid-cols-6 gap-5">
                             {footerData?.footer_menus?.map((menu, index) => (
                                 <div key={index}>
-                                    <Typography variant="body-m" className="text-white mb-4 uppercase tracking-wider">
+                                    <Typography variant="section-tag" className="text-[var(--color-violet-20)]  uppercase tracking-wider">
                                         {menu.title}
                                     </Typography>
-                                    <ul className="space-y-2">
+                                    <ul className="space-y-2 mt-4">
                                         {menu.sub_menus?.map((item, subIndex) => (
                                             <li key={subIndex}>
                                                 <Link href={item.link || '#'}>
@@ -244,7 +244,7 @@ export default function Footer({ footerData }: FooterProps) {
                 </div> */}
 
                 {/* Bottom Bar */}
-                <div className="lg:mt-12 pt-5 border-t border-[var(--color-violet-40)]">
+                <div className="lg:mt-12 pt-5 border-t border-[#ffffff38]">
                     <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
                         <div className='lg:hidden'>
                             <Typography variant='h2-s' className='text-uppercase text-[var(--color-violet-5)]'>Follow Us On</Typography>

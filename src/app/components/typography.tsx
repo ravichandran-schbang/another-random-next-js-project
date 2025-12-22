@@ -19,6 +19,7 @@ type Variant =
     | "button-s"
     | "nav"
     | "stat-number"
+    | "section-tag"
     | "stat-label";
 
 // Define element mapping for better type safety
@@ -83,6 +84,7 @@ const styles: Record<Variant, string> = {
     "nav": "nav text-nav-item",
     "stat-number": "stat-number text-stat-number",
     "stat-label": "stat-label text-stat-label",
+    "section-tag": "section-tag text-section-tag",
 };
 
 // Helper type to get the element type from tag name

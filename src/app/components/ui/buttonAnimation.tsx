@@ -39,7 +39,7 @@ const Button = ({
     `relative inline-flex items-center cursor-pointer px-[40px] py-[15px] whitespace-nowrap justify-center rounded-full uppercase overflow-hidden z-[1] transition-all duration-[800ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group`,
     darkBtn ? variantStyles["dark"] : variantStyles["transparent"],
     darkBGText
-      ? "!text-[var(--color-violet-5)]"
+      ? "lg:!text-[var(--color-violet-5)]"
       : "text-[var(--color-violet-40)]",
     className
   );
