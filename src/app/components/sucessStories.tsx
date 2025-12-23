@@ -313,12 +313,12 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data, darkBG }) => {
                 {/* Header */}
                 <div className="mb-8 md:px-0">
                     <SplitTextReveal splitType="words" stagger={0.05}>
-                        <Typography variant='h2-s' className={clsx(`mb-2 `, darkBG ? '!text-[var(--color-grey-5)]' : 'text-[var(--color-grey-60)]')}>{data?.title || 'SUCCESS STORIES'}</Typography>
+                        <Typography variant='h2-s' className={clsx(`mb-2 `, darkBG ? 'lg:!text-[var(--color-grey-5)]' : 'text-[var(--color-grey-60)]')}>{data?.title || 'SUCCESS STORIES'}</Typography>
                     </SplitTextReveal>
 
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                         <WordReveal stagger={0.1} duration={0.6}>
-                            <Typography variant='h2-m' className={clsx(`md:w-[70%] `, darkBG ? 'text-[var(--color-grey-5)]' : '')}>
+                            <Typography variant='h2-m' className={clsx(`md:w-[70%] `, darkBG ? 'lg:text-[var(--color-grey-5)]' : '')}>
                                 {data?.sub_title_one || 'See How Retailers Grow With DMART Retailer Club'}
                             </Typography>
                         </WordReveal>
@@ -361,7 +361,7 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data, darkBG }) => {
                                             <Image
                                                 src={story.section_one?.section_media_mobile?.url || story.section_one?.section_media_desktop?.url || ''}
                                                 alt={story.section_one?.section_media_mobile?.alternativeText || story.title || 'Success Story'}
-                                                className="absolute inset-0 w-full h-full object-cover"
+                                                className="absolute inset-0 w-full h-full object-cover rounded-2xl"
                                                 fill
                                                 sizes="(max-width: 768px) 100vw, 33vw"
                                             />
@@ -429,7 +429,7 @@ const RetailerSuccessSlider: React.FC<StoriesProps> = ({ data, darkBG }) => {
                                         <Image
                                             src={story?.section_one?.section_media_desktop?.url || story?.section_one?.section_media_mobile?.url || ''}
                                             alt={story?.section_one?.section_media_desktop?.alternativeText || story?.title || 'Success Story'}
-                                            className={`object-cover rounded-lg transition-all duration-700 object-center ${index === activeIndex
+                                            className={`object-cover transition-all duration-700 object-center rounded-2xl ${index === activeIndex
                                                 ? 'w-[250px] h-full'
                                                 : 'w-[170px] h-full opacity-60'
                                                 }`}

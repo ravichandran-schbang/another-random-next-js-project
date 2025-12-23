@@ -69,7 +69,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
 
     const renderAccordionItem = (faq: FAQItem, actualIndex: number, typographyVariant: 'body-s' | 'body-m' = 'body-s') => (
         <div key={faq.id} className={`
-            accordion flex flex-col justify-between border-b border-gray-200 items-start cursor-pointer select-none transition-all overflow-hidden 
+            accordion flex flex-col justify-between border-b border-[var(--color-violet-10)] items-start cursor-pointer select-none transition-all overflow-hidden 
             ${openIndex === actualIndex ? 'open' : ''}
         `}>
             <div
@@ -186,7 +186,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                                 <div className="accordion-container w-full h-auto flex flex-col">
                                     {leftItems.map((faq) => {
                                         const originalIndex = faqs.findIndex(item => item.id === faq.id);
-                                        return renderAccordionItem(faq, originalIndex, 'body-s');
+                                        return renderAccordionItem(faq, originalIndex, 'body-m');
                                     })}
                                 </div>
 
@@ -215,7 +215,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                         <div className="accordion-container w-full h-auto flex flex-col">
                             {leftColumnItems.map((faq, _idx) => {
                                 const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
-                                return renderAccordionItem(faq, originalIndex, 'body-s');
+                                return renderAccordionItem(faq, originalIndex, 'body-m');
                             })}
                         </div>
 
@@ -235,7 +235,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
                     <div className="accordion-container w-full h-auto flex flex-col">
                         {leftColumnItems.map((faq, _idx) => {
                             const originalIndex = currentFaqs.findIndex(item => item.id === faq.id);
-                            return renderAccordionItem(faq, originalIndex, 'body-s');
+                            return renderAccordionItem(faq, originalIndex, 'body-m');
                         })}
                     </div>
 

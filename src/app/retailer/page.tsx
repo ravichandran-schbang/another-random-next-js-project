@@ -63,20 +63,20 @@ export default async function Home() {
 
             {/* Whole Sales Partners Section */}
             {
-                section_two ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><FadeInReveal><WholeSalesPartners data={section_two} /></FadeInReveal></div> : null
+                section_two ? <div className="custom-container mx-auto !pt-[20px] lg:!pt-[30px] !pb-[40px] lg:!pb-[60px]"><FadeInReveal><WholeSalesPartners data={section_two} /></FadeInReveal></div> : null
             }
 
             {/* Testimonial  Section */}
             {
-                section_three ? <FadeInReveal><Testimonial data={section_three} /></FadeInReveal> : null
+                section_three ? <div className=" !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]"><FadeInReveal><Testimonial data={section_three} /></FadeInReveal></div> : null
             }
 
             {
-                section_four ? <div className="w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[0px] lg:!pb-[60px] bg-[var(--color-violet-100)]"> <Banner data={section_four} heroBanner={false} roundedEdge={true} /> </div> : null
+                section_four ? <div className="w-full lg:px-[80px] mx-auto !pt-[0px] lg:!pt-[60px] !pb-[0px] lg:!pb-[60px] lg:bg-[var(--color-violet-100)]"> <Banner data={section_four} heroBanner={false} roundedEdge={true} /> </div> : null
             }
 
             {
-                section_five ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px] bg-[var(--color-violet-100)]"><SuccesStories data={section_five} darkBG={true} /></div> : null
+                section_five ? <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px] lg:bg-[var(--color-violet-100)]"><SuccesStories data={section_five} darkBG={true} /></div> : null
             }
 
             {
