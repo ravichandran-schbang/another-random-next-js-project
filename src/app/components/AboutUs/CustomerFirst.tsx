@@ -8,18 +8,18 @@ import clsx from "clsx";
 
 interface CustomerFirstProps {
   section_cards: {
-    title: string;
-    description: string;
+    title?: string;
+    description?: string;
   }[];
   section_media_desktop: {
-    url: string;
-    alternativeText: string | null;
-    mime: string;
+    url?: string;
+    alternativeText?: string | null;
+    mime?: string;
   };
   section_media_mobile: {
-    url: string;
-    alternativeText: string | null;
-    mime: string;
+    url?: string;
+    alternativeText?: string | null;
+    mime?: string;
   };
 }
 
@@ -187,11 +187,11 @@ export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
                 className={clsx(
                   "bg-violet-5 rounded-3xl py-4 px-6 absolute opacity-0 transition-all",
                   index === 0 &&
-                    "top-[20%] left-[4%] xl:left-[18%] max-w-[300px]",
+                  "top-[20%] left-[4%] xl:left-[18%] max-w-[300px]",
                   index === 1 &&
-                    "top-[20%] right-[4%] xl:right-[18%] max-w-[300px]",
+                  "top-[20%] right-[4%] xl:right-[18%] max-w-[300px]",
                   index === 2 &&
-                    "bottom-[20%] lg:bottom-[10%] xl:bottom-[12%] max-w-[480px]"
+                  "bottom-[20%] lg:bottom-[10%] xl:bottom-[12%] max-w-[480px]"
                 )}
               >
                 {item?.title && (
@@ -215,8 +215,6 @@ export default function CustomerFirst({ data }: { data: CustomerFirstProps }) {
           </div>
         )}
       </div>
-
-      
     </>
   );
 }

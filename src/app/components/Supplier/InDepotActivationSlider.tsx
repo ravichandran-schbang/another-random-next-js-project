@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useMemo } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from 'next/image';
 import gsap from "gsap";
@@ -39,15 +39,28 @@ interface DepotSliderProps {
 }
 
 const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => {
-    const orderRef = useRef<number[]>([0, 1, 2, 3]);
+    const hasSliderData = SliderData && SliderData.length > 0;
+    const sliderLength = hasSliderData ? SliderData.length : 0;
+
+    // Generate initial order array based on SliderData length
+    const initialOrder = useMemo(() => {
+        return Array.from({ length: sliderLength }, (_, i) => i);
+    }, [sliderLength]);
+
+    const orderRef = useRef<number[]>(initialOrder);
     const detailsEvenRef = useRef(true);
     const isAnimatingRef = useRef(false);
     const autoplayIntervalRef = useRef<NodeJS.Timeout | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // Separate states for even and odd detail sections
-    const [evenSlideData, setEvenSlideData] = useState(SliderData[0]);
-    const [oddSlideData, setOddSlideData] = useState(SliderData[0]);
+    // Update orderRef when SliderData length changes
+    useEffect(() => {
+        orderRef.current = Array.from({ length: sliderLength }, (_, i) => i);
+    }, [sliderLength]);
+
+    // Separate states for even and odd detail sections - safely initialize
+    const [evenSlideData, setEvenSlideData] = useState(hasSliderData ? SliderData[0] : null);
+    const [oddSlideData, setOddSlideData] = useState(hasSliderData ? SliderData[0] : null);
     // Track if initial animation is complete
     const [isInitialized, setIsInitialized] = useState(false);
 
@@ -95,6 +108,8 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
     };
 
     const init = () => {
+        if (!hasSliderData || sliderLength === 0) return;
+
         const order = orderRef.current;
         const detailsEven = detailsEvenRef.current;
         const [active, ...rest] = order;
@@ -196,7 +211,7 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
     };
 
     const step = () => {
-        if (isAnimatingRef.current) return;
+        if (isAnimatingRef.current || !hasSliderData || sliderLength === 0) return;
         isAnimatingRef.current = true;
 
         // Update order array directly using ref
@@ -212,8 +227,14 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
         const detailsActive = detailsEven ? "#details-even" : "#details-odd";
         const detailsInactive = detailsEven ? "#details-odd" : "#details-even";
 
-        // Get new active data
-        const newActiveData = SliderData[order[0]];
+        // Get new active data with bounds check
+        const newActiveIndex = order[0];
+        const newActiveData = SliderData[newActiveIndex];
+
+        if (!newActiveData) {
+            isAnimatingRef.current = false;
+            return;
+        }
 
         // Update only the details section that's about to become active
         // Do this BEFORE the animation starts but with a slight delay
@@ -327,7 +348,7 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
     };
 
     const prevStep = () => {
-        if (isAnimatingRef.current) return;
+        if (isAnimatingRef.current || !hasSliderData || sliderLength === 0) return;
 
         // Update order array directly for prev
         const currentOrder = [...orderRef.current];
@@ -351,12 +372,19 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
     };
 
     useEffect(() => {
-        init();
+        if (hasSliderData && sliderLength > 0) {
+            init();
+        }
 
         return () => {
             stopAutoplay();
         };
-    }, []);
+    }, [hasSliderData, sliderLength]);
+
+    // If no data at all, don't render anything
+    if (!data && !hasSliderData) {
+        return null;
+    }
 
     return (
         <>
@@ -557,137 +585,169 @@ const DepotActiveSlider: React.FC<DepotSliderProps> = ({ data, SliderData }) => 
                 }
             `}</style>
 
-            <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[20px] lg:!pb-[40px]">
-                <div className="text-left max-w-xl">
-                    <Typography variant="h2-s" className="mb-2.5 text-[var(--color-grey-60)]">{data.title}</Typography>
-                    <Typography variant="h2-m" className="mb-2">{data.sub_title}</Typography>
-                    <Typography variant="body-s" className="text-[var(--color-grey-40)]">{data.description}</Typography>
-                </div>
-            </div>
-            <div className="hidden md:block">
-                <div ref={containerRef} className="w-full h-[calc(100vh-90px)] relative  overflow-hidden">
-                    <div className="indicator"></div>
-
-                    <div id="demo">
-                        {SliderData.map((item, index) => (
-                            <React.Fragment key={item.id}>
-                                <div
-                                    className="card"
-                                    id={`card${index}`}
-                                    style={{ backgroundImage: `url(${item.section_media_desktop.url})` }}
-                                />
-
-                            </React.Fragment>
-                        ))}
-                    </div>
-
-                    {/* Details Even - uses evenSlideData */}
-                    <div className="details" id="details-even" style={{ display: isInitialized ? 'block' : 'none' }}>
-                        <div className="place-box">
-                            <div className="text">
-                                <Image src={evenSlideData.logo.url} alt="" width={150} height={50} className="w-full h-full" />
-                            </div>
-                        </div>
-                        <div className="title-box-1">
-                            <div className="title-1">
-                                <Typography variant="h2-m" className="text-white">{evenSlideData.title}</Typography>
-                            </div>
-                        </div>
-                        <div className="desc"><Typography variant="body-s" className="text-[var(--color-grey-5)]">{evenSlideData.description}</Typography></div>
-                    </div>
-
-                    {/* Details Odd - uses oddSlideData */}
-                    <div className="details" id="details-odd" style={{ display: isInitialized ? 'block' : 'none' }}>
-                        <div className="place-box">
-                            <div className="text">
-                                <Image src={oddSlideData.logo.url} alt="" width={50} height={50} className="w-full h-full" />
-                            </div>
-                        </div>
-                        <div className="title-box-1">
-                            <div className="title-1">
-                                <Typography variant="h2-m" className="text-white">{oddSlideData.title}</Typography>
-                            </div>
-                        </div>
-                        <div className="desc"><Typography variant="body-s" className="text-[var(--color-grey-5)]">{oddSlideData.description}</Typography></div>
-                    </div>
-
-                    <div className="pagination" id="pagination">
-                        <div className="progress-sub-container">
-                            <div className="progress-sub-background">
-                                <div className="progress-sub-foreground"></div>
-                            </div>
-                        </div>
-                        <div className="flex  items-center justify-between">
-                            <div className="arrow arrow-left" onClick={handlePrev}>
-                                <ArrowLeft className="w-[40px] h-[40px]" />
-                            </div>
-                            <div className="arrow arrow-right" onClick={handleNext}>
-                                <ArrowRight className="w-[40px] h-[40px]" />
-                            </div>
-                        </div>
-
-
+            {/* Header Section */}
+            {data && (data.title || data.sub_title || data.description) && (
+                <div className="custom-container mx-auto !pt-[40px] lg:!pt-[60px] !pb-[20px] lg:!pb-[40px]">
+                    <div className="text-left max-w-xl">
+                        {data.title && (
+                            <Typography variant="h2-s" className="mb-2.5 text-[var(--color-grey-60)]">{data.title}</Typography>
+                        )}
+                        {data.sub_title && (
+                            <Typography variant="h2-m" className="mb-2">{data.sub_title}</Typography>
+                        )}
+                        {data.description && (
+                            <Typography variant="body-s" className="text-[var(--color-grey-40)]">{data.description}</Typography>
+                        )}
                     </div>
                 </div>
-            </div>
+            )}
 
-            <div className="md:hidden px-4">
-                <div className="w-full h-full">
-                    {
-                        SliderData.length > 0 && (
-                            <Swiper
-                                modules={[Pagination, FreeMode, Autoplay]}
-                                spaceBetween={20}
-                                slidesPerView={1}
-                                pagination={{
-                                    el: '.swiper-pagination-custom',
-                                    clickable: true,
-                                    type: 'bullets',
-                                    renderBullet: function (index, className) {
-                                        return '<span data-index="' + index + '" class="' + className + '"></span>';
-                                    },
-                                }}
-                                loop={true}
-                                speed={2000}
-                                freeMode={true}
-                                autoplay={{
-                                    delay: 2000,
-                                    disableOnInteraction: false,
-                                }}
-                                className="w-full mb-3"
-                            >
-                                {
-                                    SliderData.map((item, index) => (
-                                        <SwiperSlide key={index}>
-                                            <div className="w-full h-full">
-                                                <div className="image-wrapper">
-                                                    <Image
-                                                        width={400}
-                                                        height={300}
-                                                        src={item.section_media_mobile.url}
-                                                        alt={item.title}
-                                                        className="w-full h-full rounded-xl mb-4"
-                                                    />
-                                                </div>
-                                                <div className="content_warpper">
-                                                    <div className="mb-2">
-                                                        <Typography variant="body-m" className="">{item.description}</Typography>
-                                                    </div>
+            {/* Desktop Slider */}
+            {hasSliderData && (
+                <div className="hidden md:block">
+                    <div ref={containerRef} className="w-full h-[calc(100vh-90px)] relative overflow-hidden">
+                        <div className="indicator"></div>
+
+                        <div id="demo">
+                            {SliderData.map((item, index) => (
+                                <React.Fragment key={item?.id ?? index}>
+                                    {item?.section_media_desktop?.url && (
+                                        <div
+                                            className="card"
+                                            id={`card${index}`}
+                                            style={{ backgroundImage: `url(${item.section_media_desktop.url})` }}
+                                        />
+                                    )}
+                                </React.Fragment>
+                            ))}
+                        </div>
+
+                        {/* Details Even - uses evenSlideData */}
+                        {evenSlideData && (
+                            <div className="details" id="details-even" style={{ display: isInitialized ? 'block' : 'none' }}>
+                                {evenSlideData.logo?.url && (
+                                    <div className="place-box">
+                                        <div className="text">
+                                            <Image src={evenSlideData.logo.url} alt="" width={150} height={50} className="w-full h-full" />
+                                        </div>
+                                    </div>
+                                )}
+                                {evenSlideData.title && (
+                                    <div className="title-box-1">
+                                        <div className="title-1">
+                                            <Typography variant="h2-m" className="text-white">{evenSlideData.title}</Typography>
+                                        </div>
+                                    </div>
+                                )}
+                                {evenSlideData.description && (
+                                    <div className="desc">
+                                        <Typography variant="body-s" className="text-[var(--color-grey-5)]">{evenSlideData.description}</Typography>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {/* Details Odd - uses oddSlideData */}
+                        {oddSlideData && (
+                            <div className="details" id="details-odd" style={{ display: isInitialized ? 'block' : 'none' }}>
+                                {oddSlideData.logo?.url && (
+                                    <div className="place-box">
+                                        <div className="text">
+                                            <Image src={oddSlideData.logo.url} alt="" width={50} height={50} className="w-full h-full" />
+                                        </div>
+                                    </div>
+                                )}
+                                {oddSlideData.title && (
+                                    <div className="title-box-1">
+                                        <div className="title-1">
+                                            <Typography variant="h2-m" className="text-white">{oddSlideData.title}</Typography>
+                                        </div>
+                                    </div>
+                                )}
+                                {oddSlideData.description && (
+                                    <div className="desc">
+                                        <Typography variant="body-s" className="text-[var(--color-grey-5)]">{oddSlideData.description}</Typography>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        <div className="pagination" id="pagination">
+                            <div className="progress-sub-container">
+                                <div className="progress-sub-background">
+                                    <div className="progress-sub-foreground"></div>
+                                </div>
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <div className="arrow arrow-left" onClick={handlePrev}>
+                                    <ArrowLeft className="w-[40px] h-[40px]" />
+                                </div>
+                                <div className="arrow arrow-right" onClick={handleNext}>
+                                    <ArrowRight className="w-[40px] h-[40px]" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Mobile Slider */}
+            {hasSliderData && (
+                <div className="md:hidden px-4">
+                    <div className="w-full h-full">
+                        <Swiper
+                            modules={[Pagination, FreeMode, Autoplay]}
+                            spaceBetween={20}
+                            slidesPerView={1}
+                            pagination={{
+                                el: '.swiper-pagination-custom',
+                                clickable: true,
+                                type: 'bullets',
+                                renderBullet: function (index, className) {
+                                    return '<span data-index="' + index + '" class="' + className + '"></span>';
+                                },
+                            }}
+                            loop={true}
+                            speed={2000}
+                            freeMode={true}
+                            autoplay={{
+                                delay: 2000,
+                                disableOnInteraction: false,
+                            }}
+                            className="w-full mb-3"
+                        >
+                            {SliderData.map((item, index) => (
+                                <SwiperSlide key={item?.id ?? index}>
+                                    <div className="w-full h-full">
+                                        {item?.section_media_mobile?.url && (
+                                            <div className="image-wrapper">
+                                                <Image
+                                                    width={400}
+                                                    height={300}
+                                                    src={item.section_media_mobile.url}
+                                                    alt={item?.title || ''}
+                                                    className="w-full h-full rounded-xl mb-4"
+                                                />
+                                            </div>
+                                        )}
+                                        {item?.description && (
+                                            <div className="content_warpper">
+                                                <div className="mb-2">
+                                                    <Typography variant="body-m" className="">{item.description}</Typography>
                                                 </div>
                                             </div>
-                                        </SwiperSlide>
-                                    ))
-                                }
-                            </Swiper>
-                        )
-                    }
+                                        )}
+                                    </div>
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
 
-                    <div className="lg:hidden flex justify-center">
-                        <div className="swiper-pagination-custom"></div>
+                        <div className="lg:hidden flex justify-center">
+                            <div className="swiper-pagination-custom"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
-
+            )}
         </>
     );
 };

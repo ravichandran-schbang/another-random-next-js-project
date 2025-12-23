@@ -123,7 +123,7 @@ const WrapperData: React.FC<WrapperDataProps> = (({ BannerData, clubBenefitsData
             <>
                 <div className="pt-[105px] lg:pt-[125px]">
                     <div className="w-full px-[0px] md:px-[40px] mx-auto lg:!pt-[15px] !pb-[40px] lg:!pb-[60px]">
-                        <Banner data={BannerData} heroBanner={false} />
+                        <Banner data={BannerData} heroBanner={true} roundedEdge={true} className="rounded-2xl" />
                     </div>
                 </div>
                 {(clubBenefitsData.section_cards && clubBenefitsData.section_cards.length > 0) && (

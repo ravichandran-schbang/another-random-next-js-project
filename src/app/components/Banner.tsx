@@ -18,6 +18,7 @@ import Typography from "@/app/components/typography";
 import { LineReveal, WordReveal } from "./ScrollReveal";
 import Button from "./ui/buttonAnimation";
 
+const DEFAULT_IMAGE = "/images/DefaultImage.png";
 
 const RenderCenterVariant: React.FC<CenterVariantProps> = ({
     data,
@@ -33,7 +34,7 @@ const RenderCenterVariant: React.FC<CenterVariantProps> = ({
                         width={200}
                         height={80}
                         alt="Section Logo"
-                        src={data?.section_logo?.url}
+                        src={data?.section_logo?.url || DEFAULT_IMAGE}
                         className="w-auto h-[52px] mb-3"
                     />
                 )}
@@ -93,7 +94,7 @@ const RenderRightVariant: React.FC<RightVariantProps> = ({
     return (
         <div className="relative z-10 flex items-center h-full px-4 sm:px-6 lg:px-8">
             <div className="container mx-auto h-full pt-3">
-                <div className="mx-auto w-full flex h-full gap-5 lg:gap-20 items-end lg:items-center justify-center lg:justify-end">
+                <div className="mx-auto w-full flex h-full gap-5 lg:gap-20 items-end lg:items-center justify-center lg:justify-end lg:pr-10">
                     <div className="text-white text-center  lg:max-w-2xl pb-8 lg:pb-0 lg:text-left">
                         <WordReveal stagger={0.15} duration={0.6}>
                             {data?.title && (
@@ -138,7 +139,7 @@ const RenderRightVariant: React.FC<RightVariantProps> = ({
                                                     />
                                                 </svg>
                                             </div>
-                                            <Typography variant="body-l" className="text-white/80">
+                                            <Typography variant="body-l" className="text-white/80 text-left">
                                                 {item?.text || ""}
                                             </Typography>
                                         </li>
@@ -190,6 +191,8 @@ const Banner: React.FC<BannerProps> = ({
     const listRef = useRef<HTMLUListElement>(null);
     const characterRef = useRef<HTMLDivElement>(null);
     const [isMobile, setIsMobile] = useState(false);
+    const [isMediaLoaded, setIsMediaLoaded] = useState(false);
+    const [hasMediaError, setHasMediaError] = useState(false);
 
     // Mobile detection
     useEffect(() => {
@@ -198,6 +201,12 @@ const Banner: React.FC<BannerProps> = ({
         window.addEventListener("resize", checkMobile);
         return () => window.removeEventListener("resize", checkMobile);
     }, []);
+
+    // Reset loading states when media source changes
+    useEffect(() => {
+        setIsMediaLoaded(false);
+        setHasMediaError(false);
+    }, [data?.section_media_desktop, data?.section_media_mobile, isMobile]);
 
     // GSAP Animations
     useEffect(() => {
@@ -249,23 +258,63 @@ const Banner: React.FC<BannerProps> = ({
     );
 
     const isVideoBackground = data.background_type === "video";
+    const hasValidMediaUrl = backgroundMedia?.url && backgroundMedia.url.trim() !== "";
+    const shouldShowFallback = !hasValidMediaUrl || hasMediaError || !isMediaLoaded;
+
+    const handleImageLoad = () => {
+        setIsMediaLoaded(true);
+        setHasMediaError(false);
+    };
+
+    const handleImageError = () => {
+        setHasMediaError(true);
+        setIsMediaLoaded(true);
+    };
+
+    const handleVideoLoad = () => {
+        setIsMediaLoaded(true);
+        setHasMediaError(false);
+    };
+
+    const handleVideoError = () => {
+        setHasMediaError(true);
+        setIsMediaLoaded(true);
+    };
 
     return (
         <div
             className={clsx(
-                "relative w-full h-[calc(100vh-140px)] md:h-[calc(100vh-140px)] lg:h-[calc(100vh-160px)] overflow-hidden",
+                "relative w-full h-[calc(100vh-40px)] md:h-[calc(100vh-140px)] lg:h-[calc(100vh-160px)] overflow-hidden",
                 roundedEdge ? "lg:rounded-3xl" : "",
                 mainClassName, heroBanner ? 'md:rounded-3xl' : ''
             )}
         >
+            {/* Fallback/Placeholder Image - shown while loading or on error */}
+            <Image
+                height={400}
+                width={300}
+                src={DEFAULT_IMAGE}
+                alt="Banner background placeholder"
+                className={clsx(
+                    "absolute inset-0 w-full h-full object-fill object-top transition-opacity duration-300",
+                    shouldShowFallback ? "opacity-100" : "opacity-0"
+                )}
+                priority
+            />
+
             {/* Background Media */}
-            {isVideoBackground && backgroundMedia?.url ? (
+            {isVideoBackground && hasValidMediaUrl ? (
                 <video
                     autoPlay
                     loop
                     muted
                     playsInline
-                    className="absolute top-0 left-0 w-full h-full object-cover"
+                    onLoadedData={handleVideoLoad}
+                    onError={handleVideoError}
+                    className={clsx(
+                        "absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-300",
+                        isMediaLoaded && !hasMediaError ? "opacity-100" : "opacity-0"
+                    )}
                 >
                     <source
                         src={backgroundMedia.url}
@@ -273,16 +322,21 @@ const Banner: React.FC<BannerProps> = ({
                     />
                     Your browser does not support the video tag.
                 </video>
-            ) : (
+            ) : hasValidMediaUrl ? (
                 <Image
                     height={400}
                     width={300}
-                    src={backgroundMedia?.url || "/images/DefaultImage.png"}
+                    src={backgroundMedia.url}
                     alt={backgroundMedia?.alternativeText || "Banner background"}
-                    className="absolute inset-0 w-full h-full object-cover object-top"
+                    className={clsx(
+                        "absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300",
+                        isMediaLoaded && !hasMediaError ? "opacity-100" : "opacity-0"
+                    )}
                     priority
+                    onLoad={handleImageLoad}
+                    onError={handleImageError}
                 />
-            )}
+            ) : null}
 
             {/* Overlay for mobile readability */}
             <div className={clsx("lg:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(19,0,30,0)_15.21%,rgba(19,0,30,0.4)_37.02%)]", heroBanner ? 'md:rounded-3xl' : '')} />
