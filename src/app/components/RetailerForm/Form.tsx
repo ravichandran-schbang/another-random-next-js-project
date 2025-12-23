@@ -96,7 +96,7 @@ export default function Form() {
             if (result.success) {
                 toast.success("Form submitted successfully!");
                 reset();
-                navigate.push("/thank-you?from=retailer-form");
+                navigate.push("/thank-you?from=retailer-form&submitted=true");
             } else {
                 toast.error(result.message || "Submission failed. Please try again.");
             }

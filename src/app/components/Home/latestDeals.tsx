@@ -55,7 +55,7 @@ const PromoSlider: React.FC<DealsProps> = ({ data }) => {
     return (
         <>
             <FadeInReveal>
-                <div className="w-full">
+                <div className="custom-container mx-auto">
                     {/* Header */}
                     <div className="flex items-center justify-between mb-6">
                         <div className="flex flex-col gap-2">
@@ -95,7 +95,9 @@ const PromoSlider: React.FC<DealsProps> = ({ data }) => {
                             )}
                         </FadeInReveal>
                     </div>
+                </div>
 
+                <div className='lg:px-[80px]'>
                     {/* Swiper Container */}
                     <div className='flex flex-col gap-5'>
                         <FadeInGroup stagger={0.2}>
@@ -117,13 +119,17 @@ const PromoSlider: React.FC<DealsProps> = ({ data }) => {
                                         },
                                     }}
                                     breakpoints={{
-                                        640: {
-                                            slidesPerView: 2,
+                                        300: {
+                                            slidesPerView: 1.25,
                                             spaceBetween: 20,
+                                            slidesOffsetBefore: 20,
+                                            slidesOffsetAfter: 20
                                         },
                                         768: {
-                                            slidesPerView: 3,
+                                            slidesPerView: 3.2,
                                             spaceBetween: 24,
+                                            slidesOffsetBefore: 20,
+                                            slidesOffsetAfter: 20
                                         },
                                         1024: {
                                             slidesPerView: 4,
@@ -167,7 +173,6 @@ const PromoSlider: React.FC<DealsProps> = ({ data }) => {
                             <div className="swiper-pagination-custom"></div>
                         </div>
                     </div>
-
                 </div>
             </FadeInReveal>
         </>

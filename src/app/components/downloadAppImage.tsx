@@ -60,7 +60,7 @@ const DownloadAppImage: React.FC<AppInfoProps> = ({ data }) => {
                 <div className='custom-container h-full my-auto'>
 
                     {/* Left Side  */}
-                    <div className='max-w-[488px] w-full h-full pt-16 lg:pt-[96px] relative z-[1px]'>
+                    <div className='max-w-[488px] w-full h-full flex flex-col lg:pt-5 justify-between relative z-[1px]'>
 
                         <Image
                             src={data?.section_icons?.url || '/images/people-icons.png'}

@@ -189,9 +189,9 @@ const StoreLocatorContent: React.FC<StoreLocatorContentProps> = ({
     );
 
     return (
-        <div className="custom-container mx-auto mt-[100px] !pt-[40px] lg:!pt-[60px] !pb-[40px] lg:!pb-[60px]">
+        <div className="custom-container mx-auto mt-[100px] !pt-[20px] lg:!pt-[35px] !pb-[40px] lg:!pb-[60px]">
             {/* Header */}
-            <div className="mb-[60px]">
+            <div className="mb-[30px] lg:mb-[60px]">
                 <Typography variant='h2-s' className='uppercase'>{data.title}</Typography>
                 <Typography variant='h2-m' className=''>{data.sub_title}</Typography>
             </div>
@@ -295,7 +295,7 @@ const StoreLocatorContent: React.FC<StoreLocatorContentProps> = ({
                             </button>
                         )}
                         <svg
-                            className="absolute right-4 top-3.5 w-5 h-5 text-gray-400 pointer-events-none"
+                            className="absolute right-4 top-3.5 w-5 h-5  pointer-events-none"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -308,6 +308,7 @@ const StoreLocatorContent: React.FC<StoreLocatorContentProps> = ({
                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                             />
                         </svg>
+
                     </div>
 
                     <StoreAccordion

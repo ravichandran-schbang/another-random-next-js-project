@@ -57,7 +57,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
     const accordionContainerRef = useRef<HTMLDivElement>(null);
 
     // Configuration
-    const AUTOPLAY_DURATION = 5000;
+    const AUTOPLAY_DURATION = 10000;
     const TRANSITION_DURATION = 400;
 
     // Helper function to get valid image URL or fallback
@@ -366,7 +366,7 @@ const CustomAccordion: React.FC<AccordionProps> = ({ data }) => {
                                                                         </div>
                                                                     </div>
 
-                                                                    <Typography variant='body-m' className='!text-[var(--color-grey-40)] mb-4'>
+                                                                    <Typography variant='body-m' className='!text-[var(--color-grey-40)] mb-4 xl:w-[98%]'>
                                                                         {item?.description}
                                                                     </Typography>
 
