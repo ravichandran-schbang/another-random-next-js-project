@@ -69,46 +69,40 @@ function ThankYouContent() {
   const redirectTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
 
   React.useEffect(() => {
-    // Get the 'from' query parameter
-    const fromParam = searchParams.get('from');
-    console.log('Form source from query param:', fromParam);
+    // Check if accessed via form submission (has 'submitted' param)
+    const isValidAccess = searchParams.get('submitted') === 'true';
 
+    if (!isValidAccess) {
+      router.replace('/');
+      return;
+    }
+
+    const fromParam = searchParams.get('from');
     const selectedConfig = fromParam && formConfigs[fromParam]
       ? formConfigs[fromParam]
       : formConfigs.default;
 
-    console.log('Selected config:', selectedConfig);
-
     setConfig(selectedConfig);
     setCountdown(selectedConfig.redirectDelay || 3);
 
-    // Start the redirect process
     redirectTimeoutRef.current = setTimeout(() => {
       setShowRedirect(true);
       startCountdown(selectedConfig);
     }, 3000);
 
     return () => {
-      if (redirectTimeoutRef.current) {
-        clearTimeout(redirectTimeoutRef.current);
-      }
-      if (countdownRef.current) {
-        clearInterval(countdownRef.current);
-      }
+      if (redirectTimeoutRef.current) clearTimeout(redirectTimeoutRef.current);
+      if (countdownRef.current) clearInterval(countdownRef.current);
     };
-  }, [searchParams]);
+  }, [searchParams, router]);
 
   const startCountdown = (config: FormConfig) => {
     let timeLeft = config.redirectDelay || 3;
-
     countdownRef.current = setInterval(() => {
       timeLeft -= 1;
       setCountdown(timeLeft);
-
       if (timeLeft <= 0) {
-        if (countdownRef.current) {
-          clearInterval(countdownRef.current);
-        }
+        if (countdownRef.current) clearInterval(countdownRef.current);
         router.push(config.redirectTo);
       }
     }, 1000);
@@ -131,18 +125,12 @@ function ThankYouContent() {
       <div
         className={`
           mt-8 transition-all duration-500 transform
-          ${showRedirect
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 -translate-y-2 pointer-events-none'
-          }
+          ${showRedirect ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'}
         `}
       >
         <div className="pt-6 flex items-baseline">
-          <Typography
-            variant='body-l'
-            className='text-[var(--color-grey-60)] flex items-center justify-center'
-          >
-            <span className="">Redirecting in {countdown}</span>
+          <Typography variant='body-l' className='text-[var(--color-grey-60)] flex items-center justify-center'>
+            <span>Redirecting in {countdown}</span>
           </Typography>
           <LoadingDots />
         </div>

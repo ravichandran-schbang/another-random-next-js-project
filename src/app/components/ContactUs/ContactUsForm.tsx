@@ -89,7 +89,7 @@ export default function Form() {
             if (result.success) {
                 toast.success("Form submitted successfully!");
                 reset();
-                navigate.push("/thank-you?from=contact-us");
+                navigate.push("/thank-you?from=contact-us&submitted=true");
             } else {
                 toast.error(result.message || "Submission failed. Please try again.");
             }

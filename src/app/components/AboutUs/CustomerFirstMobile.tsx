@@ -7,11 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 interface CustomerFirstProps {
-  section_cards: { title: string; description: string }[];
+  section_cards: { title?: string; description?: string }[];
   section_media_mobile: {
-    url: string;
-    alternativeText: string | null;
-    mime: string;
+    url?: string;
+    alternativeText?: string | null;
+    mime?: string;
   };
 }
 
@@ -23,7 +23,7 @@ export default function CustomerFirstMobile({
   return (
     <div className="w-full">
       <Image
-        src={data?.section_media_mobile.url || "/images/customer.png"}
+        src={data?.section_media_mobile?.url || "/images/customer.png"}
         alt=""
         width={344}
         height={344}

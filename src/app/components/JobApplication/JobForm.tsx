@@ -201,7 +201,7 @@ export default function Form() {
                 toast.success("Form submitted successfully!");
                 reset();
                 setJobCV([]);
-                navigate.push("/thank-you?from=job-application");
+                navigate.push("/thank-you?from=job-application&submitted=true");
             } else {
                 toast.error(result.message || "Submission failed. Please try again.");
             }
